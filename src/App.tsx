@@ -1277,6 +1277,14 @@ export default function App() {
     engineRef.current?.stopOnlineMatch('title');
   }, []);
 
+  const handleRefreshRooms = useCallback(() => {
+    mpClientRef.current?.requestRoomList();
+  }, []);
+
+  const handleRefreshLeaderboard = useCallback(() => {
+    mpClientRef.current?.requestLeaderboard();
+  }, []);
+
   const handleOnlineLeaveRoom = useCallback(() => {
     startedOnlineRoomKeyRef.current = null;
     mpClientRef.current?.leaveRoom();
@@ -2623,12 +2631,8 @@ export default function App() {
             onSpectateRoom={(roomCode: string, playerName: string) => {
               ensureMpClient().joinSpectator(roomCode, playerName);
             }}
-            onRefreshRooms={() => {
-              mpClientRef.current?.requestRoomList();
-            }}
-            onRefreshLeaderboard={() => {
-              mpClientRef.current?.requestLeaderboard();
-            }}
+            onRefreshRooms={handleRefreshRooms}
+            onRefreshLeaderboard={handleRefreshLeaderboard}
             onClaimRankMilestone={handleClaimRankMilestone}
             onSendEmote={handleSendOnlineEmote}
             onLeaveRoom={handleOnlineLeaveRoom}

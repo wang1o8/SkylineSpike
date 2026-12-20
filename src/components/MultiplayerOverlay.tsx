@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ALL_PLAYABLE_CHARACTERS, getCharacterById } from '../game/characters';
 import type { MultiplayerClientState } from '../game/multiplayer/client';
 import {
@@ -132,16 +132,22 @@ export function MultiplayerOverlay({
   const claimableTiers = getClaimableRankTiers(onlineRank);
 
   // Refresh public room list & leaderboard automatically while browsing the hub
+  // Auto-refresh public rooms & leaderboard while browsing the hub (strictly once per mount + every 5s)
+  const onRefreshRoomsRef = useRef(onRefreshRooms);
+  const onRefreshLeaderboardRef = useRef(onRefreshLeaderboard);
+  onRefreshRoomsRef.current = onRefreshRooms;
+  onRefreshLeaderboardRef.current = onRefreshLeaderboard;
+
   useEffect(() => {
     if (!isConnected || room) return;
-    onRefreshRooms();
-    onRefreshLeaderboard();
+    onRefreshRoomsRef.current();
+    onRefreshLeaderboardRef.current();
     const timer = window.setInterval(() => {
-      onRefreshRooms();
-      onRefreshLeaderboard();
+      onRefreshRoomsRef.current();
+      onRefreshLeaderboardRef.current();
     }, 5000);
     return () => window.clearInterval(timer);
-  }, [isConnected, room, onRefreshRooms, onRefreshLeaderboard]);
+  }, [isConnected, room]);
 
   // Periodically prune lobby emote callout bubbles after 4.5s
   useEffect(() => {
