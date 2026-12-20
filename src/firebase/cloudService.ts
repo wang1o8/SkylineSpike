@@ -389,9 +389,11 @@ export async function migrateLocalSaveCallable(
 }
 
 export async function syncPlayerSaveCallable(
-  save: SaveData
+  save: SaveData,
+  expectedUid?: string
 ): Promise<{ profile: CloudPlayerProfile }> {
   const uid = requireSignedInUid();
+  if (expectedUid && uid !== expectedUid) throw new Error('Tài khoản đã thay đổi.');
   try {
     const dbAdapter = createClientFirestoreDbAdapter();
     return await syncPlayerSaveCore(dbAdapter, uid, save);

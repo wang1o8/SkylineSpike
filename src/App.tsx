@@ -406,6 +406,10 @@ export default function App() {
     useState<CloudOverwriteSummary | null>(null);
   const preLoginLocalSaveRef = useRef<SaveData | null>(null);
   const cloudSyncTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [uploadingSave, setUploadingSave] = useState(false);
+  const [uploadNotice, setUploadNotice] = useState('');
+  const syncQueue = useRef(Promise.resolve());
+  const syncSession = useRef(0);
   const applyingCloudSnapshotRef = useRef<boolean>(false);
   const migrationPendingRef = useRef<boolean>(false);
 
@@ -414,6 +418,47 @@ export default function App() {
     countUnclaimedLocalMails(save) + (authUser?.uid ? cloudMails.filter((m) => !m.claimed).length : 0);
   const cloudUsername =
     cloudProfile?.username ?? syntheticEmailToUsername(authUser?.email) ?? null;
+
+  // Serialize automatic and manual writes so an older save cannot finish last.
+  const enqueueSave = useCallback((snapshot: SaveData, uid: string) => {
+    const session = syncSession.current;
+    const result = syncQueue.current.then(() => {
+      if (session !== syncSession.current) throw new Error('Phiên đăng nhập đã thay đổi.');
+      return syncPlayerSaveCallable(snapshot, uid);
+    });
+    syncQueue.current = result.then(() => {}, () => {});
+    return result;
+  }, []);
+
+  const uploadSave = async () => {
+    if (uploadingSave) return;
+    if (!authUser) return setUploadNotice('Đăng nhập để tải dữ liệu lên tài khoản.');
+    if (migrationPendingRef.current || cloudProfile?.uid !== authUser.uid) {
+      return setUploadNotice('Hãy chờ tải hồ sơ và hoàn tất chọn bản lưu.');
+    }
+    if (!navigator.onLine) return setUploadNotice('Mất kết nối mạng. Hãy thử lại khi có mạng.');
+    if (cloudSyncTimerRef.current) clearTimeout(cloudSyncTimerRef.current);
+    cloudSyncTimerRef.current = null;
+    const snapshot = saveRef.current;
+    const session = syncSession.current;
+    setUploadingSave(true);
+    setUploadNotice('');
+    try {
+      const { profile } = await enqueueSave(snapshot, authUser.uid);
+      if (session !== syncSession.current) return;
+      const matches = profile.gold === snapshot.coins && profile.diamonds === snapshot.gems &&
+        profile.recruitTickets === snapshot.recruitTickets;
+      setUploadNotice(matches
+        ? 'Đã tải bản lưu lên lúc ' + new Date().toLocaleTimeString('vi-VN') + '.'
+        : 'Máy chủ chỉ nhận một phần tài nguyên. Hãy kiểm tra lại xu, ngọc và vé.');
+    } catch (error) {
+      if (session === syncSession.current) {
+        setUploadNotice(error instanceof Error ? error.message : 'Tải lên thất bại. Hãy thử lại.');
+      }
+    } finally {
+      if (session === syncSession.current) setUploadingSave(false);
+    }
+  };
 
   const scheduleCloudSaveSync = useCallback((nextSave: SaveData) => {
     if (!authUser?.uid || applyingCloudSnapshotRef.current || migrationPendingRef.current) {
@@ -424,11 +469,11 @@ export default function App() {
     }
     cloudSyncTimerRef.current = setTimeout(() => {
       cloudSyncTimerRef.current = null;
-      void syncPlayerSaveCallable(nextSave).catch(() => {
+      void enqueueSave(nextSave, authUser.uid).catch(() => {
         // Keep local cache intact if Cloud Functions are temporarily unreachable
       });
     }, 1200);
-  }, [authUser?.uid]);
+  }, [authUser?.uid, enqueueSave]);
 
   const updateSave = useCallback((updater: (prev: SaveData) => SaveData) => {
     setSave((prev) => {
@@ -446,6 +491,11 @@ export default function App() {
     let unsubMail: (() => void) | null = null;
 
     const unsubAuth = subscribeAuthUser((user) => {
+      syncSession.current++;
+      if (cloudSyncTimerRef.current) clearTimeout(cloudSyncTimerRef.current);
+      cloudSyncTimerRef.current = null;
+      setUploadingSave(false);
+      setUploadNotice('');
       setAuthUser(user);
       if (unsubProfile) {
         unsubProfile();
@@ -2830,6 +2880,9 @@ export default function App() {
             onUpdateSettings={handleUpdateSettings}
             onOpenMobileLayoutEditor={() => setShowMobileLayoutEditor(true)}
             onOpenTouchOnboarding={() => setShowTouchOnboarding(true)}
+            onUploadSave={uploadSave}
+            uploadingSave={uploadingSave}
+            uploadNotice={uploadNotice}
             onResetSave={handleResetSave}
             onBack={() => engineRef.current?.returnToTitle()}
           />
@@ -3044,6 +3097,9 @@ export default function App() {
             onUpdateSettings={handleUpdateSettings}
             onOpenMobileLayoutEditor={() => setShowMobileLayoutEditor(true)}
             onOpenTouchOnboarding={() => setShowTouchOnboarding(true)}
+            onUploadSave={uploadSave}
+            uploadingSave={uploadingSave}
+            uploadNotice={uploadNotice}
             onResetSave={handleResetSave}
             onBack={() => setShowInMatchSettings(false)}
           />

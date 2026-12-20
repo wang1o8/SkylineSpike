@@ -308,6 +308,7 @@ test('SettingsOverlay strictly gates mobile F3/F4 buttons on hasDebugFeature per
     onInstallPwa: () => {},
     onUpdateSettings: () => {},
     onOpenMobileLayoutEditor: () => {},
+    onUploadSave: () => {}, uploadingSave: false, uploadNotice: '',
     onResetSave: () => {},
     onBack: () => {},
   };

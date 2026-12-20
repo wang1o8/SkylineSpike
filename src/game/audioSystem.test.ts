@@ -261,10 +261,12 @@ test('Progression & SettingsOverlay: legacy save migration preserves defaults an
       onInstallPwa: () => {},
       onUpdateSettings: () => {},
       onOpenMobileLayoutEditor: () => {},
+      onUploadSave: () => {}, uploadingSave: false, uploadNotice: '',
       onResetSave: () => {},
       onBack: () => {},
     })
   );
+  assert.ok(html.includes('Tải dữ liệu lên') && html.includes('Đặt lại dữ liệu lưu'));
   assert.ok(html.includes('settings-audio-mixer-card'), 'Missing audio mixer card');
   assert.ok(html.includes('slider-master-volume'), 'Missing master volume slider');
   assert.ok(html.includes('slider-sfx-volume'), 'Missing SFX volume slider');

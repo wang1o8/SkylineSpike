@@ -76,6 +76,9 @@ interface SettingsOverlayProps {
   onUpdateSettings: (patch: Partial<GameSettings>) => void;
   onOpenMobileLayoutEditor: () => void;
   onOpenTouchOnboarding?: () => void;
+  onUploadSave: () => void;
+  uploadingSave: boolean;
+  uploadNotice: string;
   onResetSave: () => void;
   onBack: () => void;
 }
@@ -101,6 +104,9 @@ export function SettingsOverlay({
   onUpdateSettings,
   onOpenMobileLayoutEditor,
   onOpenTouchOnboarding,
+  onUploadSave,
+  uploadingSave,
+  uploadNotice,
   onResetSave,
   onBack,
 }: SettingsOverlayProps) {
@@ -968,42 +974,60 @@ export function SettingsOverlay({
                   Tự động lưu EXP, cấp độ, xu, ngọc, vé chiêu mộ, nhân vật, nâng cấp, cốt truyện,
                   giải đấu &amp; tùy chọn cảm ứng trên thiết bị.
                 </p>
-                <div className="flex flex-wrap items-center justify-end gap-1.5">
-                  {!confirmReset ? (
-                    <MangaButton
-                      type="button"
-                      size="sm"
-                      shadow="xs"
-                      variant="danger"
-                      onClick={() => setConfirmReset(true)}
-                    >
-                      Đặt lại dữ liệu lưu
-                    </MangaButton>
-                  ) : (
-                    <>
-                      <MangaButton
-                        type="button"
-                        size="sm"
-                        shadow="xs"
-                        variant="danger"
-                        onClick={() => {
-                          onResetSave();
-                          setConfirmReset(false);
-                        }}
-                      >
-                        Xác nhận xóa
-                      </MangaButton>
-                      <MangaButton
-                        type="button"
-                        size="sm"
-                        shadow="xs"
-                        variant="white"
-                        onClick={() => setConfirmReset(false)}
-                      >
-                        Hủy
-                      </MangaButton>
-                    </>
-                  )}
+                <div>
+                  <div className="flex flex-wrap items-center justify-end gap-2">
+                    {!confirmReset ? (
+                      <>
+                        <MangaButton
+                          type="button"
+                          size="sm"
+                          shadow="xs"
+                          variant="primary"
+                          disabled={uploadingSave}
+                          onClick={onUploadSave}
+                        >
+                          {uploadingSave ? 'Đang tải lên…' : 'Tải dữ liệu lên'}
+                        </MangaButton>
+                        <MangaButton
+                          type="button"
+                          size="sm"
+                          shadow="xs"
+                          variant="danger"
+                          disabled={uploadingSave}
+                          onClick={() => setConfirmReset(true)}
+                        >
+                          Đặt lại dữ liệu lưu
+                        </MangaButton>
+                      </>
+                    ) : (
+                      <>
+                        <MangaButton
+                          type="button"
+                          size="sm"
+                          shadow="xs"
+                          variant="danger"
+                          onClick={() => {
+                            onResetSave();
+                            setConfirmReset(false);
+                          }}
+                        >
+                          Xác nhận xóa
+                        </MangaButton>
+                        <MangaButton
+                          type="button"
+                          size="sm"
+                          shadow="xs"
+                          variant="white"
+                          onClick={() => setConfirmReset(false)}
+                        >
+                          Hủy
+                        </MangaButton>
+                      </>
+                    )}
+                  </div>
+                  <p role="status" className="sg-micro mt-2 text-[var(--ui-muted)]">
+                    {uploadingSave ? 'Đang đồng bộ với tài khoản…' : uploadNotice}
+                  </p>
                 </div>
               </div>
             </MangaCard>
