@@ -92,13 +92,13 @@ service cloud.firestore {
         ])
         && roster.unlockedCharacterIds is list
         && roster.unlockedCharacterIds.size() >= 3
-        && roster.unlockedCharacterIds.size() <= 25
+        && roster.unlockedCharacterIds.size() <= 27
         && roster.unlockedCharacterIds.hasOnly([
           'hana', 'mio', 'rin', 'aoi', 'nana', 'kuroe',
           'mei', 'haru', 'toma', 'kairi', 'sena', 'reika',
           'shiori', 'tsubaki', 'fuyumi', 'kaede', 'hinata', 'renka',
           'akira', 'celeste', 'valkyrie', 'sora', 'yuki', 'kaya',
-          'nishikawa'
+          'nishikawa', 'chronos', 'aether'
         ])
         && roster.characterFragments is map
         && roster.characterAwakening is map
@@ -115,7 +115,7 @@ service cloud.firestore {
           'hasCloudProgress', 'createdAt', 'updatedAt'
         ])
         && data.keys().hasOnly([
-          'uid', 'username', 'level', 'exp', 'diamonds', 'gold', 'recruitTickets',
+          'uid', 'username', 'level', 'exp', 'diamonds', 'gold', 'recruitTickets', 'specialTickets',
           'roster', 'inventory', 'formation', 'progress', 'unlockedFeatures',
           'hasCloudProgress', 'lastMailClaimId', 'createdAt', 'updatedAt'
         ])
@@ -140,6 +140,7 @@ service cloud.firestore {
         && data.recruitTickets is int
         && data.recruitTickets >= 0
         && data.recruitTickets <= 99999999
+        && (!('specialTickets' in data) || (data.specialTickets is int && data.specialTickets >= 0 && data.specialTickets <= 99999999))
         && isValidRoster(data.roster)
         && data.inventory is map
         && data.formation is map
@@ -166,7 +167,7 @@ service cloud.firestore {
 
     function isRoutineSyncAction(inc, ext) {
       return inc.diff(ext).affectedKeys().hasOnly([
-          'level', 'exp', 'diamonds', 'gold', 'recruitTickets',
+          'level', 'exp', 'diamonds', 'gold', 'recruitTickets', 'specialTickets',
           'roster', 'inventory', 'formation', 'progress',
           'hasCloudProgress', 'updatedAt'
         ])
@@ -186,7 +187,7 @@ service cloud.firestore {
           )
         )
         && inc.diff(ext).affectedKeys().hasOnly([
-          'level', 'exp', 'diamonds', 'gold', 'recruitTickets',
+          'level', 'exp', 'diamonds', 'gold', 'recruitTickets', 'specialTickets',
           'roster', 'inventory', 'formation', 'progress',
           'hasCloudProgress', 'updatedAt'
         ])
@@ -202,7 +203,7 @@ service cloud.firestore {
     // and creating the corresponding create-once transactions/mail_{mailId} ledger entry.
     function isMailGrantAction(inc, ext, uid) {
       return inc.diff(ext).affectedKeys().hasOnly([
-          'diamonds', 'gold', 'recruitTickets', 'roster', 'inventory',
+          'diamonds', 'gold', 'recruitTickets', 'specialTickets', 'roster', 'inventory',
           'unlockedFeatures', 'hasCloudProgress', 'lastMailClaimId', 'updatedAt'
         ])
         && 'lastMailClaimId' in inc

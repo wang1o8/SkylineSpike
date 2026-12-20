@@ -53,6 +53,19 @@ import { INITIAL_GIFTCODE_SEEDS } from './giftcodesCatalog';
 // - Auth via Email/Password using synthetic `{usernameLower}@spikegirls.game`
 // - All giftcode/mail/grantRewards/migration/sync mutations via Firestore Client SDK transactions
 
+/** Firestore rejects `undefined` field values; drop them (legacy docs lack newer fields). */
+function stripUndefinedDeep<T>(value: T): T {
+  if (Array.isArray(value)) return value.map((v) => stripUndefinedDeep(v)) as unknown as T;
+  if (value && typeof value === 'object' && Object.getPrototypeOf(value) === Object.prototype) {
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
+      if (v !== undefined) out[k] = stripUndefinedDeep(v);
+    }
+    return out as T;
+  }
+  return value;
+}
+
 function createClientFirestoreDbAdapter(): DbAdapter {
   return {
     async runTransaction<R>(fn: (tx: TxAdapter) => Promise<R>): Promise<R> {
@@ -63,7 +76,7 @@ function createClientFirestoreDbAdapter(): DbAdapter {
             return snap.exists() ? (snap.data() as T) : null;
           },
           set<T>(docPath: string, data: T): void {
-            fsTx.set(doc(db, docPath), data as DocumentData);
+            fsTx.set(doc(db, docPath), stripUndefinedDeep(data) as DocumentData);
           },
           update(docPath: string, patch: Record<string, unknown>): void {
             fsTx.update(doc(db, docPath), patch);

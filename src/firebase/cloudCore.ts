@@ -371,6 +371,7 @@ export async function grantRewardsInTx(
   let diamonds = player.diamonds ?? 0;
   let gold = player.gold ?? 0;
   let recruitTickets = player.recruitTickets ?? 0;
+  let specialTickets = player.specialTickets ?? 0;
   const unlockedSet = new Set<string>(player.roster?.unlockedCharacterIds ?? ['hana', 'mio', 'rin']);
   const fragments: Record<string, number> = { ...(player.roster?.characterFragments ?? {}) };
   const tieredFragments: Record<string, number> = {
@@ -379,6 +380,7 @@ export async function grantRewardsInTx(
     A: 0,
     S: 0,
     'S+': 0,
+    SS: 0,
     ...(player.roster?.tieredFragments ?? {}),
   };
   const featureSet = new Set<string>(player.unlockedFeatures ?? []);
@@ -432,6 +434,11 @@ export async function grantRewardsInTx(
         }
         break;
       }
+      case 'specialTickets': {
+        const amt = Math.max(0, Math.floor(Number(item.amount) || 0));
+        if (amt > 0) specialTickets = Math.min(MAX_ACCOUNT_RESOURCE, specialTickets + amt);
+        break;
+      }
       case 'character': {
         if (item.characterId === 'ALL') {
           for (const charId of ALL_PLAYABLE_CHARACTER_IDS) {
@@ -444,7 +451,7 @@ export async function grantRewardsInTx(
       }
       case 'tieredFragments': {
         if (item.fragments && typeof item.fragments === 'object') {
-          for (const tier of ['C', 'B', 'A', 'S', 'S+'] as const) {
+          for (const tier of ['C', 'B', 'A', 'S', 'S+', 'SS'] as const) {
             const amt = Math.max(0, Math.floor(Number(item.fragments[tier]) || 0));
             if (amt > 0) {
               tieredFragments[tier] = Math.min(99_999, (tieredFragments[tier] ?? 0) + amt);
@@ -486,6 +493,7 @@ export async function grantRewardsInTx(
     diamonds,
     gold,
     recruitTickets,
+    specialTickets,
     roster: {
       ...player.roster,
       unlockedCharacterIds: Array.from(unlockedSet),
