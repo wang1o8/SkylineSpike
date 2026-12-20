@@ -73,6 +73,7 @@ interface ManagedRoom {
   mode: MultiplayerMode;
   status: RoomStatus;
   hostClientId: string | null;
+  allowCharacterSwitch: boolean;
   targetScore: number;
   countdownSec: number;
   createdAt: number;
@@ -384,6 +385,22 @@ export class MultiplayerRoomManager {
         return clientId;
       }
 
+      case 'switch_setting':
+      case 'switch_player': {
+        const room = session.roomCode && this.rooms.get(session.roomCode);
+        if (!room || session.isSpectator) return clientId;
+        if (msg.type === 'switch_setting') {
+          if (room.status !== 'lobby' || room.hostClientId !== clientId) return clientId;
+          room.allowCharacterSwitch = msg.enabled;
+          this.broadcastRoomState(room);
+        } else if (room.status === 'playing' && room.allowCharacterSwitch && room.sim) {
+          if (room.sim.switchPlayer(session.clientId, msg.epoch, msg.role)) {
+            this.broadcastToRoom(room, { type: 'match_snapshot', snapshot: room.sim.getSnapshot(nowMs) });
+          }
+        }
+        return clientId;
+      }
+
       case 'start_match': {
         this.startMatchForRoom(session, nowMs, Boolean(msg.allowSoloBot));
         return clientId;
@@ -658,6 +675,7 @@ export class MultiplayerRoomManager {
       mode,
       status: 'lobby',
       hostClientId: session.clientId,
+      allowCharacterSwitch: true,
       targetScore,
       countdownSec: 0,
       createdAt: nowMs,
@@ -1149,6 +1167,7 @@ export class MultiplayerRoomManager {
       mode: room.mode,
       status: room.status,
       hostClientId: room.hostClientId,
+      allowCharacterSwitch: room.allowCharacterSwitch,
       targetScore: room.targetScore,
       countdownSec: Number(room.countdownSec.toFixed(1)),
       createdAt: room.createdAt,

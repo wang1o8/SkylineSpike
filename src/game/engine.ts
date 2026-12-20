@@ -1,3 +1,4 @@
+import { advanceSpikeWindow, groundVelocity, holdReceive } from './courtMotion';
 import {neutral,event as venueEvent,type Cue} from './venue';
 import { AnimeEffects, TrailTail, aura as drawNextAura, ribbon as drawNextRibbon } from './vfx/animeNext';
 import { TeamAICoordinator, computeAutoInterceptMoveDir } from './ai';
@@ -14,6 +15,8 @@ import { resolveCharacterAppearance } from '../data/characters';
 import { drawCharacter } from './characterRenderer';
 import { preloadLinelessSvgHair } from './lineless/svgHairCache';
 import { ART_QUALITY, drawMultiRingGroundShadow } from './realisticRenderer';
+import { advanceAction, armAction } from './multiplayer/actions';
+import { AuthoritativeVolleyballSim } from './multiplayer/authoritativeSim';
 import type { MultiplayerClient } from './multiplayer/client';
 import {
   LocalPlayerPredictor,
@@ -363,6 +366,11 @@ export class VolleyballEngine {
   private onlineUnsubEmote: (() => void) | null = null;
   private onlineInputHeartbeat: number = 0;
   private onlineLastInputSig: string = '';
+  private onlineContact: { seq: number; age: number; ball: BallEntity; pose: PlayerEntity['lockedPose'] } | null = null;
+  private onlineSkillPreview: { seq: number; age: number } | null = null;
+  private onlineScoreTick = -1;
+  private onlineContactTick = -1;
+  private onlineControlEpoch = 0;
   private onlineLastInputSeq: number = 0;
   private onlineLocalPredictor = new LocalPlayerPredictor();
   private onlineServeMeter: number | null = null;
@@ -1120,6 +1128,10 @@ export class VolleyballEngine {
     this.onlineInputHeartbeat = 0;
     this.onlineLastInputSig = '';
     this.onlineLastInputSeq = 0;
+    this.onlineControlEpoch = 0;
+    this.onlineContact = this.onlineSkillPreview = null;
+    this.onlineScoreTick = -1;
+    this.onlineContactTick = -1;
     this.onlineLocalPredictor.reset();
     this.onlineBannerTimer = 0;
     this.onlineEmoteBubbles = [];
@@ -1224,6 +1236,12 @@ export class VolleyballEngine {
       return;
     }
     if (room.status === 'gameover' && this.screen !== 'gameover') {
+      const final = this.onlineClient?.getState().latestSnapshot;
+      if (final?.winner) {
+        this.rules = { ...this.rules, leftScore: final.leftScore, rightScore: final.rightScore,
+          servingTeam: final.servingTeam, winner: final.winner };
+        this.syncCourtMatchBoard();
+      }
       this.screen = 'gameover';
       this.emitHud(true);
     } else if (room.status === 'lobby' && (this.screen === 'playing' || this.screen === 'gameover' || this.screen === 'paused')) {
@@ -1279,6 +1297,7 @@ export class VolleyballEngine {
       {
         if (ev.kind === 'skill') this.onlineSkillTicks.set(ev.seatIndex, ev.tick);
         if (ev.kind === 'hit' || ev.kind === 'serve' || ev.kind === 'block') {
+          this.onlineContactTick = ev.tick;
           const action = ev.kind === 'hit' ? ev.action : ev.kind;
           const actor = this.players[ev.seatIndex];
           const baseCharId = resolveOnlineBaseCharacterId(
@@ -1298,8 +1317,8 @@ export class VolleyballEngine {
             );
           }
           const active =
-            Boolean(actor) &&
-            (actor.skillActiveTimer > 0 || this.onlineSkillTicks.get(ev.seatIndex) === ev.tick);
+            ev.skillEnhanced ?? (Boolean(actor) &&
+            (actor.skillActiveTimer > 0 || this.onlineSkillTicks.get(ev.seatIndex) === ev.tick));
           const owner =
             active && (actor.data.skill.trigger === action || action === 'serve')
               ? baseCharId
@@ -1320,7 +1339,7 @@ export class VolleyballEngine {
       switch (ev.kind) {
         case 'serve': {
           this.sound.playContact(ev.isJumpServe ? 'serve_jump' : 'serve_standing', 0.86, ev.x);
-          this.effects.spawnPowerServeVfx(ev.x, ev.y, this.ball.vx, this.ball.vy);
+          this.effects.spawnPowerServeVfx(ev.x, ev.y, ev.outVx ?? this.ball.vx, ev.outVy ?? this.ball.vy);
           if (ev.serveType) this.activeServeType = ev.serveType;
           if (ev.timingGrade) {
             this.lastTimingGrade = ev.timingGrade;
@@ -1345,8 +1364,8 @@ export class VolleyballEngine {
           const outVy = typeof ev.outVy === 'number' ? ev.outVy : this.ball.vy;
           const speedKmh = Math.round(pxSpeedToKmh(ev.speedPx));
           const isSkillActive =
-            Boolean(actor) &&
-            (actor.skillActiveTimer > 0 || this.onlineSkillTicks.get(ev.seatIndex) === ev.tick);
+            ev.skillEnhanced ?? (Boolean(actor) &&
+            (actor.skillActiveTimer > 0 || this.onlineSkillTicks.get(ev.seatIndex) === ev.tick));
 
           const candidates: TouchFeedbackKind[] = [];
           if (ev.action === 'spike') {
@@ -1372,9 +1391,8 @@ export class VolleyballEngine {
           }
 
           if (actor) {
-            this.ball.x = ev.x;
-            this.ball.y = ev.y;
             this.dispatchTouchFeedback({
+              contact: ev,
               candidates,
               player: actor,
               prevVx: this.onlineLastBallVx,
@@ -1423,9 +1441,8 @@ export class VolleyballEngine {
           const outVx = typeof ev.outVx === 'number' ? ev.outVx : this.ball.vx;
           const outVy = typeof ev.outVy === 'number' ? ev.outVy : this.ball.vy;
           if (blocker) {
-            this.ball.x = ev.x;
-            this.ball.y = ev.y;
             this.dispatchTouchFeedback({
+              contact: ev,
               candidates: ev.blockBreak ? ['block_break'] : ['block_success'],
               player: blocker,
               prevVx: this.onlineLastBallVx,
@@ -1458,7 +1475,7 @@ export class VolleyballEngine {
           this.sound.playSkillActivate(char.skill.trigger);
           const actor = this.players[ev.seatIndex];
           if (actor) {
-            this.nextFx.emit('charge', { x: actor.x, y: actor.y - 65, vx: 0, vy: -1 }, baseCharId);
+            this.nextFx.emit('charge', { x: ev.x ?? actor.x, y: ev.y ?? actor.y - 65, vx: 0, vy: -1 }, baseCharId);
           }
           this.specialBanner = {
             active: true,
@@ -1476,6 +1493,11 @@ export class VolleyballEngine {
           break;
         }
         case 'score': {
+          this.onlineScoreTick = ev.tick;
+          this.onlineContact = this.onlineSkillPreview = null;
+          this.rules = { ...this.rules, leftScore: ev.leftScore, rightScore: ev.rightScore,
+            servingTeam: ev.servingTeam ?? ev.pointWinner, targetScore: ev.targetScore ?? this.rules.targetScore };
+          this.syncCourtMatchBoard();
           this.reactVenue('point',ev.pointWinner,ev.faultReason,ev.leftScore,ev.rightScore);
           this.sound.playPointChime(ev.pointWinner === this.onlineLocalTeam);
           this.sound.playWhistle();
@@ -1536,6 +1558,18 @@ export class VolleyballEngine {
       }
     }
 
+    const latest = client.getState().latestSnapshot;
+    const owner = !this.onlineIsSpectator && this.onlineLocalClientId
+      ? latest?.players.find(p => p.clientId === this.onlineLocalClientId) : null;
+    if (owner && (this.onlineControlEpoch !== (owner.controlEpoch ?? 0) ||
+        !this.players[owner.seatIndex]?.data.isHuman)) {
+      this.onlineContact = this.onlineSkillPreview = null;
+      this.onlineControlEpoch = owner.controlEpoch ?? 0;
+      this.players.forEach((p, i) => { p.data.isHuman = i === owner.seatIndex; });
+      this.selectedCharacterId = owner.characterId;
+      this.onlineLocalPredictor.reset();
+      this.onlineLastInputSig = '';
+    }
     // 1. Capture local keyboard + virtual touch controls, transmit PlayerInputFrame,
     //    and apply 0 ms Client-Side Prediction for the local controlled player!
     const localPlayer = !this.onlineIsSpectator
@@ -1568,6 +1602,7 @@ export class VolleyballEngine {
         this.onlineLastInputSig = sig;
         this.onlineInputHeartbeat = 0;
         this.onlineLastInputSeq = client.sendInput({
+          controlEpoch: this.onlineControlEpoch,
           left: input.left,
           right: input.right,
           jump: input.jumpHeld || input.jumpJustPressed,
@@ -1585,10 +1620,63 @@ export class VolleyballEngine {
         });
       }
 
+      if (localPlayer && owner && latest && this.onlineRoom) {
+        if (input.skillJustPressed && canActivateSkill(localPlayer) &&
+            (latest.rallyPhase === 'rally' ||
+              (latest.rallyPhase === 'serve_ready' && latest.serverSeat === owner.seatIndex))) {
+          this.onlineSkillPreview = { seq: this.onlineLastInputSeq, age: 0 };
+        }
+        const strike = !localPlayer.grounded && hasCharacteristic(localPlayer, 'midair_hold_charge')
+          ? input.spikeJustReleased : input.spikeJustPressed;
+        const intent = input.blockJustPressed ? 'block' : input.slideJustPressed ? 'slide'
+          : input.rcvJustPressed ? 'rcv' : strike || input.feintJustPressed ? 'spike' : null;
+        const serving = latest.rallyPhase === 'serve_tossed' && owner.seatIndex === latest.serverSeat;
+        if (latest.rallyPhase === 'rally') {
+          advanceAction(localPlayer, dt, getCharacterGameplayModifiers(localPlayer, this.players).animSpeedMult);
+          holdReceive(localPlayer, this.ball, latest.touchTeam === owner.team ? latest.touchCount : 0,
+            !!input.rcvHeld && !input.slideJustPressed, axisX, dt);
+          if (intent && (!localPlayer.grounded || intent !== 'spike')) {
+            const touches = latest.touchTeam === owner.team ? latest.touchCount : 0;
+            armAction(localPlayer, this.ball, touches, intent, axisX, axisY,
+              !!input.feintJustPressed || intent === 'rcv', input.spikeDepthOverride ?? null);
+          }
+        }
+        const active = localPlayer.spikeWindowPhase === 'contact_window' ||
+          !!localPlayer.pendingActionIntent || localPlayer.blockingActiveTimer > 0;
+        const flight = { ...this.ball };
+        const hit = active && latest.rallyPhase === 'rally' && !this.onlineContact
+          ? stepBallPhysics(flight, dt, [localPlayer], { enableHitContacts: true }).contactHit : null;
+        if (!this.onlineContact && (hit || (serving && (strike || input.rcvJustPressed)))) {
+          const spike = hit?.hitboxKind === 'spikeHand';
+          const action = spike || serving ? 'spike' : hit?.hitboxKind === 'block' ? 'block'
+            : hit?.hitboxKind === 'diveReach' ? 'slide' : 'rcv';
+          const preview = AuthoritativeVolleyballSim.previewContact(
+            this.onlineRoom.seats, latest, owner.seatIndex, flight, localPlayer,
+            (spike ? localPlayer.spikeAimX : localPlayer.pendingActionAimX) ?? axisX,
+            (spike ? localPlayer.spikeAimY : localPlayer.pendingActionAimY) ?? axisY,
+            action, !!localPlayer.pendingIsFeint, localPlayer.spikeDepthOverride ?? null,
+            !!this.onlineSkillPreview, hit?.hitboxY);
+          if (preview) {
+            this.onlineContact = { ...preview, seq: this.onlineLastInputSeq, age: 0 };
+            if (spike) localPlayer.spikeContactApplied = true;
+            localPlayer.pendingActionIntent = null;
+          }
+        }
+      }
+
       // Immediate 0 ms local run & jump prediction during active rally or serve toss
-      const wantsPredJump = this.separateJumpButton
-        ? Boolean(input.jumpHeld || input.jumpJustPressed)
-        : Boolean(input.jumpHeld || input.jumpJustPressed || input.spikeJustPressed);
+      let wantsPredJump = input.jumpJustPressed;
+      if (localPlayer && latest?.rallyPhase === 'rally') {
+        const special = hasCharacteristic(localPlayer, 'gust_approach') ||
+          hasCharacteristic(localPlayer, 'energize_approach');
+        wantsPredJump = special ? !!input.jumpJustReleased : stepUniversalJumpCharge(localPlayer, {
+          chargeHeld: input.jumpHeld && !localPlayer.receiveStanceActive,
+          chargeJustPressed: input.jumpJustPressed && !localPlayer.receiveStanceActive,
+          chargeJustReleased: !!input.jumpJustReleased, dt,
+        }).shouldLaunch;
+        if (input.blockJustPressed && Math.abs(localPlayer.x - CONFIG.court.netX) <= 135 &&
+            !hasCharacteristic(localPlayer, 'block_hold_charge')) wantsPredJump = true;
+      }
       if (localPlayer && (this.rallyPhase === 'rally' || this.rallyPhase === 'serve_tossed')) {
         localPlayer.prevX = localPlayer.x;
         localPlayer.prevY = localPlayer.y;
@@ -1608,8 +1696,27 @@ export class VolleyballEngine {
     }
 
     // 2. Sample smoothed interpolated snapshot from authoritative 30Hz stream (48ms delay)
-    const snap = client.interpolator.sample(Date.now()) ?? client.getState().latestSnapshot;
-    if (snap) {
+    const rendered = client.interpolator.sample(Date.now());
+    const ack = latest?.lastProcessedSeqByClient[this.onlineLocalClientId ?? ''] ?? -1;
+    const reset = !latest || latest.rallyPhase === 'point_scored' || !!latest.winner;
+    if (this.onlineSkillPreview && (reset || ack >= this.onlineSkillPreview.seq ||
+        (this.onlineSkillPreview.age += dt) > 0.35)) this.onlineSkillPreview = null;
+    if (this.onlineContact) {
+      const pending = this.onlineContact;
+      if (reset || latest?.rallyPhase === 'serve_ready' || ack >= pending.seq ||
+          (pending.age += dt) > 0.35) {
+        this.onlineContact = null;
+        this.onlineContactTick = latest?.tick ?? -1;
+      } else {
+        // No player collisions or scoring during speculative flight.
+        stepBallPhysics(pending.ball, dt, [], { enableHitContacts: false });
+      }
+    }
+    const snap = latest && (!rendered || rendered.tick < this.onlineContactTick || latest.rallyPhase !== rendered.rallyPhase ||
+      latest.leftScore !== rendered.leftScore || latest.rightScore !== rendered.rightScore ||
+      latest.touchTeam !== rendered.touchTeam || latest.touchCount !== rendered.touchCount)
+      ? latest : rendered ?? latest;
+    if (snap && snap.tick >= this.onlineScoreTick) {
       this.ball.prevX = this.ball.x;
       this.ball.prevY = this.ball.y;
       this.ball.x = snap.ball.x;
@@ -1625,11 +1732,18 @@ export class VolleyballEngine {
       this.ball.isSkyballServe = Boolean(snap.ball.isSkyballServe);
       this.ball.straightFlightActive = Boolean(snap.ball.straightFlightActive);
       this.ball.ballTrailElement = snap.ball.ballTrailElement ?? 'none';
+      this.ball.contactLockTimer = snap.ball.contactLockTimer ?? 0;
+      this.ball.lastTouchPlayerId = snap.ball.lastTouchPlayerId ?? null;
+      this.ball.sweetSpotActive = !!snap.ball.sweetSpotActive;
+      this.ball.isServeBall = !!snap.ball.isServeBall;
+      this.ball.lastAttackerAttack = snap.ball.lastAttackerAttack;
+      this.ball.shieldDamageMult = snap.ball.shieldDamageMult;
+      if (this.onlineContact) Object.assign(this.ball, this.onlineContact.ball);
       this.ball.rotation += (this.ball.vx * 0.012 + this.ball.spin * 0.4) * dt;
       this.onlineLastBallVx = this.ball.vx;
       if (this.ball.inPlay && snap.rallyPhase !== 'point_scored' && snap.rallyPhase !== 'serve_ready') {
         this.updateBallTrail();
-        const latestBall = client.getState().latestSnapshot?.ball ?? snap.ball;
+        const latestBall = this.onlineContact?.ball ?? latest?.ball ?? snap.ball;
         this.prediction = predictBallTrajectory({
           ...this.ball,
           x: latestBall.x,
@@ -1656,17 +1770,18 @@ export class VolleyballEngine {
           : 0;
 
       const localAckSeq = this.onlineLocalClientId
-        ? (snap.lastProcessedSeqByClient[this.onlineLocalClientId] ?? 0)
+        ? ((latest ?? snap).lastProcessedSeqByClient[this.onlineLocalClientId] ?? 0)
         : 0;
-      const latestServerSnap = client.getState().latestSnapshot ?? snap;
+      const latestServerSnap = latest ?? snap;
 
-      for (const np of snap.players) {
+      for (const remote of snap.players) {
+        const np = owner?.seatIndex === remote.seatIndex ? owner : remote;
         const entity = this.players[np.seatIndex];
         if (!entity) continue;
         const isLocalControlled =
           !this.onlineIsSpectator &&
           this.onlineLocalClientId !== null &&
-          np.clientId === this.onlineLocalClientId;
+          owner?.seatIndex === np.seatIndex;
 
         const wasGrounded = entity.grounded;
         if (isLocalControlled) {
@@ -1702,12 +1817,30 @@ export class VolleyballEngine {
         // Sync lightweight animation & state fields for 1:1 rig parity with offline
         entity.stamina = np.stamina;
         entity.maxStamina = np.maxStamina;
+        if (np.runtime) entity.charState = { ...np.runtime, flags: { ...np.runtime.flags }, stacks: { ...np.runtime.stacks } };
+        entity.takeoffVx = np.takeoffVx ?? 0;
+        entity.teamTempoBuffTimer = np.teamTempoBuffTimer ?? 0;
         entity.skillCooldown = np.skillCooldown;
-        entity.skillActiveTimer = np.skillActive ? 0.3 : 0;
-        entity.spikePhase = np.spikePhase ?? 'none';
-        entity.activeAttackType = np.attackKind ?? null;
-        entity.jumpChargeRatio = np.jumpChargeRatio ?? 0;
-        entity.jumpChargeActive = (np.jumpChargeRatio ?? 0) > 0.02;
+        entity.skillActiveTimer = np.skillActiveTimer ?? (np.skillActive ? 0.3 : 0);
+        entity.skillArmed = np.skillArmed ?? false;
+        entity.actionCooldown = np.actionCooldown ?? 0;
+        if (!isLocalControlled || snap.rallyPhase !== 'rally') {
+          entity.receiveStanceActive = false;
+          entity.receiveStanceHoldSec = 0;
+          entity.spikeWindowPhase = 'none';
+          entity.pendingActionIntent = null;
+          entity.blockingActiveTimer = 0;
+        }
+        if (!entity.spikeWindowPhase || entity.spikeWindowPhase === 'none') {
+          entity.spikePhase = np.spikePhase ?? 'none';
+          entity.activeAttackType = np.attackKind ?? null;
+        }
+        if (!isLocalControlled || snap.rallyPhase !== 'rally' || localAckSeq >= this.onlineLastInputSeq ||
+            hasCharacteristic(entity, 'gust_approach') || hasCharacteristic(entity, 'energize_approach')) {
+          entity.jumpChargeRatio = np.jumpChargeRatio ?? 0;
+          entity.jumpChargeActive = np.jumpChargeActive ?? false;
+          entity.jumpChargePeakBoom = np.jumpChargePeakBoom ?? false;
+        }
         if (np.approachStage) {
           entity.approachStage = np.approachStage;
         } else {
@@ -1715,6 +1848,20 @@ export class VolleyballEngine {
         }
         entity.lockedPose = np.pose !== 'idle' && np.pose !== 'run' && np.pose !== 'jump' ? np.pose : null;
         entity.animLockTimer = entity.lockedPose ? (np.animLockSec ?? 0.16) : 0;
+        if (isLocalControlled && entity.pendingActionIntent && entity.pendingActionTimer) {
+          if (entity.pendingActionIntent === 'receive' || entity.pendingActionIntent === 'set' ||
+              entity.pendingActionIntent === 'dive') entity.lockedPose = entity.pendingActionIntent;
+          entity.animLockTimer = entity.pendingActionTimer;
+        }
+        if (isLocalControlled && this.onlineSkillPreview) {
+          entity.skillActiveTimer = Math.max(0, 0.35 - this.onlineSkillPreview.age);
+          entity.lockedPose = entity.data.skill.poseName;
+          entity.animLockTimer = entity.skillActiveTimer;
+        }
+        if (isLocalControlled && this.onlineContact?.pose) {
+          entity.lockedPose = this.onlineContact.pose;
+          entity.animLockTimer = 0.1;
+        }
         if (np.conditionKind) {
           const cond = ensureConditionState(entity);
           cond.kind = np.conditionKind;
@@ -2359,8 +2506,10 @@ export class VolleyballEngine {
 
   public canSwitchHumanCharacter(): boolean {
     if (this.screen !== 'playing') return false;
-    // Automatically hidden/disabled in Online Multiplayer (role-locked seats) and single-role Tutorial
-    if (this.mode === 'online') return false;
+    if (this.mode === 'online') {
+      return !this.onlineIsSpectator && this.onlineRoom?.allowCharacterSwitch === true &&
+        this.onlineRoom.seats.some(s => s.team === this.onlineLocalTeam && s.isAi);
+    }
     if (this.tutorialSession?.active) return false;
     const leftPlayers = this.players.filter((p) => p.data.team === 'left');
     return leftPlayers.length >= 2;
@@ -2372,6 +2521,9 @@ export class VolleyballEngine {
    */
   public switchHumanCharacter(targetRole?: PlayerRole): boolean {
     if (!this.canSwitchHumanCharacter()) return false;
+    if (this.mode === 'online') {
+      return this.onlineClient?.switchPlayer(this.onlineControlEpoch, targetRole) ?? false;
+    }
     if (this.switchCharCooldown > 0) return false;
 
     const leftPlayers = this.players.filter((p) => p.data.team === 'left');
@@ -2516,6 +2668,13 @@ export class VolleyballEngine {
   }
 
   private clearInputs(): void {
+    if (this.onlineClient && !this.onlineIsSpectator && this.screen === 'playing') {
+      this.onlineLastInputSeq = this.onlineClient.sendInput({
+        controlEpoch: this.onlineControlEpoch, left: false, right: false, jump: false,
+        action: false, skill: false, axisX: 0, axisY: 0,
+      });
+      this.onlineLastInputSig = '';
+    }
     this.keysDown.clear();
     this.mouseButtonsDown.clear();
     this.virtualDown.clear();
@@ -4959,33 +5118,9 @@ export class VolleyballEngine {
 
     // Hold-to-Receive Stance (Hold K / RCV on ground when defending / Touch 1)
     const leftTeamTouches = this.rules.touchTeam === 'left' ? this.rules.touchCount : 0;
-    const ballHighOverheadNow = this.ball.y < player.y - 78 * player.data.heightScale;
-    const isTouch2SetContext =
-      leftTeamTouches === 1 || (leftTeamTouches === 2 && ballHighOverheadNow);
-    const wantsHoldReceiveStance =
-      player.grounded &&
-      Boolean(input.rcvHeld) &&
-      !isTouch2SetContext &&
-      this.rallyPhase === 'rally';
-
-    if (wantsHoldReceiveStance) {
-      player.receiveStanceActive = true;
-      player.receiveStanceHoldSec = (player.receiveStanceHoldSec ?? 0) + dt;
-      // Slower grounded shuffle (~58%) in low forearm stance, trading speed for zero-whiff auto-receive!
-      moveSpeedMult *= 0.58;
-      if (player.actionCooldown <= 0 && this.ball.contactLockTimer <= 0) {
-        player.pendingActionIntent = 'receive';
-        player.pendingActionTimer = Math.max(player.pendingActionTimer ?? 0, 0.08);
-        // Pressing right before contact (<= 180ms) rewards PERFECT receive; holding early guarantees safe GOOD!
-        player.pendingActionGrade = (player.receiveStanceHoldSec ?? 0) <= 0.18 ? 'PERFECT' : 'GOOD';
-        player.pendingActionAimX = rawMoveDir;
-        player.lockedPose = 'receive';
-        player.animLockTimer = Math.max(player.animLockTimer, 0.06);
-      }
-    } else {
-      player.receiveStanceActive = false;
-      player.receiveStanceHoldSec = 0;
-    }
+    const wantsHoldReceiveStance = holdReceive(player, this.ball, leftTeamTouches,
+      !!input.rcvHeld && this.rallyPhase === 'rally', rawMoveDir, dt);
+    if (wantsHoldReceiveStance) moveSpeedMult *= 0.58;
 
     // Data-driven Characteristic input & approach gauge (energize_approach, gust_approach, midair_hold_charge, block_hold_charge)
     const charOutcome = this.characteristics.handleCharacteristicInput(player, input, dt);
@@ -5235,7 +5370,7 @@ export class VolleyballEngine {
     }
 
     // Grounded RCV / SET action (Touch 2 Set triggers immediately on press; Touch 1 Receive uses Hold Stance or quick tap)
-    if (input.rcvJustPressed && (isTouch2SetContext || !wantsHoldReceiveStance)) {
+    if (input.rcvJustPressed && !wantsHoldReceiveStance) {
       player.actionBufferTimer = CONFIG.physics.actionBufferTime;
     }
     if (player.actionBufferTimer > 0 && player.actionCooldown <= 0 && !wantsHoldReceiveStance) {
@@ -5515,67 +5650,7 @@ export class VolleyballEngine {
       }
     }
 
-    // Independent 5-stage Spike Contact Window state machine:
-    // windup -> contact_prep -> contact_window -> follow_through -> recovery -> none
-    // Hitbox overlap is resolved in stepBallPhysics() ONLY during contact_window!
-    const swPhase = player.spikeWindowPhase ?? 'none';
-    if (swPhase !== 'none') {
-      if (
-        player.grounded &&
-        (swPhase === 'windup' || swPhase === 'contact_prep' || swPhase === 'contact_window')
-      ) {
-        player.spikeWindowPhase = 'recovery';
-        player.spikeWindowTimer = 0.06;
-        player.spikePhase = 'follow';
-        player.actionAnimPhase = 'recovery';
-      } else {
-        player.spikeWindowTimer = (player.spikeWindowTimer ?? 0) - dt * mods.animSpeedMult;
-        if ((player.spikeWindowTimer ?? 0) <= 0) {
-          const prof = CONFIG.attacks[player.activeAttackType ?? player.spikeDesiredAttackType ?? 'open'];
-          if (swPhase === 'windup') {
-            player.spikeWindowPhase = 'contact_prep';
-            player.spikeWindowTimer = CONFIG.spikeWindow.contactPrepSec;
-            player.spikePhase = 'windup';
-            player.actionAnimPhase = 'anticipation';
-          } else if (swPhase === 'contact_prep') {
-            player.spikeWindowPhase = 'contact_window';
-            player.spikeWindowTimer = CONFIG.spikeWindow.contactWindowSec;
-            player.spikePhase = 'swing';
-            player.actionAnimPhase = 'execution';
-          } else if (swPhase === 'contact_window') {
-            if (!player.spikeContactApplied && !player.data.isHuman) {
-              this.ai.recordSwingWhiff(player, this.ball);
-            }
-            player.spikeWindowPhase = 'follow_through';
-            player.spikeWindowTimer = prof.followSec;
-            player.spikePhase = 'follow';
-            player.actionAnimPhase = 'recovery';
-          } else if (swPhase === 'follow_through') {
-            player.spikeWindowPhase = 'recovery';
-            player.spikeWindowTimer = CONFIG.spikeWindow.recoverySec;
-            player.spikePhase = 'follow';
-            player.actionAnimPhase = 'recovery';
-          } else {
-            player.spikeWindowPhase = 'none';
-            player.spikeWindowTimer = 0;
-            player.spikePhase = 'none';
-            player.spikePhaseTimer = 0;
-            player.activeAttackType = null;
-            player.spikeDesiredAttackType = null;
-            player.spikeVariant = null;
-            player.spikeInputLocked = false;
-            player.spikeDirHoldNorm = 0;
-            player.spikeForcedGrade = null;
-            player.spikeContactApplied = false;
-            player.actionAnimPhase = 'none';
-            player.actionAnimKind = 'none';
-          }
-        }
-      }
-    } else if (player.spikePhase !== 'none') {
-      player.spikePhase = 'none';
-      player.spikePhaseTimer = 0;
-    }
+    advanceSpikeWindow(player, dt, mods.animSpeedMult, () => this.ai.recordSwingWhiff(player, this.ball));
   }
 
   private movePlayerHorizontal(
@@ -5591,18 +5666,8 @@ export class VolleyballEngine {
     if (!player.grounded) {
       stepAerialMovement(player, dir, dt, speedFactor * feverSpeedMult);
     } else {
-      const maxSpeed = CONFIG.physics.playerBaseSpeed * mods.speedMult * speedFactor * feverSpeedMult;
-      const baseAccel = CONFIG.physics.playerAccelGround * mods.speedMult * feverSpeedMult;
-
+      player.vx = groundVelocity(prevVx, dir, dt, mods.speedMult * feverSpeedMult, speedFactor);
       if (dir !== 0) {
-        const isReversing = Math.abs(prevVx) > 24 && Math.sign(prevVx) !== Math.sign(dir);
-        const accelMult = isReversing
-          ? CONFIG.physics.playerReverseBrakeMult
-          : CONFIG.physics.playerAccelStartMult;
-        player.vx += dir * baseAccel * accelMult * dt;
-        if (Math.abs(player.vx) > maxSpeed) {
-          player.vx = Math.sign(player.vx) * maxSpeed;
-        }
         // Subtle court sneaker squeak when reversing sprint direction sharply on hardwood floor
         if (Math.abs(prevVx) > 220 && Math.sign(prevVx) !== Math.sign(dir)) {
           this.sound.playShoeSqueak(player.data.isHuman ? 0.9 : 0.45, player.x);
@@ -5612,11 +5677,6 @@ export class VolleyballEngine {
         const friction = CONFIG.physics.playerFrictionGround * dt;
         if (Math.abs(prevVx) > 260 && Math.abs(prevVx) - friction < 235) {
           this.sound.playShoeSqueak(player.data.isHuman ? 0.72 : 0.35, player.x);
-        }
-        if (Math.abs(player.vx) <= friction) {
-          player.vx = 0;
-        } else {
-          player.vx -= Math.sign(player.vx) * friction;
         }
       }
     }
@@ -6070,6 +6130,7 @@ export class VolleyballEngine {
   private dispatchTouchFeedback(params: {
     candidates: readonly TouchFeedbackKind[];
     player: PlayerEntity;
+    contact?: { x: number; y: number };
     prevVx: number;
     outVx: number;
     outVy: number;
@@ -6080,6 +6141,7 @@ export class VolleyballEngine {
     label?: string;
     skipAudio?: boolean;
   }): ResolvedTouchFeedbackPlan {
+    const contact = params.contact ?? this.ball;
     const touchId = ++this.touchSeq;
     const kind = selectPrimaryTouchKind(params.candidates);
     const speedPx = Math.hypot(params.outVx, params.outVy);
@@ -6092,8 +6154,8 @@ export class VolleyballEngine {
     const packet: TouchFeedbackPacket = {
       touchId,
       kind,
-      x: this.ball.x,
-      y: this.ball.y,
+      x: contact.x,
+      y: contact.y,
       outVx: params.outVx,
       outVy: params.outVy,
       speedPx,
@@ -6122,7 +6184,7 @@ export class VolleyballEngine {
       this.incomingTrail.clear();
       this.ball.trail.length = 0;
       this.trailCount = 1;
-      Object.assign(this.trailPool[0], { x: this.ball.x, y: this.ball.y, speed: speedPx });
+      Object.assign(this.trailPool[0], { x: contact.x, y: contact.y, speed: speedPx });
       this.trailHead = 1;
     }
     if (plan.cancelPreviousShake) {
@@ -6146,16 +6208,16 @@ export class VolleyballEngine {
         params.outVy,
         plan.cameraKickPx,
         plan.cameraZoomBoost,
-        this.ball.x,
-        this.ball.y,
+        contact.x,
+        contact.y,
         plan.cancelPreviousShake
       );
     }
     if (plan.cameraZoomBoost > 0 || plan.cameraTrackRebound) {
       this.spikeZoomTimer = Math.min(plan.cameraQuickReturnSec, 0.24);
       this.skillZoomBoost = Math.min(0.03, plan.cameraZoomBoost);
-      this.camFocusX = plan.cameraTrackRebound ? this.ball.x + params.outVx * 0.08 : this.ball.x;
-      this.camFocusY = plan.cameraTrackRebound ? this.ball.y + params.outVy * 0.08 : this.ball.y;
+      this.camFocusX = plan.cameraTrackRebound ? contact.x + params.outVx * 0.08 : contact.x;
+      this.camFocusY = plan.cameraTrackRebound ? contact.y + params.outVy * 0.08 : contact.y;
     }
     if (plan.cameraTiltDeg > 0) {
       this.triggerCinematicDutchTilt(params.outVx >= 0 ? 1 : -1, plan.cameraTiltDeg, plan.cameraQuickReturnSec);
@@ -6164,7 +6226,7 @@ export class VolleyballEngine {
     // 4. H-scaled point-of-contact VFX + single offset callout
     this.effects.spawnTouchFeedbackCue(plan, packet);
     if (plan.allowFullscreenFlash) {
-      this.effects.triggerBaseImpactFrame('bw', this.ball.x, this.ball.y, 2);
+      this.effects.triggerBaseImpactFrame('bw', contact.x, contact.y, 2);
     }
 
     // 5. Deduplicated audio cue per touchId

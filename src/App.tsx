@@ -2636,6 +2636,7 @@ export default function App() {
             onClaimRankMilestone={handleClaimRankMilestone}
             onSendEmote={handleSendOnlineEmote}
             onLeaveRoom={handleOnlineLeaveRoom}
+            onSwitchSetting={enabled => mpClientRef.current?.setSwitchSetting(enabled)}
             onToggleReady={(ready: boolean) => {
               mpClientRef.current?.setReady(ready);
             }}

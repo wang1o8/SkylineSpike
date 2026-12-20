@@ -198,7 +198,7 @@ export class SnapshotInterpolator {
     const alpha = span > 0 ? Math.max(0, Math.min(1, (renderServerTimeMs - older.serverTime) / span)) : 1;
 
     const ballJump = Math.hypot(newer.ball.x - older.ball.x, newer.ball.y - older.ball.y);
-    const snapBall = older.rallyPhase !== newer.rallyPhase || ballJump > TELEPORT_SNAP_THRESHOLD_PX;
+    const snapBall = older.touchTeam !== newer.touchTeam || older.touchCount !== newer.touchCount || older.rallyPhase !== newer.rallyPhase || ballJump > TELEPORT_SNAP_THRESHOLD_PX;
     const ball: NetBallSnapshot = snapBall
       ? { ...newer.ball }
       : {
@@ -426,6 +426,7 @@ export class MultiplayerClient {
     };
 
     socket.onmessage = (event) => {
+      if (socket !== this.ws) return;
       const text = typeof event.data === 'string' ? event.data : '';
       if (!text) return;
       let msg: ServerMessage;
@@ -442,7 +443,10 @@ export class MultiplayerClient {
     };
 
     socket.onclose = () => {
+      if (this.ws && socket !== this.ws) return;
       this.stopPingLoop();
+      this.interpolator.clear();
+      this.state.latestSnapshot = null;
       if (this.ws === socket) {
         this.ws = null;
       }
@@ -575,6 +579,16 @@ export class MultiplayerClient {
     this.send({ type: 'select_character', characterId });
   }
 
+  public setSwitchSetting(enabled: boolean): void {
+    this.send({ type: 'switch_setting', enabled });
+  }
+
+  public switchPlayer(epoch: number, role?: import('../types').PlayerRole): boolean {
+    return this.send({ type: 'switch_player', epoch, role });
+  }
+
+  private lastEventTick = -1;
+
   public startMatch(allowSoloBot: boolean = false): void {
     this.send({ type: 'start_match', allowSoloBot });
   }
@@ -638,6 +652,11 @@ export class MultiplayerClient {
             !msg.room.seats.some((s) => s.clientId === this.state.clientId)
         );
         const changedRoom = this.state.room?.roomCode !== msg.room.roomCode;
+        if (changedRoom || msg.room.status === 'lobby' || msg.room.status === 'countdown') {
+          this.interpolator.clear();
+          this.lastEventTick = -1;
+          this.state.latestSnapshot = null;
+        }
         this.patchState({
           room: msg.room,
           isSpectator,
@@ -680,15 +699,21 @@ export class MultiplayerClient {
       }
 
       case 'match_snapshot': {
+        if (msg.snapshot.roomCode !== this.state.room?.roomCode ||
+            msg.snapshot.tick < (this.state.latestSnapshot?.tick ?? -1)) return;
         this.interpolator.push(msg.snapshot, Date.now());
         this.patchState({ latestSnapshot: msg.snapshot });
         return;
       }
 
       case 'match_events': {
-        if (msg.events.length > 0) {
+        if (msg.roomCode !== this.state.room?.roomCode) return;
+        // The room sends a single ordered batch per simulation step. Preserve siblings.
+        const fresh = msg.events.filter(ev => ev.tick > this.lastEventTick);
+        if (fresh.length > 0) {
+          this.lastEventTick = Math.max(...fresh.map(ev => ev.tick));
           for (const listener of this.eventListeners) {
-            listener(msg.events);
+            listener(fresh);
           }
         }
         return;

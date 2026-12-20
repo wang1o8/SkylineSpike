@@ -50,6 +50,7 @@ interface MultiplayerOverlayProps {
   onClaimRankMilestone: (tierId: RankTierId) => { claimed: boolean; message: string };
   onSendEmote: (emoteId: QuickEmoteId) => void;
   onLeaveRoom: () => void;
+  onSwitchSetting: (enabled: boolean) => void;
   onToggleReady: (ready: boolean) => void;
   onSelectSlot: (seatIndex: number) => void;
   onSelectCharacter: (characterId: string) => void;
@@ -102,6 +103,7 @@ export function MultiplayerOverlay({
   onClaimRankMilestone,
   onSendEmote,
   onLeaveRoom,
+  onSwitchSetting,
   onToggleReady,
   onSelectSlot,
   onSelectCharacter,
@@ -426,6 +428,13 @@ export function MultiplayerOverlay({
                 </div>
               )}
 
+              <label className="flex items-center gap-2 text-xs font-bold">
+                <input type="checkbox" data-testid="online-switch-setting"
+                  checked={room.allowCharacterSwitch === true}
+                  disabled={!isHost || room.status !== 'lobby' || room.allowCharacterSwitch === undefined}
+                  onChange={e => onSwitchSetting(e.currentTarget.checked)} />
+                Cho phép đổi nhân vật
+              </label>
               <div className="flex shrink-0 items-center gap-2">
                 {!isHost && mySeat && (
                   <MangaButton

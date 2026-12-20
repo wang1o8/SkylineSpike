@@ -20,11 +20,16 @@ import {
   restoreBetweenRallyStamina,
   tickCharacterTimersAndStamina,
 } from '../characterSystem.ts';
+import { advanceAction, armAction } from './actions.ts';
+import { holdReceive, onlineVelocity } from '../courtMotion.ts';
 import { CONFIG } from '../config.ts';
 import { ConditionSystem, createInitialConditionState } from '../conditionSystem.ts';
 import { resolveCharacterBreakthroughScaling } from '../progression.ts';
 import { resolveSpecializationModifiers } from '../specialization.ts';
 import {
+  beginLandingRecovery,
+  stepApproachAndJumpState,
+  stepUniversalJumpCharge,
   computeEffectiveAirGravity,
   computeSpikeJumpVelocity,
 } from '../jumpController.ts';
@@ -54,8 +59,10 @@ import {
   getServeTossOrigin,
 } from '../serveController.ts';
 import {
+  awardPoint,
   createInitialRulesState,
   evaluateSpikeTimingWithBias,
+  evaluateSpikeTiming,
   registerBallTouch,
   resetRallyTouches,
   resolveFloorLanding,
@@ -338,6 +345,33 @@ export class AuthoritativeVolleyballSim {
   public players: PlayerEntity[];
 
   private seats: RoomSeatState[];
+  private control = new Map<string, { epoch: number; tick: number }>();
+
+  public switchPlayer(id: string, epoch: number, role?: RoomSeatState['role']): boolean {
+    const current = this.seats.find(s => s.clientId === id && s.connected && !s.isAi);
+    const last = this.control.get(id);
+    if (!current || epoch !== (last?.epoch ?? 0) ||
+        (last && (this.tick - last.tick) * CONFIG.canvas.fixedDt < 0.2)) return false;
+    const order = ['WS', 'MB', 'S'];
+    const roles = role ? [role] : [1, 2].map(i => order[(order.indexOf(current.role) + i) % 3]);
+    const next = roles.map(r => this.seats.find(s => s.team === current.team &&
+      s.role === r && s.isAi && !s.clientId)).find(Boolean);
+    if (!next) return false;
+    // Swap controllers only. Lobby reservations, characters and physics stay in place.
+    for (const key of ['clientId', 'isAi', 'connected', 'playerName', 'pingMs'] as const) {
+      const old = current[key];
+      Object.assign(current, { [key]: next[key] });
+      Object.assign(next, { [key]: old });
+    }
+    const outgoing = this.players[current.seatIndex];
+    outgoing.data.isHuman = false;
+    outgoing.receiveStanceActive = outgoing.jumpChargeActive = false;
+    outgoing.receiveStanceHoldSec = outgoing.jumpChargeHoldSec = 0;
+    this.players[next.seatIndex].data.isHuman = true;
+    this.control.set(id, { epoch: epoch + 1, tick: this.tick });
+    this.inputsByClient.delete(id);
+    return true;
+  }
   private ai: TeamAICoordinator;
   private difficulty: Difficulty;
   private inputsByClient: Map<string, SeatInputRuntime> = new Map();
@@ -394,7 +428,19 @@ export class AuthoritativeVolleyballSim {
    * Disconnected human seats seamlessly receive AI assistance until the player reconnects.
    */
   public syncSeats(nextSeats: RoomSeatState[]): void {
-    this.seats = nextSeats.map((s) => ({ ...s }));
+    // Reconnection updates the controller wherever it currently plays.
+    for (const seat of this.seats) {
+      if (!seat.clientId) continue;
+      const owner = nextSeats.find(s => s.clientId === seat.clientId);
+      seat.connected = Boolean(owner?.connected);
+      if (!seat.connected) {
+        this.inputsByClient.delete(seat.clientId);
+        if (!owner) {
+          seat.isAi = true;
+          seat.clientId = null;
+        }
+      }
+    }
     for (let i = 0; i < this.players.length; i++) {
       const seat = this.seats[i];
       if (!seat) continue;
@@ -406,8 +452,9 @@ export class AuthoritativeVolleyballSim {
    * Queues the latest validated client input frame. Monotonically ignores stale sequence numbers.
    */
   public submitInput(clientId: string, frame: PlayerInputFrame): boolean {
-    const prevSeq = this.lastProcessedSeqByClient[clientId] ?? -1;
-    if (frame.seq < prevSeq) return false;
+    if ((frame.controlEpoch ?? 0) !== (this.control.get(clientId)?.epoch ?? 0)) return false;
+    const prevSeq = this.inputsByClient.get(clientId)?.latest.seq ?? this.lastProcessedSeqByClient[clientId] ?? -1;
+    if (!Number.isSafeInteger(frame.seq) || frame.seq <= prevSeq) return false;
 
     const existing = this.inputsByClient.get(clientId);
     if (!existing) {
@@ -448,7 +495,7 @@ export class AuthoritativeVolleyballSim {
       if (frame.feint) existing.pendingFeint = true;
       existing.latest = { ...frame };
     }
-    this.lastProcessedSeqByClient[clientId] = frame.seq;
+
     return true;
   }
 
@@ -474,6 +521,7 @@ export class AuthoritativeVolleyballSim {
 
   private setupServePositions(): void {
     this.ai.reset();
+    this.inputsByClient.clear();
     this.rules = resetRallyTouches(this.rules);
     this.rallyPhase = 'serve_ready';
     this.serveWaitTimer = 0;
@@ -499,7 +547,17 @@ export class AuthoritativeVolleyballSim {
       p.animLockTimer = 0;
       p.lockedPose = null;
       p.blockingActiveTimer = 0;
+      p.receiveStanceActive = false;
+      p.receiveStanceHoldSec = 0;
       p.spikePhase = 'none';
+      p.jumpChargeActive = p.jumpChargePeakBoom = p.spikeInputLocked = false;
+      p.jumpChargeRatio = p.jumpChargeHoldSec = p.jumpBufferTimer = 0;
+      p.approachStage = 'IDLE';
+      p.spikeWindowPhase = 'none';
+      p.spikeBufferTimer = 0;
+      p.pendingActionIntent = null;
+      p.pendingActionTimer = 0;
+      p.activeAttackType = null;
       restoreBetweenRallyStamina(p);
     }
 
@@ -675,6 +733,8 @@ export class AuthoritativeVolleyballSim {
       characterId: this.seats[seatIndex]?.characterId,
       x: Math.round(this.ball.x),
       y: Math.round(this.ball.y),
+      outVx: this.ball.vx, outVy: this.ball.vy,
+      skillEnhanced: isSkillEnhanced,
       isJumpServe: serveType === 'jump' || serveType === 'power',
       serveType,
       timingGrade,
@@ -713,6 +773,8 @@ export class AuthoritativeVolleyballSim {
       kind: 'score',
       tick: this.tick,
       pointWinner,
+      targetScore: this.rules.targetScore,
+      servingTeam: this.rules.servingTeam,
       leftScore: this.rules.leftScore,
       rightScore: this.rules.rightScore,
       faultReason,
@@ -729,6 +791,54 @@ export class AuthoritativeVolleyballSim {
     }
   }
 
+  /** Run the same contact rules on isolated entities. Never publish speculative events or points. */
+  public static previewContact(
+    seats: RoomSeatState[], snap: NetMatchSnapshot, seat: number, ball: BallEntity,
+    local: PlayerEntity, aimX: number, aimY: number,
+    intent: 'spike' | 'rcv' | 'slide' | 'block', feint: boolean,
+    depth: 'short' | 'deep' | null, skill: boolean, handY?: number
+  ) {
+    if (snap.rallyPhase !== 'rally' && snap.rallyPhase !== 'serve_tossed') return null;
+    if (snap.rallyPhase === 'serve_tossed' && snap.serverSeat !== seat) return null;
+
+    const sim = new AuthoritativeVolleyballSim(snap.roomCode, seats, snap.targetScore, 'normal', () => 0.5);
+    sim.ball = { ...ball };
+    sim.rallyPhase = snap.rallyPhase;
+    Object.assign(sim.rules, { touchTeam: snap.touchTeam, touchCount: snap.touchCount,
+      servingTeam: snap.servingTeam, leftScore: snap.leftScore, rightScore: snap.rightScore });
+    const shield = snap.teamShield;
+    if (shield) Object.assign(sim.teamShield, {
+      left: shield.left, right: shield.right, maxLeft: shield.maxLeft, maxRight: shield.maxRight,
+      leftChanceBallActive: shield.leftChanceBall, rightChanceBallActive: shield.rightChanceBall,
+      leftRallyBreakCount: shield.leftRallyBreakCount, rightRallyBreakCount: shield.rightRallyBreakCount,
+    });
+    for (const remote of snap.players) {
+      const p = sim.players[remote.seatIndex];
+      p.data.isHuman = remote.isHuman;
+      if (remote.runtime) p.charState = structuredClone(remote.runtime);
+      const src = remote.seatIndex === seat ? local : remote;
+      Object.assign(p, { x: src.x, y: src.y, vx: src.vx, vy: src.vy, grounded: src.grounded,
+        facing: src.facing, stamina: remote.stamina, skillCooldown: remote.skillCooldown,
+        skillArmed: remote.skillArmed ?? false, skillActiveTimer: remote.skillActiveTimer ?? 0,
+        actionCooldown: remote.actionCooldown ?? 0 });
+    }
+    const actor = sim.players[seat];
+    actor.receiveStanceActive = local.receiveStanceActive;
+    actor.pendingActionGrade = local.pendingActionGrade;
+    actor.spikeVariant = local.spikeVariant;
+    actor.pendingActionIntent = local.pendingActionIntent;
+    if (skill) activatePlayerSkill(actor);
+    if (snap.rallyPhase === 'serve_tossed') {
+      const delta = Math.abs((snap.serveMeter ?? 0) - 0.5);
+      sim.executeServe(actor, seat, snap.serveType ?? 'standing', aimX,
+        delta <= 0.11 ? 'PERFECT' : delta <= 0.26 ? 'GOOD' : 'NORMAL');
+    } else {
+      sim.triggerPlayerAction(actor, seat, aimX, aimY, intent, feint, depth, true, handY);
+    }
+    if (!sim.pendingEvents.some(e => e.kind === 'hit' || e.kind === 'serve' || e.kind === 'block')) return null;
+    return { ball: sim.ball, pose: actor.lockedPose };
+  }
+
   private triggerPlayerAction(
     player: PlayerEntity,
     seatIndex: number,
@@ -736,7 +846,8 @@ export class AuthoritativeVolleyballSim {
     aimY: number,
     explicitIntent: 'spike' | 'rcv' | 'slide' | 'block' | null = null,
     isFeint: boolean = false,
-    depthOverride: 'short' | 'deep' | null = null
+    depthOverride: 'short' | 'deep' | null = null,
+    swept = false, handY = player.y - 108
   ): boolean {
     if (player.actionCooldown > 0 || !this.ball.inPlay) return false;
     const dist = Math.hypot(this.ball.x - player.x, this.ball.y - (player.y - 68));
@@ -744,7 +855,7 @@ export class AuthoritativeVolleyballSim {
     const team = player.data.team;
     const nearNet = Math.abs(player.x - CONFIG.court.netX) <= 135;
 
-    if (dist > maxReach) {
+    if (!swept && dist > maxReach) {
       if (!player.grounded && nearNet && (explicitIntent === 'block' || explicitIntent === null)) {
         player.blockingActiveTimer = 0.42;
         player.blockAimX = aimX;
@@ -833,6 +944,8 @@ export class AuthoritativeVolleyballSim {
         seatIndex,
         x: Math.round(this.ball.x),
         y: Math.round(this.ball.y),
+        outVx: this.ball.vx, outVy: this.ball.vy,
+        skillEnhanced: player.skillActiveTimer > 0 || player.skillArmed || !!player.charState?.rallyActive,
         blockBreak: blockRes.outcome === 'block_break',
       });
       return true;
@@ -859,12 +972,14 @@ export class AuthoritativeVolleyballSim {
     let shieldBroken = false;
     let chanceBall = false;
 
-    if (!player.grounded && this.ball.y <= CONFIG.court.floorY - 115) {
+    if (explicitIntent === 'spike' || (!swept && !player.grounded && this.ball.y <= CONFIG.court.floorY - 115)) {
       // Airborne Spike / Separated Feint / Setter Dump (Touch 2 near net)
       actionKind = 'spike';
       const timingEval = evaluateSpikeTimingWithBias(player.vy, this.ball.y, player.y - 108);
       const usedSweetSpot = Boolean(this.ball.sweetSpotActive) && this.ball.lastTouchTeam === team;
-      const timing: TimingGrade = usedSweetSpot ? 'PERFECT' : timingEval.grade;
+      const timing: TimingGrade = usedSweetSpot ? 'PERFECT' : swept
+        ? evaluateSpikeTiming(player.vy, this.ball.y, handY, getCharacterGameplayModifiers(player, this.players).timingWindowMult)
+        : timingEval.grade;
       perfect = timing === 'PERFECT';
       consumeArmedSkill(player, 'spike');
       const isChanceBallCounter = consumeChanceBallBonus(this.teamShield, team);
@@ -878,7 +993,7 @@ export class AuthoritativeVolleyballSim {
               isFeint,
               depthOverride,
             });
-        spikeVariant = plan.variant;
+        spikeVariant = player.spikeVariant ?? plan.variant;
       }
 
       const resolvedDepthBand =
@@ -982,7 +1097,7 @@ export class AuthoritativeVolleyballSim {
       this.ball.lastAttackerAttack = 0;
       player.lockedPose = 'dive';
       player.animLockTimer = 0.34;
-      consumeActionStamina(player, 'dive');
+      if (!swept) consumeActionStamina(player, 'dive');
       this.events.emit('onDiveSave', {
         team,
         playerId: player.data.id,
@@ -994,7 +1109,8 @@ export class AuthoritativeVolleyballSim {
         ballY: this.ball.y,
       });
       this.ball.isSkyballServe = false;
-    } else if (sameTeamTouchCount === 1 || (sameTeamTouchCount === 2 && player.data.role === 'S')) {
+    } else if (swept ? player.pendingActionIntent === 'set' :
+      sameTeamTouchCount === 1 || (sameTeamTouchCount === 2 && player.data.role === 'S')) {
       // Touch 2 Set (or Touch 3 freeball set over net)
       actionKind = 'set';
       const isThirdTouch = sameTeamTouchCount >= 2;
@@ -1096,7 +1212,8 @@ export class AuthoritativeVolleyballSim {
       // Touch 1 Receive — applies Team Guard Shield damage / Shield Break / Chance Ball
       actionKind = 'receive';
       const incomingSpeedPx = Math.hypot(this.ball.vx, this.ball.vy);
-      const grade: TimingGrade = dist < 44 ? 'PERFECT' : 'GOOD';
+      const grade: TimingGrade = player.receiveStanceActive && player.pendingActionGrade
+        ? player.pendingActionGrade : dist < 44 ? 'PERFECT' : 'GOOD';
       const shieldOutcome = incomingFromOpponent
         ? applyReceiveToTeamShield(
             this.teamShield,
@@ -1204,6 +1321,7 @@ export class AuthoritativeVolleyballSim {
       team,
       seatIndex,
       characterId: this.seats[seatIndex]?.characterId,
+      skillEnhanced: player.skillActiveTimer > 0 || player.skillArmed || !!player.charState?.rallyActive,
       action: actionKind,
       x: Math.round(this.ball.x),
       y: Math.round(this.ball.y),
@@ -1223,6 +1341,7 @@ export class AuthoritativeVolleyballSim {
   public step(dt: number = CONFIG.canvas.fixedDt): void {
     if (this.rules.winner !== null) return;
     this.tick += 1;
+    for (const [id, input] of this.inputsByClient) this.lastProcessedSeqByClient[id] = input.latest.seq;
     tickTeamShieldTimers(this.teamShield, dt);
 
     // 1. Point celebration timer -> reset next rally
@@ -1256,7 +1375,7 @@ export class AuthoritativeVolleyballSim {
         const feintHeld = Boolean(inp.feint);
         const spikePressed = Boolean(rt && ((spikeHeld && !rt.prevSpike) || rt.pendingSpike));
         const rcvPressed = Boolean(rt && ((rcvHeld && !rt.prevRcv) || rt.pendingRcv));
-        const rcvJustReleased = Boolean(rt && !rcvHeld && rt.prevRcv);
+        const rcvJustReleased = Boolean(rt && !rcvHeld && (rt.prevRcv || rt.pendingRcv));
         const rcvHoldSec = rcvHeld ? (rt?.rcvHoldSec ?? 0) + dt : rt?.rcvHoldSec ?? 0;
         const actionPressed = Boolean(rt && ((inp.action && !rt.prevAction) || rt.pendingAction));
         const jumpPressed = Boolean(rt && ((inp.jump && !rt.prevJump) || rt.pendingJump));
@@ -1271,6 +1390,7 @@ export class AuthoritativeVolleyballSim {
             team: server.data.team,
             seatIndex,
             characterId: seat.characterId,
+            x: server.x, y: server.y - 65,
             skillName: server.data.skill.name,
           });
         }
@@ -1467,17 +1587,7 @@ export class AuthoritativeVolleyballSim {
         (stepRes.hitFloor || this.ball.y >= CONFIG.court.floorY - 30 || this.serveTossElapsed > this.serveTossMaxTimeout)
       ) {
         const oppTeam: TeamSide = server.data.team === 'left' ? 'right' : 'left';
-        const nextRules: MatchRulesState = {
-          ...this.rules,
-          leftScore: oppTeam === 'left' ? this.rules.leftScore + 1 : this.rules.leftScore,
-          rightScore: oppTeam === 'right' ? this.rules.rightScore + 1 : this.rules.rightScore,
-          servingTeam: oppTeam,
-          winner:
-            (oppTeam === 'left' ? this.rules.leftScore + 1 : this.rules.rightScore + 1) >= this.rules.targetScore
-              ? oppTeam
-              : null,
-          lastFaultReason: 'FLOOR_HIT',
-        };
+        const nextRules = awardPoint(this.rules, oppTeam, 'FLOOR_HIT');
         this.handleScorePoint(oppTeam, nextRules, 'FLOOR_HIT');
       }
 
@@ -1514,11 +1624,8 @@ export class AuthoritativeVolleyballSim {
         p.animLockTimer = Math.max(0, p.animLockTimer - dt);
         if (p.animLockTimer <= 0) p.lockedPose = null;
       }
-      if (p.blockingActiveTimer > 0) {
-        p.blockingActiveTimer = Math.max(0, p.blockingActiveTimer - dt);
-      }
-
       const mods = getCharacterGameplayModifiers(p, this.players);
+      advanceAction(p, dt, mods.animSpeedMult);
       const isHumanControlled = seat && !seat.isAi && seat.connected && seat.clientId !== null;
       const isStaggered = (p.staggerTimer ?? 0) > 0;
       let moveInput = 0;
@@ -1591,6 +1698,8 @@ export class AuthoritativeVolleyballSim {
           ? (rt?.actionHoldSec ?? 0) + dt
           : rt?.actionHoldSec ?? 0;
 
+        holdReceive(p, this.ball, this.rules.touchTeam === p.data.team ? this.rules.touchCount : 0,
+          rcvHeld && !slideJustPressed, aimX, dt);
         const charOutcome = this.characteristics.handleCharacteristicInput(
           p,
           {
@@ -1598,10 +1707,10 @@ export class AuthoritativeVolleyballSim {
             right: inp.right || inp.axisX > 0.25,
             up: inp.axisY < -0.25,
             down: inp.axisY > 0.25,
-            jumpHeld: separateJumpMode ? jumpHeld : (useExplicitChannels ? spikeHeld : inp.jump),
+            jumpHeld: jumpHeld || (!separateJumpMode && spikeHeld),
             jumpJustPressed: separateJumpMode
               ? jumpJustPressed
-              : (useExplicitChannels ? spikeJustPressed : legacyJumpJustPressed),
+              : (spikeJustPressed || jumpJustPressed),
             jumpJustReleased,
             jumpHoldDuration,
             separateJumpMode,
@@ -1649,25 +1758,18 @@ export class AuthoritativeVolleyballSim {
         const nearNet = Math.abs(p.x - CONFIG.court.netX) <= 135;
         if (useExplicitChannels) {
           if (p.grounded) {
-            if (separateJumpMode) {
-              // Dedicated jump button mode: SPIKE on ground NEVER jumps; only JUMP (or approach charge release) jumps.
-              if (jumpJustPressed && !hasGustOrEnergize) {
-                wantsJump = true;
-              }
-              if (hasGustOrEnergize && jumpJustReleased && !charOutcome.requestJump) {
-                wantsJump = true;
-              }
-            } else if (
-              spikeJustPressed &&
-              !(hasGustOrEnergize && !hasCharacteristic(p, 'gust_approach'))
-            ) {
-              // Grounded SPIKE jumps freely anytime (Gust jumps on release if charging)
-              if (!hasCharacteristic(p, 'gust_approach')) {
-                wantsJump = true;
-              }
-            }
-            if (charOutcome.requestJump) {
-              wantsJump = true;
+            const chargeHeld = jumpHeld || (!separateJumpMode && spikeHeld);
+            const press = jumpJustPressed || (!separateJumpMode && spikeJustPressed);
+            const release = jumpJustReleased || (!separateJumpMode && spikeJustReleased);
+            if (hasGustOrEnergize) {
+              p.jumpChargeActive = cState.charging;
+              p.jumpChargeRatio = cState.maxGauge > 0 ? Math.min(1, cState.gauge / cState.maxGauge) : 0;
+              wantsJump = !!charOutcome.requestJump || release || (press && !chargeHeld);
+            } else {
+              wantsJump = stepUniversalJumpCharge(p, {
+                chargeHeld: chargeHeld && !p.receiveStanceActive,
+                chargeJustPressed: press && !p.receiveStanceActive, chargeJustReleased: release, dt,
+              }).shouldLaunch;
             }
             if ((charOutcome.releasedBlockJumpMult ?? 0) > 1 || (blockJustPressed && nearNet && !hasCharacteristic(p, 'block_hold_charge'))) {
               wantsJump = true;
@@ -1776,6 +1878,7 @@ export class AuthoritativeVolleyballSim {
           team: p.data.team,
           seatIndex: i,
           characterId: seat.characterId,
+          x: p.x, y: p.y - 65,
           skillName: p.data.skill.name,
         });
       }
@@ -1786,12 +1889,7 @@ export class AuthoritativeVolleyballSim {
         if (Math.abs(p.vx) <= friction) p.vx = 0;
         else p.vx -= Math.sign(p.vx) * friction;
       } else {
-        const maxSpeed = CONFIG.physics.playerBaseSpeed * mods.speedMult;
-        const targetVx = moveInput * maxSpeed;
-        const accel = p.grounded ? CONFIG.physics.playerAccelGround : CONFIG.physics.playerAccelAir;
-        const dv = targetVx - p.vx;
-        const maxDv = accel * dt;
-        p.vx += Math.abs(dv) <= maxDv ? dv : Math.sign(dv) * maxDv;
+        p.vx = onlineVelocity(p, p.vx, p.grounded, moveInput, dt, mods.speedMult);
       }
       p.x += p.vx * dt;
 
@@ -1811,7 +1909,14 @@ export class AuthoritativeVolleyballSim {
       if (wantsJump) {
         p.jumpBufferTimer = CONFIG.physics.jumpBufferTime;
       }
-      if (p.jumpBufferTimer > 0 && (p.grounded || p.coyoteTimer > 0)) {
+      const held = seat?.clientId ? this.inputsByClient.get(seat.clientId)?.latest : undefined;
+      const jumpHeld = !isHumanControlled || !!(held?.jump || held?.block ||
+        (!held?.separateJump && held?.spike) || p.jumpChargeRatio || p.jumpChargePeakBoom);
+      const takeoff = stepApproachAndJumpState(p, {
+        moveDir: moveInput, jumpJustPressed: wantsJump, jumpHeld,
+        nearNetBlock: explicitActionIntent === 'block', dt,
+      });
+      if (takeoff.triggerTakeoff) {
         p.vy = computeSpikeJumpVelocity(p, this.players, this.ball);
         p.grounded = false;
         p.jumpBufferTimer = 0;
@@ -1835,12 +1940,13 @@ export class AuthoritativeVolleyballSim {
       }
 
       if (!p.grounded) {
-        const effGrav = computeEffectiveAirGravity(p, !p.grounded);
+        const effGrav = computeEffectiveAirGravity(p, jumpHeld);
         p.vy += effGrav * dt;
         p.y += p.vy * dt;
         p.jumpTime += dt;
         if (p.y < p.jumpPeakY) p.jumpPeakY = p.y;
         if (p.y >= CONFIG.court.floorY) {
+          beginLandingRecovery(p, Math.abs(p.vy));
           p.y = CONFIG.court.floorY;
           p.vy = 0;
           p.grounded = true;
@@ -1853,7 +1959,13 @@ export class AuthoritativeVolleyballSim {
         p.walkCycle += dt * Math.abs(p.vx) * 0.032;
       }
 
-      if (wantsAction) {
+      if (wantsAction && isHumanControlled) {
+        const touches = this.rules.touchTeam === p.data.team ? this.rules.touchCount : 0;
+        armAction(p, this.ball, touches, explicitActionIntent ?? (p.grounded ? 'rcv' : 'spike'),
+          explicitActionIntent === 'spike' ? p.spikeAimX ?? aimX : aimX, aimY, wantsAirFeint, airDepthOverride);
+        if (p.pendingActionIntent === 'dive') p.facing = p.vx < 0 ? -1 : 1;
+        p.spikeBufferTimer = 0;
+      } else if (wantsAction && !p.pendingActionIntent && !p.spikeInputLocked && this.ball.contactLockTimer <= 0 && this.ball.lastTouchPlayerId !== p.data.id) {
         const hit = this.triggerPlayerAction(
           p,
           i,
@@ -1877,8 +1989,22 @@ export class AuthoritativeVolleyballSim {
     // 4. Step sub-stepped ball physics (100% authoritative)
     const prevBallX = this.ball.x;
     const stepRes = stepBallPhysics(this.ball, dt, this.players, {
-      enableHitContacts: false,
+      enableHitContacts: true,
     });
+    const contact = stepRes.contactHit;
+    if (contact && contact.hitboxKind !== 'block') {
+      const p = contact.player;
+      const spike = contact.hitboxKind === 'spikeHand';
+      const intent = spike ? 'spike' : contact.hitboxKind === 'diveReach' ? 'slide' : 'rcv';
+      this.triggerPlayerAction(p, this.players.indexOf(p),
+        (spike ? p.spikeAimX : p.pendingActionAimX) ?? 0,
+        (spike ? p.spikeAimY : p.pendingActionAimY) ?? 0,
+        intent, !!p.pendingIsFeint, p.spikeDepthOverride ?? null, true, contact.hitboxY);
+      if (spike) p.spikeContactApplied = true;
+      p.pendingActionIntent = null;
+      p.pendingActionTimer = 0;
+      if (this.rallyPhase !== 'rally') return;
+    }
     const netX = CONFIG.court.netX;
     if (this.rallyPhase === 'rally' && !stepRes.hitNet) {
       if (
@@ -1963,6 +2089,7 @@ export class AuthoritativeVolleyballSim {
         team: blocker.data.team,
         seatIndex: Math.max(0, seatIndex),
         characterId: this.seats[Math.max(0, seatIndex)]?.characterId,
+        skillEnhanced: blocker.skillActiveTimer > 0 || blocker.skillArmed || !!blocker.charState?.rallyActive,
         x: Math.round(this.ball.x),
         y: Math.round(this.ball.y),
         outVx: Math.round(this.ball.vx),
@@ -1993,6 +2120,7 @@ export class AuthoritativeVolleyballSim {
       tick: this.tick,
       serverTime: nowMs,
       rallyPhase: this.rallyPhase,
+      serverSeat: this.players.indexOf(this.getServerPlayer()),
       serveMeter:
         this.rallyPhase === 'serve_tossed'
           ? Math.round(computeServeTimingProgress(this.serveTossElapsed, this.serveTossIdealTime) * 1000) / 1000
@@ -2046,6 +2174,15 @@ export class AuthoritativeVolleyballSim {
           stamina: Math.round(p.stamina),
           maxStamina: Math.round(p.maxStamina),
           skillCooldown: Math.round(p.skillCooldown * 100) / 100,
+          controlEpoch: seat?.clientId ? this.control.get(seat.clientId)?.epoch ?? 0 : 0,
+          runtime: p.charState ? { ...p.charState, flags: { ...p.charState.flags }, stacks: { ...p.charState.stacks } } : undefined,
+          jumpChargeActive: p.jumpChargeActive,
+          jumpChargePeakBoom: p.jumpChargePeakBoom,
+          takeoffVx: p.takeoffVx,
+          teamTempoBuffTimer: p.teamTempoBuffTimer,
+          skillActiveTimer: p.skillActiveTimer,
+          skillArmed: p.skillArmed,
+          actionCooldown: p.actionCooldown,
           skillActive: p.skillActiveTimer > 0 || p.skillArmed,
           conditionKind: p.condition?.kind ?? 'neutral',
           isHuman: p.data.isHuman,

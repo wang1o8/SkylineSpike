@@ -1,4 +1,5 @@
 import { getCharacterGameplayModifiers } from '../characterSystem.ts';
+import { onlineVelocity } from '../courtMotion.ts';
 import { CONFIG } from '../config.ts';
 import { computeEffectiveAirGravity, computeSpikeJumpVelocity } from '../jumpController.ts';
 import type { BallEntity, PlayerEntity, RallyPhase } from '../types.ts';
@@ -61,12 +62,7 @@ export function stepPredictedKinematics(
   const mods = getCharacterGameplayModifiers(player, allPlayers);
   let { x, y, vx, vy, grounded } = state;
 
-  const maxSpeed = CONFIG.physics.playerBaseSpeed * mods.speedMult;
-  const targetVx = Math.max(-1, Math.min(1, moveInput)) * maxSpeed;
-  const accel = grounded ? CONFIG.physics.playerAccelGround : CONFIG.physics.playerAccelAir;
-  const dv = targetVx - vx;
-  const maxDv = accel * dt;
-  vx += Math.abs(dv) <= maxDv ? dv : Math.sign(dv) * maxDv;
+  vx = onlineVelocity(player, vx, grounded, moveInput, dt, mods.speedMult);
   x += vx * dt;
 
   const netHalf = CONFIG.court.netThickness * 0.5;

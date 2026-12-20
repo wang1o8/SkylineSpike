@@ -69,6 +69,7 @@ export interface LeaderboardEntry {
 
 export interface PlayerInputFrame {
   seq: number;
+  controlEpoch?: number;
   left: boolean;
   right: boolean;
   jump: boolean;
@@ -108,6 +109,7 @@ export interface RoomSnapshot {
   mode: MultiplayerMode;
   status: RoomStatus;
   hostClientId: string | null;
+  allowCharacterSwitch?: boolean;
   targetScore: number;
   countdownSec: number;
   createdAt: number;
@@ -134,6 +136,12 @@ export interface NetBallSnapshot {
   spin: number;
   lastTouchTeam: TeamSide | null;
   inPlay: boolean;
+  contactLockTimer?: number;
+  lastTouchPlayerId?: string | null;
+  sweetSpotActive?: boolean;
+  isServeBall?: boolean;
+  lastAttackerAttack?: number;
+  shieldDamageMult?: number;
   /** Lightweight special-state flags for 1:1 online trail & VFX parity */
   isThunderSpike?: boolean;
   isFloatServe?: boolean;
@@ -164,6 +172,15 @@ export interface NetPlayerSnapshot {
   maxStamina: number;
   skillCooldown: number;
   skillActive: boolean;
+  runtime?: PlayerEntity['charState'];
+  jumpChargeActive?: boolean;
+  jumpChargePeakBoom?: boolean;
+  takeoffVx?: number;
+  teamTempoBuffTimer?: number;
+  skillActiveTimer?: number;
+  skillArmed?: boolean;
+  controlEpoch?: number;
+  actionCooldown?: number;
   conditionKind?: PlayerConditionKind;
   isHuman: boolean;
   clientId: string | null;
@@ -174,6 +191,7 @@ export interface NetMatchSnapshot {
   tick: number;
   serverTime: number;
   rallyPhase: RallyPhase;
+  serverSeat?: number;
   serveMeter?: number;
   serveType?: ServeType;
   serveChargeRatio?: number;
@@ -193,12 +211,15 @@ export interface NetMatchSnapshot {
 export type NetMatchEvent =
   | {
       kind: 'serve';
+      skillEnhanced?: boolean;
       tick: number;
       team: TeamSide;
       seatIndex: number;
       characterId?: string;
       x: number;
       y: number;
+      outVx?: number;
+      outVy?: number;
       isJumpServe: boolean;
       serveType?: ServeType;
       timingGrade?: TimingGrade;
@@ -212,6 +233,7 @@ export type NetMatchEvent =
     }
   | {
       kind: 'hit';
+      skillEnhanced?: boolean;
       tick: number;
       team: TeamSide;
       seatIndex: number;
@@ -229,6 +251,7 @@ export type NetMatchEvent =
     }
   | {
       kind: 'block';
+      skillEnhanced?: boolean;
       tick: number;
       team: TeamSide;
       seatIndex: number;
@@ -241,6 +264,8 @@ export type NetMatchEvent =
     }
   | {
       kind: 'skill';
+      x?: number;
+      y?: number;
       tick: number;
       team: TeamSide;
       seatIndex: number;
@@ -249,6 +274,8 @@ export type NetMatchEvent =
     }
   | {
       kind: 'score';
+      targetScore?: number;
+      servingTeam?: TeamSide;
       tick: number;
       pointWinner: TeamSide;
       leftScore: number;
@@ -302,6 +329,8 @@ export type ClientMessage =
   | { type: 'select_slot'; seatIndex: number }
   | { type: 'select_character'; characterId: string }
   | { type: 'emote'; emoteId: QuickEmoteId }
+  | { type: 'switch_setting'; enabled: boolean }
+  | { type: 'switch_player'; role?: PlayerRole; epoch: number }
   | { type: 'start_match'; allowSoloBot?: boolean }
   | { type: 'rematch' }
   | { type: 'input'; frame: PlayerInputFrame }
@@ -399,7 +428,7 @@ export function sanitizeInputFrame(raw: unknown): PlayerInputFrame | null {
     typeof obj.seq === 'number' && Number.isFinite(obj.seq) && obj.seq >= 0
       ? Math.floor(obj.seq)
       : null;
-  if (seq === null) return null;
+  if (seq === null || !Number.isSafeInteger(seq)) return null;
 
   const clampAxis = (v: unknown): number => {
     if (typeof v !== 'number' || !Number.isFinite(v)) return 0;
@@ -408,6 +437,7 @@ export function sanitizeInputFrame(raw: unknown): PlayerInputFrame | null {
 
   return {
     seq,
+    controlEpoch: typeof obj.controlEpoch === 'number' ? obj.controlEpoch : undefined,
     left: Boolean(obj.left),
     right: Boolean(obj.right),
     jump: Boolean(obj.jump),
@@ -518,6 +548,12 @@ export function parseClientMessage(rawText: string): ClientMessage | null {
       if (!emoteId) return null;
       return { type: 'emote', emoteId };
     }
+    case 'switch_setting':
+      return typeof obj.enabled === 'boolean' ? { type: 'switch_setting', enabled: obj.enabled } : null;
+    case 'switch_player':
+      if (typeof obj.epoch !== 'number' || !Number.isSafeInteger(obj.epoch)) return null;
+      if (obj.role !== undefined && obj.role !== 'WS' && obj.role !== 'S' && obj.role !== 'MB') return null;
+      return { type: 'switch_player', role: obj.role as PlayerRole | undefined, epoch: obj.epoch };
     case 'start_match':
       return { type: 'start_match', allowSoloBot: Boolean(obj.allowSoloBot) };
     case 'rematch':
@@ -569,6 +605,12 @@ export function createNetBallSnapshot(ball: BallEntity): NetBallSnapshot {
     spin: Math.round(ball.spin * 100) / 100,
     lastTouchTeam: ball.lastTouchTeam,
     inPlay: ball.inPlay,
+    contactLockTimer: ball.contactLockTimer,
+    lastTouchPlayerId: ball.lastTouchPlayerId,
+    sweetSpotActive: ball.sweetSpotActive,
+    isServeBall: ball.isServeBall,
+    lastAttackerAttack: ball.lastAttackerAttack,
+    shieldDamageMult: ball.shieldDamageMult,
   };
   if (ball.isThunderSpike) snap.isThunderSpike = true;
   if (ball.isFloatServe) snap.isFloatServe = true;
