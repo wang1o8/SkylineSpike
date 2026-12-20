@@ -876,6 +876,16 @@ test('Online Upgrade: 30Hz snapshots, 48ms interp delay, 0ms Client-Side Predict
     dt
   );
   assert.equal(rSnap.mode, 'snap');
+  assert.equal(entity.prevX, entity.x);
+  for (const phase of ['point_scored', 'serve_ready', 'serve_ready'] as const) {
+    const x = phase === 'point_scored' ? 530 : 180;
+    predictor.reconcile(entity, { ...authBase, x, y: CONFIG.court.floorY, grounded: true },
+      2, phase, [entity], specialBall, dt);
+    for (const alpha of [0, 0.75, 0.1, 1]) {
+      assert.equal(entity.prevX + (entity.x - entity.prevX) * alpha, x);
+      assert.equal(entity.prevY + (entity.y - entity.prevY) * alpha, CONFIG.court.floorY);
+    }
+  }
 
   // Online TouchFeedback caps hitstop cleanly at 2 frames while preserving zoom & audio
   const onlinePlan = resolveTouchFeedbackPlan(

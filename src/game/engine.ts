@@ -1717,8 +1717,10 @@ export class VolleyballEngine {
       latest.touchTeam !== rendered.touchTeam || latest.touchCount !== rendered.touchCount)
       ? latest : rendered ?? latest;
     if (snap && snap.tick >= this.onlineScoreTick) {
-      this.ball.prevX = this.ball.x;
-      this.ball.prevY = this.ball.y;
+      // Never interpolate the last rally's positions into a new serve.
+      const resetServe = snap.rallyPhase === 'serve_ready' && this.rallyPhase !== 'serve_ready';
+      this.ball.prevX = resetServe ? snap.ball.x : this.ball.x;
+      this.ball.prevY = resetServe ? snap.ball.y : this.ball.y;
       this.ball.x = snap.ball.x;
       this.ball.y = snap.ball.y;
       this.ball.vx = snap.ball.vx;
@@ -1798,8 +1800,8 @@ export class VolleyballEngine {
           );
           entity.facing = np.facing;
         } else {
-          entity.prevX = entity.x;
-          entity.prevY = entity.y;
+          entity.prevX = resetServe ? np.x : entity.x;
+          entity.prevY = resetServe ? np.y : entity.y;
           entity.x = np.x;
           entity.y = np.y;
           entity.vx = np.vx;
@@ -1872,7 +1874,7 @@ export class VolleyballEngine {
         updatePlayerRig(entity, dt);
       }
 
-      if (snap.rallyPhase === 'serve_ready' && this.rallyPhase !== 'serve_ready') {
+      if (resetServe) {
         this.beginEffects();
         this.resetBallTrail();
         this.lastTimingGrade = null;

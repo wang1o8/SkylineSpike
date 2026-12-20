@@ -188,8 +188,8 @@ export class LocalPlayerPredictor {
     if (!this.initialized || rallyPhase === 'serve_ready' || rallyPhase === 'point_scored') {
       this.initialized = true;
       this.pending = [];
-      entity.x = serverPlayer.x;
-      entity.y = serverPlayer.y;
+      entity.prevX = entity.x = serverPlayer.x;
+      entity.prevY = entity.y = serverPlayer.y;
       entity.vx = serverPlayer.vx;
       entity.vy = serverPlayer.vy;
       entity.grounded = serverPlayer.grounded;
@@ -219,8 +219,8 @@ export class LocalPlayerPredictor {
 
     const errorPx = Math.hypot(target.x - entity.x, target.y - entity.y);
     if (errorPx > RECONCILE_HARD_SNAP_PX) {
-      entity.x = target.x;
-      entity.y = target.y;
+      entity.prevX = entity.x = target.x;
+      entity.prevY = entity.y = target.y;
       entity.vx = target.vx;
       entity.vy = target.vy;
       entity.grounded = target.grounded;
