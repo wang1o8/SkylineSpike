@@ -1,3 +1,4 @@
+import { CONFIG } from '../config';
 import {
   classifyConnectionQuality,
   ONLINE_SEASON_NAME,
@@ -165,7 +166,13 @@ export class SnapshotInterpolator {
       const extrapolated = cloneSnapshot(last);
       if (extrapolated.ball.inPlay) {
         extrapolated.ball.x += extrapolated.ball.vx * extraSec;
-        extrapolated.ball.y += extrapolated.ball.vy * extraSec;
+        if (extrapolated.ball.straightFlightActive) {
+          extrapolated.ball.y += extrapolated.ball.vy * extraSec;
+        } else {
+          const g = CONFIG.physics.ballGravity;
+          extrapolated.ball.y += extrapolated.ball.vy * extraSec + 0.5 * g * extraSec * extraSec;
+          extrapolated.ball.vy += g * extraSec;
+        }
       }
       for (const p of extrapolated.players) {
         p.x += p.vx * extraSec;
@@ -208,9 +215,15 @@ export class SnapshotInterpolator {
       olderBySeat.set(p.seatIndex, p);
     }
 
+    const snapAllForServeReset =
+      older.rallyPhase !== newer.rallyPhase && newer.rallyPhase === 'serve_ready';
     const players: NetPlayerSnapshot[] = newer.players.map((np) => {
       const op = olderBySeat.get(np.seatIndex);
-      if (!op || Math.hypot(np.x - op.x, np.y - op.y) > TELEPORT_SNAP_THRESHOLD_PX) {
+      if (
+        snapAllForServeReset ||
+        !op ||
+        Math.hypot(np.x - op.x, np.y - op.y) > TELEPORT_SNAP_THRESHOLD_PX
+      ) {
         return { ...np };
       }
       return {
@@ -294,7 +307,7 @@ export class MultiplayerClient {
     pingMs: 0,
     quality: 'offline',
     tickRateHz: 60,
-    snapshotRateHz: 20,
+    snapshotRateHz: 30,
     room: null,
     isSpectator: false,
     publicRooms: [],

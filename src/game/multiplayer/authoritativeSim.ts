@@ -48,6 +48,12 @@ import {
 } from '../physics.ts';
 import { createInitialRig, updatePlayerRig } from '../rig.ts';
 import {
+  computeServeJumpVelocity,
+  computeServeTimingProgress,
+  computeServeTossParams,
+  getServeTossOrigin,
+} from '../serveController.ts';
+import {
   createInitialRulesState,
   evaluateSpikeTimingWithBias,
   registerBallTouch,
@@ -106,6 +112,14 @@ interface SeatInputRuntime {
   prevSlide: boolean;
   prevBlock: boolean;
   prevFeint: boolean;
+  pendingJump: boolean;
+  pendingAction: boolean;
+  pendingSkill: boolean;
+  pendingSpike: boolean;
+  pendingRcv: boolean;
+  pendingSlide: boolean;
+  pendingBlock: boolean;
+  pendingFeint: boolean;
   actionHoldSec: number;
   jumpHoldSec: number;
   spikeHoldSec: number;
@@ -330,6 +344,12 @@ export class AuthoritativeVolleyballSim {
   private lastProcessedSeqByClient: Record<string, number> = {};
   private phaseTimer: number = 0;
   private serveWaitTimer: number = 0;
+  private activeServeType: ServeType = 'standing';
+  private serveTossElapsed: number = 0;
+  private serveTossIdealTime: number = CONFIG.serves.standing.idealContactTime;
+  private serveTossMaxTimeout: number = 2.8;
+  private serveSkillEnhanced: boolean = false;
+  private serveChargeRatio: number = 0;
   private pendingEvents: NetMatchEvent[] = [];
   private randomFn: () => number;
 
@@ -401,6 +421,14 @@ export class AuthoritativeVolleyballSim {
         prevSlide: false,
         prevBlock: false,
         prevFeint: false,
+        pendingJump: Boolean(frame.jump),
+        pendingAction: Boolean(frame.action),
+        pendingSkill: Boolean(frame.skill),
+        pendingSpike: Boolean(frame.spike),
+        pendingRcv: Boolean(frame.rcv),
+        pendingSlide: Boolean(frame.slide),
+        pendingBlock: Boolean(frame.block),
+        pendingFeint: Boolean(frame.feint),
         actionHoldSec: 0,
         jumpHoldSec: 0,
         spikeHoldSec: 0,
@@ -409,6 +437,15 @@ export class AuthoritativeVolleyballSim {
         hybridServeAirTimer: 0,
       });
     } else {
+      // Latch rising edges so 1-frame pulses (J/K/L/Q & mobile taps) are never overwritten before step()
+      if (frame.jump && !existing.latest.jump) existing.pendingJump = true;
+      if (frame.action && !existing.latest.action) existing.pendingAction = true;
+      if (frame.skill && !existing.latest.skill) existing.pendingSkill = true;
+      if (frame.spike && !existing.latest.spike) existing.pendingSpike = true;
+      if (frame.rcv && !existing.latest.rcv) existing.pendingRcv = true;
+      if (frame.slide) existing.pendingSlide = true;
+      if (frame.block && !existing.latest.block) existing.pendingBlock = true;
+      if (frame.feint) existing.pendingFeint = true;
       existing.latest = { ...frame };
     }
     this.lastProcessedSeqByClient[clientId] = frame.seq;
@@ -440,6 +477,10 @@ export class AuthoritativeVolleyballSim {
     this.rules = resetRallyTouches(this.rules);
     this.rallyPhase = 'serve_ready';
     this.serveWaitTimer = 0;
+    this.serveTossElapsed = 0;
+    this.serveSkillEnhanced = false;
+    this.serveChargeRatio = 0;
+    this.activeServeType = 'standing';
     this.phaseTimer = 0;
 
     const server = this.getServerPlayer();
@@ -484,11 +525,60 @@ export class AuthoritativeVolleyballSim {
     });
   }
 
+  private startServeToss(
+    server: PlayerEntity,
+    serveType: ServeType
+  ): void {
+    this.activeServeType = serveType;
+    this.serveTossElapsed = 0;
+    this.serveSkillEnhanced = consumeSkillForServe(server) !== null;
+    const tossParams = computeServeTossParams(server, serveType, this.serveSkillEnhanced);
+    this.serveTossIdealTime = tossParams.idealContactTime;
+    this.serveTossMaxTimeout = tossParams.maxTossTimeout;
+    const origin = getServeTossOrigin(server);
+    this.ball.x = origin.x;
+    this.ball.y = origin.y;
+    this.ball.vx = tossParams.vx;
+    this.ball.vy = tossParams.vy;
+    this.ball.spin = 0;
+    this.ball.angularVelocity = 0;
+    this.ball.inPlay = true;
+    this.ball.active = true;
+    this.ball.isServeBall = true;
+    this.ball.isFloatServe = serveType === 'float';
+    this.ball.isSkyballServe = false;
+    this.ball.straightFlightActive = false;
+    this.ball.straightFlightOrigTeam = null;
+    this.ball.lastTouchTeam = server.data.team;
+    this.ball.lastTouchPlayerId = server.data.id;
+    this.ball.contactLockTimer = 0.08;
+    server.lockedPose = 'serve_toss';
+    server.animLockTimer = 0.24;
+    this.rallyPhase = 'serve_tossed';
+    this.events.emit('onServeToss', {
+      team: server.data.team,
+      playerId: server.data.id,
+      serveType,
+      ballX: this.ball.x,
+      ballY: this.ball.y,
+      skillEnhanced: this.serveSkillEnhanced,
+    });
+  }
+
+  private evaluateServeContactGrade(): TimingGrade {
+    const progress = computeServeTimingProgress(this.serveTossElapsed, this.serveTossIdealTime);
+    const delta = Math.abs(progress - 0.5);
+    if (delta <= 0.11) return 'PERFECT';
+    if (delta <= 0.26) return 'GOOD';
+    return 'NORMAL';
+  }
+
   private executeServe(
     server: PlayerEntity,
     seatIndex: number,
     serveTypeOrJump: boolean | ServeType,
-    aimX: number
+    aimX: number,
+    timingOverride?: TimingGrade
   ): void {
     const serveType: ServeType =
       typeof serveTypeOrJump === 'boolean'
@@ -497,12 +587,18 @@ export class AuthoritativeVolleyballSim {
           : 'standing'
         : serveTypeOrJump;
     const isJumpLike = serveType === 'jump' || serveType === 'power' || serveType === 'float';
-    const isSkillEnhanced = consumeSkillForServe(server) !== null;
+    const isSkillEnhanced =
+      this.rallyPhase === 'serve_tossed'
+        ? this.serveSkillEnhanced
+        : consumeSkillForServe(server) !== null;
+    const timingGrade: TimingGrade = timingOverride ?? 'GOOD';
     if (isJumpLike && server.grounded) {
-      server.vy = serveType === 'float' ? -440 : -490;
+      server.vy = computeServeJumpVelocity(server, serveType);
       server.grounded = false;
-      this.ball.y = CONFIG.court.floorY - (serveType === 'float' ? 156 : 165);
-    } else {
+      if (this.rallyPhase !== 'serve_tossed') {
+        this.ball.y = CONFIG.court.floorY - (serveType === 'float' ? 156 : 165);
+      }
+    } else if (this.rallyPhase !== 'serve_tossed') {
       this.ball.y = CONFIG.court.floorY - 108;
     }
 
@@ -515,26 +611,30 @@ export class AuthoritativeVolleyballSim {
       sState.flags.serveChargeCaptured = 0.8;
     }
 
-    this.events.emit('onServeToss', {
-      team: server.data.team,
-      playerId: server.data.id,
-      serveType,
-      ballX: this.ball.x,
-      ballY: this.ball.y,
-      skillEnhanced: isSkillEnhanced,
-    });
+    if (this.rallyPhase !== 'serve_tossed') {
+      this.events.emit('onServeToss', {
+        team: server.data.team,
+        playerId: server.data.id,
+        serveType,
+        ballX: this.ball.x,
+        ballY: this.ball.y,
+        skillEnhanced: isSkillEnhanced,
+      });
+    }
 
     const launch = computeServeLaunch(
       server,
       this.ball,
       serveType,
-      'GOOD',
+      timingGrade,
       aimX,
       0,
       this.randomFn,
       isSkillEnhanced
     );
     sState.flags.serveChargeCaptured = 0;
+    this.serveChargeRatio = 0;
+    this.serveSkillEnhanced = false;
     this.ball.vx = launch.vx;
     this.ball.vy = launch.vy;
     this.ball.spin = launch.spin;
@@ -576,6 +676,8 @@ export class AuthoritativeVolleyballSim {
       x: Math.round(this.ball.x),
       y: Math.round(this.ball.y),
       isJumpServe: serveType === 'jump' || serveType === 'power',
+      serveType,
+      timingGrade,
     });
   }
 
@@ -1080,6 +1182,22 @@ export class AuthoritativeVolleyballSim {
     this.ball.contactLockTimer = CONFIG.hitbox.perBallCooldownSec;
     player.actionCooldown = Math.max(player.actionCooldown, 0.24);
 
+    if (actionKind === 'spike') {
+      const pred = predictBallTrajectory(this.ball);
+      const isTip = isFeint || player.lockedPose === 'spike_tip';
+      const category: 'tip' | 'mid' | 'deep' = isTip
+        ? 'tip'
+        : Math.abs(pred.landX - CONFIG.court.netX) > 250
+          ? 'deep'
+          : 'mid';
+      const direction: 'short' | 'cross' | 'line' = isTip
+        ? 'short'
+        : Math.abs(pred.landX - CONFIG.court.netX) > 220
+          ? 'line'
+          : 'cross';
+      this.ai.recordExecutedAttack(team, { category, direction, landX: pred.landX });
+    }
+
     this.pendingEvents.push({
       kind: 'hit',
       tick: this.tick,
@@ -1136,13 +1254,15 @@ export class AuthoritativeVolleyballSim {
         const rcvHeld = Boolean(inp.rcv);
         const blockHeld = Boolean(inp.block);
         const feintHeld = Boolean(inp.feint);
-        const spikePressed = Boolean(rt && spikeHeld && !rt.prevSpike);
-        const rcvPressed = Boolean(rt && rcvHeld && !rt.prevRcv);
+        const spikePressed = Boolean(rt && ((spikeHeld && !rt.prevSpike) || rt.pendingSpike));
+        const rcvPressed = Boolean(rt && ((rcvHeld && !rt.prevRcv) || rt.pendingRcv));
         const rcvJustReleased = Boolean(rt && !rcvHeld && rt.prevRcv);
         const rcvHoldSec = rcvHeld ? (rt?.rcvHoldSec ?? 0) + dt : rt?.rcvHoldSec ?? 0;
-        const actionPressed = Boolean(rt && inp.action && !rt.prevAction);
-        const jumpPressed = Boolean(rt && inp.jump && !rt.prevJump);
-        const skillPressed = Boolean(rt && inp.skill && !rt.prevSkill);
+        const actionPressed = Boolean(rt && ((inp.action && !rt.prevAction) || rt.pendingAction));
+        const jumpPressed = Boolean(rt && ((inp.jump && !rt.prevJump) || rt.pendingJump));
+        const skillPressed = Boolean(rt && ((inp.skill && !rt.prevSkill) || rt.pendingSkill));
+
+        this.serveChargeRatio = rcvHeld ? Math.min(1, rcvHoldSec / 0.9) : 0;
 
         if (skillPressed && canActivateSkill(server) && activatePlayerSkill(server)) {
           this.pendingEvents.push({
@@ -1157,7 +1277,9 @@ export class AuthoritativeVolleyballSim {
 
         const hasExplicitServeInput =
           spikeHeld ||
+          spikePressed ||
           rcvHeld ||
+          rcvPressed ||
           Boolean(rt?.prevRcv) ||
           Boolean(rt?.prevSpike) ||
           blockHeld ||
@@ -1166,7 +1288,7 @@ export class AuthoritativeVolleyballSim {
         if (hasExplicitServeInput) {
           if (rcvHeld && rcvHoldSec >= 0.9) {
             ensureCharState(server).flags.serveChargeCaptured = 1;
-            this.executeServe(server, seatIndex, 'power', inp.axisX);
+            this.startServeToss(server, 'power');
             if (rt) rt.rcvHoldSec = 0;
           } else if (rcvJustReleased) {
             if ((rt?.rcvHoldSec ?? 0) >= 0.18) {
@@ -1174,19 +1296,19 @@ export class AuthoritativeVolleyballSim {
                 1,
                 (rt?.rcvHoldSec ?? 0) / 0.9
               );
-              this.executeServe(server, seatIndex, 'power', inp.axisX);
+              this.startServeToss(server, 'power');
             } else {
-              this.executeServe(server, seatIndex, 'standing', inp.axisX);
+              this.startServeToss(server, 'standing');
             }
           } else if (spikePressed) {
             const useFloat =
               blockHeld ||
               hasCharacteristic(server, 'hybrid_floater_serve') ||
               !hasCharacteristic(server, 'serve_hold_charge');
-            this.executeServe(server, seatIndex, useFloat ? 'float' : 'jump', inp.axisX);
+            this.startServeToss(server, useFloat ? 'float' : 'jump');
           }
         } else if (actionPressed || jumpPressed || this.serveWaitTimer >= 4.5) {
-          this.executeServe(server, seatIndex, jumpPressed, inp.axisX);
+          this.startServeToss(server, jumpPressed ? 'jump' : 'standing');
         }
 
         if (rt) {
@@ -1198,19 +1320,165 @@ export class AuthoritativeVolleyballSim {
           rt.prevSlide = Boolean(inp.slide);
           rt.prevBlock = blockHeld;
           rt.prevFeint = feintHeld;
+          rt.pendingJump = false;
+          rt.pendingAction = false;
+          rt.pendingSkill = false;
+          rt.pendingSpike = false;
+          rt.pendingRcv = false;
+          rt.pendingSlide = false;
+          rt.pendingBlock = false;
+          rt.pendingFeint = false;
           rt.rcvHoldSec = rcvHeld ? rcvHoldSec : 0;
           rt.jumpHoldSec = 0;
         }
       } else if (this.serveWaitTimer >= 0.65) {
         const aiServeType = this.ai.chooseAIServeType(server, this.difficulty, this.randomFn, this.rules);
-        const aiServeAimX = this.ai.chooseAIServeAimX(
-          server,
-          this.players,
-          this.difficulty,
-          this.rules,
-          this.randomFn
-        );
-        this.executeServe(server, seatIndex, aiServeType, aiServeAimX);
+        this.startServeToss(server, aiServeType);
+      }
+
+      this.characteristics.tickCharacteristics(dt, false);
+      for (const p of this.players) {
+        tickCharacterTimersAndStamina(p, dt, false);
+        updatePlayerRig(p, dt);
+      }
+      return;
+    }
+
+    // 2b. Serve tossed state (authentic ball toss, run-up, jump, and timed serve contact)
+    if (this.rallyPhase === 'serve_tossed') {
+      this.serveTossElapsed += dt;
+      const server = this.getServerPlayer();
+      const seatIndex = this.players.indexOf(server);
+      const seat = this.seats[seatIndex];
+      const isHumanControlled = seat && !seat.isAi && seat.connected && seat.clientId !== null;
+      const isJumpStyle =
+        this.activeServeType === 'jump' ||
+        this.activeServeType === 'power' ||
+        this.activeServeType === 'float';
+
+      server.prevX = server.x;
+      server.prevY = server.y;
+      if (server.animLockTimer > 0) {
+        server.animLockTimer = Math.max(0, server.animLockTimer - dt);
+        if (server.animLockTimer <= 0) server.lockedPose = null;
+      }
+
+      const stepRes = stepBallPhysics(this.ball, dt, this.players, {
+        enableHitContacts: false,
+      });
+
+      if (isHumanControlled && seat.clientId) {
+        const rt = this.inputsByClient.get(seat.clientId);
+        const inp = rt?.latest ?? createNeutralInput();
+        const digitalDir = (inp.right ? 1 : 0) - (inp.left ? 1 : 0);
+        const moveInput = Math.abs(inp.axisX) > 0.08 ? inp.axisX : digitalDir;
+        const aimX = moveInput;
+        const spikeHeld = Boolean(inp.spike);
+        const rcvHeld = Boolean(inp.rcv);
+        const jumpHeld = Boolean(inp.jump);
+        const blockHeld = Boolean(inp.block);
+        const spikePressed = Boolean(rt && ((spikeHeld && !rt.prevSpike) || rt.pendingSpike));
+        const rcvPressed = Boolean(rt && ((rcvHeld && !rt.prevRcv) || rt.pendingRcv));
+        const jumpPressed = Boolean(rt && ((jumpHeld && !rt.prevJump) || rt.pendingJump));
+        const actionPressed = Boolean(rt && ((inp.action && !rt.prevAction) || rt.pendingAction));
+
+        // Allow subtle serve approach movement
+        const targetVx = moveInput * CONFIG.physics.playerBaseSpeed * 0.72;
+        const maxDv = CONFIG.physics.playerAccelGround * dt;
+        const dv = targetVx - server.vx;
+        server.vx += Math.abs(dv) <= maxDv ? dv : Math.sign(dv) * maxDv;
+        server.x += server.vx * dt;
+        if (server.data.team === 'left') {
+          server.x = Math.max(CONFIG.court.leftBoundX - 42, Math.min(CONFIG.court.leftBoundX + 48, server.x));
+        } else {
+          server.x = Math.max(CONFIG.court.rightBoundX - 48, Math.min(CONFIG.court.rightBoundX + 42, server.x));
+        }
+
+        // Jump during toss
+        if (
+          isJumpStyle &&
+          server.grounded &&
+          this.serveTossElapsed > 0.06 &&
+          (jumpPressed || (spikePressed && server.grounded && !inp.separateJump))
+        ) {
+          server.vy = computeServeJumpVelocity(server, this.activeServeType);
+          server.grounded = false;
+        }
+
+        // Contact during toss
+        const wantsStrike =
+          this.serveTossElapsed > 0.1 &&
+          (spikePressed || rcvPressed || actionPressed || (jumpPressed && !server.grounded));
+        if (wantsStrike && (!isJumpStyle || !server.grounded || this.serveTossElapsed >= this.serveTossIdealTime * 0.85)) {
+          const grade = this.evaluateServeContactGrade();
+          this.executeServe(server, seatIndex, this.activeServeType, aimX, grade);
+        }
+
+        if (rt) {
+          rt.prevJump = jumpHeld;
+          rt.prevAction = inp.action;
+          rt.prevSkill = inp.skill;
+          rt.prevSpike = spikeHeld;
+          rt.prevRcv = rcvHeld;
+          rt.prevSlide = Boolean(inp.slide);
+          rt.prevBlock = blockHeld;
+          rt.prevFeint = Boolean(inp.feint);
+          rt.pendingJump = false;
+          rt.pendingAction = false;
+          rt.pendingSkill = false;
+          rt.pendingSpike = false;
+          rt.pendingRcv = false;
+          rt.pendingSlide = false;
+          rt.pendingBlock = false;
+          rt.pendingFeint = false;
+        }
+      } else {
+        // AI serve toss takeoff & timed contact
+        const takeoffDelay = Math.max(0.12, this.serveTossIdealTime - 0.36);
+        if (isJumpStyle && server.grounded && this.serveTossElapsed >= takeoffDelay) {
+          server.vy = computeServeJumpVelocity(server, this.activeServeType);
+          server.grounded = false;
+        }
+        if (this.serveTossElapsed >= this.serveTossIdealTime - 0.05) {
+          const aiServeAimX = this.ai.chooseAIServeAimX(
+            server,
+            this.players,
+            this.difficulty,
+            this.rules,
+            this.randomFn
+          );
+          const aiGrade = this.evaluateServeContactGrade();
+          this.executeServe(server, seatIndex, this.activeServeType, aiServeAimX, aiGrade);
+        }
+      }
+
+      if (!server.grounded) {
+        server.vy += computeEffectiveAirGravity(server, true) * dt;
+        server.y += server.vy * dt;
+        if (server.y >= CONFIG.court.floorY) {
+          server.y = CONFIG.court.floorY;
+          server.vy = 0;
+          server.grounded = true;
+        }
+      }
+
+      if (
+        this.rallyPhase === 'serve_tossed' &&
+        (stepRes.hitFloor || this.ball.y >= CONFIG.court.floorY - 30 || this.serveTossElapsed > this.serveTossMaxTimeout)
+      ) {
+        const oppTeam: TeamSide = server.data.team === 'left' ? 'right' : 'left';
+        const nextRules: MatchRulesState = {
+          ...this.rules,
+          leftScore: oppTeam === 'left' ? this.rules.leftScore + 1 : this.rules.leftScore,
+          rightScore: oppTeam === 'right' ? this.rules.rightScore + 1 : this.rules.rightScore,
+          servingTeam: oppTeam,
+          winner:
+            (oppTeam === 'left' ? this.rules.leftScore + 1 : this.rules.rightScore + 1) >= this.rules.targetScore
+              ? oppTeam
+              : null,
+          lastFaultReason: 'FLOOR_HIT',
+        };
+        this.handleScorePoint(oppTeam, nextRules, 'FLOOR_HIT');
       }
 
       this.characteristics.tickCharacteristics(dt, false);
@@ -1234,6 +1502,8 @@ export class AuthoritativeVolleyballSim {
       tickCharacterTimersAndStamina(p, dt, true);
 
       if (p.actionCooldown > 0) p.actionCooldown = Math.max(0, p.actionCooldown - dt);
+      if (p.jumpBufferTimer > 0) p.jumpBufferTimer = Math.max(0, p.jumpBufferTimer - dt);
+      if (p.coyoteTimer > 0) p.coyoteTimer = Math.max(0, p.coyoteTimer - dt);
       if ((p.spikeBufferTimer ?? 0) > 0) {
         p.spikeBufferTimer = Math.max(0, (p.spikeBufferTimer ?? 0) - dt);
       }
@@ -1287,21 +1557,23 @@ export class AuthoritativeVolleyballSim {
           Boolean(rt?.prevSpike || rt?.prevRcv || rt?.prevSlide || rt?.prevBlock || rt?.prevFeint) ||
           inp.depthOverride !== undefined;
 
-        const spikeJustPressed = Boolean(rt && spikeHeld && !rt.prevSpike);
+        const spikeJustPressed = Boolean(rt && ((spikeHeld && !rt.prevSpike) || rt.pendingSpike));
         const spikeJustReleased = Boolean(rt && !spikeHeld && rt.prevSpike);
-        const rcvJustPressed = Boolean(rt && rcvHeld && !rt.prevRcv);
+        const rcvJustPressed = Boolean(rt && ((rcvHeld && !rt.prevRcv) || rt.pendingRcv));
         const rcvJustReleased = Boolean(rt && !rcvHeld && rt.prevRcv);
-        const slideJustPressed = Boolean(rt && slideHeld && !rt.prevSlide);
-        const blockJustPressed = Boolean(rt && blockHeld && !rt.prevBlock);
+        const slideJustPressed = Boolean(rt && ((slideHeld && !rt.prevSlide) || rt.pendingSlide));
+        const blockJustPressed = Boolean(rt && ((blockHeld && !rt.prevBlock) || rt.pendingBlock));
         const blockJustReleased = Boolean(rt && !blockHeld && rt.prevBlock);
-        const feintJustPressed = Boolean(rt && feintHeld && !rt.prevFeint);
+        const feintJustPressed = Boolean(rt && ((feintHeld && !rt.prevFeint) || rt.pendingFeint));
 
-        const jumpJustPressed = Boolean(rt && jumpHeld && !rt.prevJump);
+        const jumpJustPressed = Boolean(rt && ((jumpHeld && !rt.prevJump) || rt.pendingJump));
         const jumpJustReleased = Boolean(rt && !jumpHeld && rt.prevJump);
         const legacyJumpJustPressed = jumpJustPressed;
-        const legacyActionJustPressed = Boolean(rt && inp.action && !rt.prevAction);
+        const legacyActionJustPressed = Boolean(
+          rt && ((inp.action && !rt.prevAction) || rt.pendingAction)
+        );
         const legacyActionJustReleased = Boolean(rt && !inp.action && rt.prevAction);
-        wantsSkill = Boolean(rt && inp.skill && !rt.prevSkill);
+        wantsSkill = Boolean(rt && ((inp.skill && !rt.prevSkill) || rt.pendingSkill));
 
         const jumpHoldDuration = jumpHeld
           ? (rt?.jumpHoldSec ?? 0) + dt
@@ -1461,6 +1733,14 @@ export class AuthoritativeVolleyballSim {
           rt.prevSlide = slideHeld;
           rt.prevBlock = blockHeld;
           rt.prevFeint = feintHeld;
+          rt.pendingJump = false;
+          rt.pendingAction = false;
+          rt.pendingSkill = false;
+          rt.pendingSpike = false;
+          rt.pendingRcv = false;
+          rt.pendingSlide = false;
+          rt.pendingBlock = false;
+          rt.pendingFeint = false;
           rt.actionHoldSec = inp.action ? holdDuration : 0;
           rt.jumpHoldSec = jumpHeld ? jumpHoldDuration : 0;
           rt.spikeHoldSec = spikeHeld ? spikeHoldDuration : 0;
@@ -1480,6 +1760,7 @@ export class AuthoritativeVolleyballSim {
         moveInput = dec.moveDir;
         wantsJump = dec.wantsJump;
         wantsAction = dec.actionType !== null || dec.wantsDive;
+        explicitActionIntent = dec.wantsDive ? 'slide' : null;
         wantsSkill = dec.wantsSkill;
         aimX = dec.aimXBias;
         aimY = dec.aimYBias;
@@ -1526,10 +1807,15 @@ export class AuthoritativeVolleyballSim {
       p.x = Math.max(minX, Math.min(maxX, p.x));
       p.facing = p.data.team === 'left' ? 1 : -1;
 
-      // Vertical jump & gravity (routed through Characteristic jump/gravity helpers)
-      if (wantsJump && p.grounded) {
+      // Vertical jump & gravity with jump buffer + coyote time (matching offline feel)
+      if (wantsJump) {
+        p.jumpBufferTimer = CONFIG.physics.jumpBufferTime;
+      }
+      if (p.jumpBufferTimer > 0 && (p.grounded || p.coyoteTimer > 0)) {
         p.vy = computeSpikeJumpVelocity(p, this.players, this.ball);
         p.grounded = false;
+        p.jumpBufferTimer = 0;
+        p.coyoteTimer = 0;
         p.jumpPeakY = p.y;
         p.jumpTime = 0;
         const cState = ensureCharState(p);
@@ -1685,6 +1971,16 @@ export class AuthoritativeVolleyballSim {
       });
     }
 
+    if (stepRes.hitNet) {
+      this.pendingEvents.push({
+        kind: 'net',
+        tick: this.tick,
+        x: Math.round(this.ball.x),
+        y: Math.round(this.ball.y),
+        intensity: Math.min(1, Math.hypot(this.ball.vx, this.ball.vy) / 850),
+      });
+    }
+
     if (stepRes.hitFloor) {
       const floorRes = resolveFloorLanding(this.rules, this.ball.x, this.ball.lastTouchTeam);
       this.handleScorePoint(floorRes.pointWinner, floorRes.state, floorRes.reason);
@@ -1697,6 +1993,16 @@ export class AuthoritativeVolleyballSim {
       tick: this.tick,
       serverTime: nowMs,
       rallyPhase: this.rallyPhase,
+      serveMeter:
+        this.rallyPhase === 'serve_tossed'
+          ? Math.round(computeServeTimingProgress(this.serveTossElapsed, this.serveTossIdealTime) * 1000) / 1000
+          : undefined,
+      serveType:
+        this.rallyPhase === 'serve_tossed' ? this.activeServeType : undefined,
+      serveChargeRatio:
+        this.rallyPhase === 'serve_ready' && this.serveChargeRatio > 0.01
+          ? Math.round(this.serveChargeRatio * 100) / 100
+          : undefined,
       leftScore: this.rules.leftScore,
       rightScore: this.rules.rightScore,
       targetScore: this.rules.targetScore,
@@ -1729,6 +2035,9 @@ export class AuthoritativeVolleyballSim {
           grounded: p.grounded,
           pose,
           spikePhase: p.spikePhase !== 'none' ? p.spikePhase : undefined,
+          attackKind: p.activeAttackType ?? undefined,
+          animLockSec:
+            p.animLockTimer > 0.01 ? Math.round(p.animLockTimer * 100) / 100 : undefined,
           jumpChargeRatio:
             (p.jumpChargeRatio ?? 0) > 0.01
               ? Math.round((p.jumpChargeRatio ?? 0) * 100) / 100

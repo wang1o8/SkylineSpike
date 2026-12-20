@@ -13,8 +13,10 @@ import type {
   PlayerRole,
   PoseName,
   RallyPhase,
+  ServeType,
   TeamShieldHudState,
   TeamSide,
+  TimingGrade,
 } from '../types.ts';
 
 // Shared WebSocket protocol types and strict input sanitizers for Spike Girls Multiplayer.
@@ -154,6 +156,8 @@ export interface NetPlayerSnapshot {
   pose: PoseName;
   /** Lightweight animation sync fields matching offline rig state */
   spikePhase?: PlayerEntity['spikePhase'];
+  attackKind?: PlayerEntity['activeAttackType'];
+  animLockSec?: number;
   jumpChargeRatio?: number;
   approachStage?: ApproachJumpStage;
   stamina: number;
@@ -170,6 +174,9 @@ export interface NetMatchSnapshot {
   tick: number;
   serverTime: number;
   rallyPhase: RallyPhase;
+  serveMeter?: number;
+  serveType?: ServeType;
+  serveChargeRatio?: number;
   leftScore: number;
   rightScore: number;
   targetScore: number;
@@ -193,6 +200,15 @@ export type NetMatchEvent =
       x: number;
       y: number;
       isJumpServe: boolean;
+      serveType?: ServeType;
+      timingGrade?: TimingGrade;
+    }
+  | {
+      kind: 'net';
+      tick: number;
+      x: number;
+      y: number;
+      intensity: number;
     }
   | {
       kind: 'hit';

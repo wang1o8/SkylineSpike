@@ -18,10 +18,14 @@ import {
   type ServerMessage,
 } from './protocol';
 import { MultiplayerRoomManager, SERVER_SNAPSHOT_RATE_HZ } from './roomManager';
-import { CHARACTERS } from '../characters';
+import { AuthoritativeVolleyballSim } from './authoritativeSim';
+import { CHARACTERS, getCharacterById } from '../characters';
 import { createBallEntity } from '../physics';
 import { createInitialRig } from '../rig';
 import { resolveTouchFeedbackPlan } from '../touchFeedback';
+import { cutoutUniforms, resolveBaseCharacterId } from '../cutoutUniforms';
+import { resolveLinelessSpec } from '../lineless/registry';
+import { resolveCharacterAppearance } from '../../data/characters';
 
 // Helper wrapping a real ws.WebSocket client with an async message queue for deterministic tests
 class TestWsClient {
@@ -733,7 +737,7 @@ test('Phase 12: Quick Emote whitelist + cooldown, read-only Spectator mode, and 
 
   // Complete match -> live leaderboard records both players sorted by MMR descending
   let safety = 0;
-  while (rm.getRoomSnapshot(code)?.status === 'playing' && safety < 60 * 120) {
+  while (rm.getRoomSnapshot(code)?.status === 'playing' && safety < 60 * 300) {
     now += CONFIG.canvas.fixedDt * 1000;
     rm.stepTick(CONFIG.canvas.fixedDt, now);
     safety += 1;
@@ -895,6 +899,112 @@ test('Online Upgrade: 30Hz snapshots, 48ms interp delay, 0ms Client-Side Predict
   );
   assert.ok(onlinePlan.hitstopSteps <= 2, 'Online hitstop must be capped <= 2 steps');
   assert.ok(onlinePlan.cameraZoomBoost > 0, 'Online block_break preserves camera zoom');
+});
+
+test('Online Lineless & Mirror Match: seat_* IDs resolve canonical specs, uniforms & profiles', () => {
+  assert.equal(resolveBaseCharacterId('seat_0_hana'), 'hana');
+  assert.equal(resolveBaseCharacterId('seat_3_nishikawa'), 'nishikawa');
+  assert.equal(resolveBaseCharacterId('seat_5_cn_nghiem'), 'cn_nghiem');
+  assert.equal(resolveBaseCharacterId('hana'), 'hana');
+  assert.equal(resolveBaseCharacterId(undefined), '');
+
+  const hanaBase = getCharacterById('hana');
+  const hanaApp = resolveCharacterAppearance(hanaBase);
+  const hanaSpecOffline = resolveLinelessSpec(hanaBase, hanaApp);
+  const hanaSpecSeat0 = resolveLinelessSpec({ ...hanaBase, id: 'seat_0_hana' }, hanaApp);
+  const hanaSpecSeat3 = resolveLinelessSpec({ ...hanaBase, id: 'seat_3_hana' }, hanaApp);
+  assert.equal(hanaSpecSeat0.id, hanaSpecOffline.id, 'seat_0_hana must match offline Lineless spec');
+  assert.equal(hanaSpecSeat3.id, hanaSpecOffline.id, 'mirror match seat_3_hana must match offline Lineless spec');
+  assert.deepEqual(
+    cutoutUniforms[resolveBaseCharacterId('seat_0_hana')],
+    cutoutUniforms.hana,
+    'seat_0_hana uniform lookup must match hana'
+  );
+
+  const nishiBase = getCharacterById('nishikawa');
+  const nishiApp = resolveCharacterAppearance(nishiBase);
+  const nishiSpecOffline = resolveLinelessSpec(nishiBase, nishiApp);
+  const nishiSpecSeat3 = resolveLinelessSpec({ ...nishiBase, id: 'seat_3_nishikawa' }, nishiApp);
+  assert.equal(nishiSpecSeat3.id, nishiSpecOffline.id, 'seat_3_nishikawa must match offline Lineless spec');
+});
+
+test('Online Deep Fix: latched edges, serve_tossed timing meter, phase-snap players & gravity extrapolation', () => {
+  // 1. Edge-latch test: skill pulse overwritten before step() must still fire
+  const seats = [
+    { seatIndex: 0, team: 'left' as const, role: 'WS' as const, isAi: false, clientId: 'c1', playerName: 'P1', characterId: 'hana', ready: true, connected: true, pingMs: 0 },
+    { seatIndex: 1, team: 'left' as const, role: 'S' as const, isAi: true, clientId: null, playerName: 'AI S', characterId: 'mio', ready: true, connected: true, pingMs: 0 },
+    { seatIndex: 2, team: 'left' as const, role: 'MB' as const, isAi: true, clientId: null, playerName: 'AI MB', characterId: 'rin', ready: true, connected: true, pingMs: 0 },
+    { seatIndex: 3, team: 'right' as const, role: 'WS' as const, isAi: true, clientId: null, playerName: 'AI WS', characterId: 'sora', ready: true, connected: true, pingMs: 0 },
+    { seatIndex: 4, team: 'right' as const, role: 'S' as const, isAi: true, clientId: null, playerName: 'AI S', characterId: 'yuki', ready: true, connected: true, pingMs: 0 },
+    { seatIndex: 5, team: 'right' as const, role: 'MB' as const, isAi: true, clientId: null, playerName: 'AI MB', characterId: 'kuroe', ready: true, connected: true, pingMs: 0 },
+  ];
+  const sim = new AuthoritativeVolleyballSim('TEST99', seats, 5, 'normal', () => 0.5);
+  assert.equal(sim.rallyPhase, 'serve_ready');
+
+  // Send 1-frame spike pulse followed immediately by neutral frame before step()
+  sim.submitInput('c1', { seq: 1, left: false, right: false, jump: false, action: false, skill: false, spike: true, rcv: false, slide: false, block: false, feint: false, separateJump: true, axisX: 0, axisY: 0, clientTime: 0 });
+  sim.submitInput('c1', { seq: 2, left: false, right: false, jump: false, action: false, skill: false, spike: false, rcv: false, slide: false, block: false, feint: false, separateJump: true, axisX: 0, axisY: 0, clientTime: 16 });
+  sim.step(CONFIG.canvas.fixedDt);
+  assert.equal(sim.rallyPhase, 'serve_tossed', 'Latched spike edge must transition serve_ready -> serve_tossed');
+
+  const tossedSnap = sim.getSnapshot(1000);
+  assert.equal(tossedSnap.rallyPhase, 'serve_tossed');
+  assert.ok(typeof tossedSnap.serveMeter === 'number' && tossedSnap.serveMeter >= 0 && tossedSnap.serveMeter <= 1);
+  assert.ok(tossedSnap.serveType !== undefined);
+
+  // Advance to jump-toss takeoff window, jump, and strike serve -> transitions into rally
+  for (let i = 0; i < 8; i++) sim.step(CONFIG.canvas.fixedDt);
+  sim.submitInput('c1', { seq: 3, left: false, right: false, jump: true, action: false, skill: false, spike: false, rcv: false, slide: false, block: false, feint: false, separateJump: true, axisX: 0, axisY: 0, clientTime: 150 });
+  sim.step(CONFIG.canvas.fixedDt);
+  for (let i = 0; i < 12; i++) sim.step(CONFIG.canvas.fixedDt);
+  sim.submitInput('c1', { seq: 4, left: false, right: false, jump: false, action: true, skill: false, spike: true, rcv: false, slide: false, block: false, feint: false, separateJump: true, axisX: 0, axisY: 0, clientTime: 350 });
+  sim.step(CONFIG.canvas.fixedDt);
+  const events = sim.drainEvents();
+  const serveEv = events.find((e) => e.kind === 'serve');
+  assert.equal(sim.rallyPhase, 'rally', 'Serve contact during serve_tossed must transition to rally');
+  assert.ok(serveEv, 'Must emit serve event on contact');
+
+  // 2. SnapshotInterpolator snaps BOTH ball & players when transitioning into serve_ready
+  const interp = new SnapshotInterpolator({ interpolationDelayMs: 0, maxExtrapolationMs: 60 });
+  const baseSnap: NetMatchSnapshot = {
+    roomCode: 'SNAP1',
+    tick: 10,
+    serverTime: 1000,
+    rallyPhase: 'point_scored',
+    leftScore: 1,
+    rightScore: 0,
+    targetScore: 5,
+    servingTeam: 'left',
+    touchTeam: null,
+    touchCount: 0,
+    winner: null,
+    lastProcessedSeqByClient: {},
+    ball: createNetBallSnapshot(createBallEntity(900, 400)),
+    players: tossedSnap.players.map((p) => ({ ...p, x: 500 })),
+  };
+  const resetSnap: NetMatchSnapshot = {
+    ...baseSnap,
+    tick: 12,
+    serverTime: 1040,
+    rallyPhase: 'serve_ready',
+    players: tossedSnap.players.map((p) => ({ ...p, x: 180 })),
+  };
+  interp.push(baseSnap, 1000);
+  interp.push(resetSnap, 1040);
+  const mid = interp.sampleAtServerTime(1020)!;
+  assert.equal(mid.players[0].x, 180, 'Players must snap cleanly on serve_ready reset without rubberbanding');
+
+  // 3. Extrapolation applies gravity to non-straight-flight balls
+  const gravInterp = new SnapshotInterpolator({ interpolationDelayMs: 0, maxExtrapolationMs: 100 });
+  const b = createBallEntity(500, 300);
+  b.inPlay = true;
+  b.vx = 400;
+  b.vy = 0;
+  b.straightFlightActive = false;
+  gravInterp.push({ ...baseSnap, tick: 1, serverTime: 980, rallyPhase: 'rally', ball: createNetBallSnapshot(b) }, 980);
+  gravInterp.push({ ...baseSnap, tick: 2, serverTime: 1000, rallyPhase: 'rally', ball: createNetBallSnapshot(b) }, 1000);
+  const ext = gravInterp.sampleAtServerTime(1050)!;
+  assert.ok(ext.ball.y > 300 && ext.ball.vy > 0, 'Extrapolated ball must curve downward under gravity');
 });
 
 
