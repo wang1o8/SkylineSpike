@@ -1,4 +1,4 @@
-import { cutoutUniforms } from '../cutoutUniforms';
+import { cutoutUniforms, resolveBaseCharacterId } from '../cutoutUniforms';
 import { APPEARANCE_BY_ID } from '../../data/characters';
 import { CONFIG } from '../config';
 import type { LinelessCharacterProfile } from '../linelessProfiles';
@@ -288,7 +288,8 @@ export function resolveUniformColors(
     Boolean(app.palette.accent) &&
     app.palette.accent.toUpperCase() !== defaultApp.palette.accent.toUpperCase();
 
-  const kit = cutoutUniforms[data.id];
+  const baseId = resolveBaseCharacterId(data.id);
+  const kit = cutoutUniforms[baseId];
   const jerseyBase = kit?.[0] || data.jerseyBase || '#F4F4F6';
   const jerseyAccent = accentOverridden
     ? app.palette.accent
@@ -1217,7 +1218,7 @@ export function drawLinelessNeckBase(
   opts?: LinelessNeckOptions
 ): void {
   const { app, data, torsoLen, neckLen, twistPx, skinTones } = args;
-  const isMaleBuild = app.bodyType === 'male' || data.id === 'nishikawa';
+  const isMaleBuild = app.bodyType === 'male' || resolveBaseCharacterId(data.id) === 'nishikawa';
   const isSlimBuild = app.bodyType === 'slim';
   const neckW = opts?.neckWidth ?? (isMaleBuild ? 5.1 : isSlimBuild ? 4.2 : 4.5);
   const nx = twistPx * 0.15;
@@ -1538,11 +1539,12 @@ export function drawJerseyNumber(
   opts?: JerseyNumberOptions
 ): void {
   const { app, data, torsoLen, twistPx, facing, isBackTurn, jerseyNumber, jerseyAccent } = args;
-  const isMaleBuild = app.bodyType === 'male' || data.id === 'nishikawa';
+  const isMaleBuild = app.bodyType === 'male' || resolveBaseCharacterId(data.id) === 'nishikawa';
   const numText = String(jerseyNumber ?? app.number ?? data.jerseyNumber);
   const defaultPx = isBackTurn ? (isMaleBuild ? 11.2 : 10.6) : isMaleBuild ? 9.5 : 9.0;
-  const kit = cutoutUniforms[data.id];
-  const chestPrint = kit && !isBackTurn && data.id !== 'cn_nghiem' && data.id !== 'nc_nhan';
+  const baseId = resolveBaseCharacterId(data.id);
+  const kit = cutoutUniforms[baseId];
+  const chestPrint = kit && !isBackTurn && baseId !== 'cn_nghiem' && baseId !== 'nc_nhan';
   // Leave room between the side seam and the raised near arm.
   const fontPx = chestPrint ? (numText.length > 1 ? 6.5 : 7.4) : opts?.fontSize ?? defaultPx;
   const numX = isBackTurn
@@ -1743,7 +1745,7 @@ export function drawLinelessArmBase(
     rim,
   } = args;
 
-  const isMaleArm = app.bodyType === 'male' || data.id === 'nishikawa';
+  const isMaleArm = app.bodyType === 'male' || resolveBaseCharacterId(data.id) === 'nishikawa';
   const shHalf = isMaleArm ? 3.72 : 3.18;
   const elbHalf = isMaleArm ? 2.5 : 2.17;
   const foreTopHalf = isMaleArm ? 2.56 : 2.18;

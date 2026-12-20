@@ -1,3 +1,4 @@
+import { resolveBaseCharacterId } from '../cutoutUniforms';
 import { resolveLinelessProfile } from '../linelessProfiles';
 import type { CharacterAppearance, CharacterData } from '../types';
 import {
@@ -507,7 +508,7 @@ export function resolveLinelessSpec(
   data: CharacterData,
   app: CharacterAppearance
 ): LinelessCharacterRenderSpec {
-  const bespoke = getLinelessCharacterSpec(data.id);
+  const bespoke = getLinelessCharacterSpec(resolveBaseCharacterId(data.id));
   if (bespoke) return bespoke;
   return createNpcLinelessSpec(data, app);
 }

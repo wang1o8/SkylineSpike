@@ -1,5 +1,5 @@
 import { PUPPET_CHARACTER_REGISTRY } from './registry';
-import { cutoutUniforms } from '../cutoutUniforms';
+import { cutoutUniforms, resolveBaseCharacterId } from '../cutoutUniforms';
 
 export interface PuppetPalette {
   skinBase: string;
@@ -150,7 +150,8 @@ export function getBakedPuppetParts(opts: {
   jerseyNumber: number;
   palette: PuppetPalette;
 }): BakedPuppetParts | null {
-  const { characterId, mirrored, jerseyNumber, palette: p } = opts;
+  const characterId = resolveBaseCharacterId(opts.characterId);
+  const { mirrored, jerseyNumber, palette: p } = opts;
   if (typeof document === 'undefined' || !Object.prototype.hasOwnProperty.call(PUPPET_CHARACTER_REGISTRY, characterId)) return null;
   const cacheKey = [characterId, mirrored, jerseyNumber, p.skinBase, p.skinShade].join('|');
   const cached = BAKED_CACHE.get(cacheKey);

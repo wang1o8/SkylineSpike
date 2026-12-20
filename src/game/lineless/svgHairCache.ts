@@ -1,3 +1,4 @@
+import { resolveBaseCharacterId } from '../cutoutUniforms';
 import { deriveGarmentShade } from './helpers';
 import type { LinelessDelayedHair, LinelessHairColors } from './types';
 
@@ -150,8 +151,9 @@ function rasterizeSvgMarkup(
 
 function ensureSvgLoaded(characterId: string): ParsedSvgLayers | null {
   if (!isBrowserDomAvailable()) return null;
+  const baseId = resolveBaseCharacterId(characterId);
 
-  const existing = rawSvgCache.get(characterId);
+  const existing = rawSvgCache.get(baseId);
   if (existing && existing !== 'loading' && existing !== 'missing') {
     return existing;
   }
@@ -159,24 +161,31 @@ function ensureSvgLoaded(characterId: string): ParsedSvgLayers | null {
     return null;
   }
 
-  rawSvgCache.set(characterId, 'loading');
-  fetch(`/assets/lineless-hair/${encodeURIComponent(characterId)}.svg`)
+  rawSvgCache.set(baseId, 'loading');
+  fetch(`/assets/lineless-hair/${encodeURIComponent(baseId)}.svg`)
     .then((res) => {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return res.text();
     })
     .then((text) => {
       if (!text.includes('<svg')) {
-        rawSvgCache.set(characterId, 'missing');
+        rawSvgCache.set(baseId, 'missing');
         return;
       }
-      rawSvgCache.set(characterId, parseSvgLayers(text));
+      rawSvgCache.set(baseId, parseSvgLayers(text));
     })
     .catch(() => {
-      rawSvgCache.set(characterId, 'missing');
+      rawSvgCache.set(baseId, 'missing');
     });
 
   return null;
+}
+
+export function preloadLinelessSvgHair(characterIds: readonly string[]): void {
+  if (!isBrowserDomAvailable()) return;
+  for (const id of characterIds) {
+    ensureSvgLoaded(id);
+  }
 }
 
 function getOrBuildRasterSet(
@@ -184,10 +193,11 @@ function getOrBuildRasterSet(
   hairColors: LinelessHairColors,
   accColor: string
 ): RasterizedHairSet | null {
-  const parsed = ensureSvgLoaded(characterId);
+  const baseId = resolveBaseCharacterId(characterId);
+  const parsed = ensureSvgLoaded(baseId);
   if (!parsed) return null;
 
-  const key = `${characterId}|${hairColors.base}|${hairColors.shade}|${hairColors.light}|${accColor}`;
+  const key = `${baseId}|${hairColors.base}|${hairColors.shade}|${hairColors.light}|${accColor}`;
   const cached = rasterCache.get(key);
   if (cached) return cached;
 

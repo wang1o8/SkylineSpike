@@ -1,3 +1,4 @@
+import { resolveBaseCharacterId } from '../cutoutUniforms';
 import {
   drawLinelessSvgBackHair, drawLinelessSvgBackTurn, drawLinelessSvgFrontHair, isLinelessSvgHairReady,
 } from '../lineless/svgHairCache';
@@ -293,15 +294,16 @@ function drawPuppetArm(
 }
 
 export function drawTheSpikePuppet(ctx: CanvasRenderingContext2D, input: PuppetDrawInput): boolean {
-  const spec = resolvePuppetCharacterSpec(input.characterId);
+  const characterId = resolveBaseCharacterId(input.characterId);
+  const spec = resolvePuppetCharacterSpec(characterId);
   const transform = ctx.getTransform?.();
   const baked = getBakedPuppetParts({
     mirrored: !!transform && transform.a * transform.d < transform.b * transform.c,
-    characterId: input.characterId,
+    characterId,
     jerseyNumber: input.jerseyNumber,
     palette: input.palette,
   });
-  const { characterId, palette } = input;
+  const { palette } = input;
   const hair = {
     base: palette.hairBase, light: palette.hairLight, shade: palette.hairShade,
     deepShade: palette.hairShade, angelRing: palette.hairLight,

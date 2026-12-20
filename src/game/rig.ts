@@ -7,6 +7,7 @@ import {
   type AnimationActionId,
 } from './animationKeyframes.ts';
 import { getCharacterGameplayModifiers } from './characterSystem.ts';
+import { resolveBaseCharacterId } from './cutoutUniforms.ts';
 import { CONFIG } from './config.ts';
 import type {
   ActionAnimPhase,
@@ -783,7 +784,7 @@ export function updatePlayerRig(player: PlayerEntity, dt: number): void {
   const momentum = Math.max(0, Math.min(1, player.approachMomentum ?? 0));
 
   // Nishikawa signature confident angled-shoulder stance & approach crouch bias
-  if (player.data.id === 'nishikawa' && player.grounded) {
+  if (resolveBaseCharacterId(player.data.id) === 'nishikawa' && player.grounded) {
     if (player.charState?.charging) {
       const g = Math.max(0, Math.min(1, player.charState.gauge ?? 0));
       desired.torsoY += 4 + g * 3.5;

@@ -1,5 +1,16 @@
 // Fabric, piping, bottoms and printed ink sampled by eye from each cutout.
 // Keep the game data intact for the other rendering styles.
+
+/**
+ * Strips online seat prefixes (`seat_0_hana` -> `hana`) so visual registries,
+ * uniforms, SVG hair caches, and character-specific rigs resolve cleanly in online & mirror matches.
+ */
+export function resolveBaseCharacterId(id: string | undefined | null): string {
+  const raw = id ?? '';
+  const m = /^seat_\d+_(.+)$/.exec(raw);
+  return m ? m[1] : raw;
+}
+
 export const cutoutUniforms: Partial<Record<string, readonly [string, string, string, string]>> = {
   haru: ['#f2f6eb','#396f62','#274e43','#234a3d'],
   mei: ['#edf5e6','#50885a','#254437','#234536'],
