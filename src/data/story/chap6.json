@@ -1,0 +1,460 @@
+{
+  "chapterId": "ch6",
+  "chapterNumber": 6,
+  "title": "CH.06 — Đỉnh Cao Khu Vực",
+  "theme": "Cao trào tại Đấu trường Chung kết Toàn thành: vượt qua vòng bảng và Tứ kết, giải mã bộ ba S+ áp đảo tầm cao của Hoshizora ở Bán kết, rồi quyết chiến Học viện Kurogane toàn lực tại trận Chung kết Khu Vực.",
+  "unlockCondition": "Thắng trận ch5_m12 (Hoàn thành Chương 5)",
+  "episodes": [
+    {
+      "matchId": "ch6_m1",
+      "episodeLabel": "6-1",
+      "title": "Ngày Khai Mạc Nhà Thi Đấu Lớn",
+      "opponentClub": "north_seed",
+      "opponentDisplay": "Đội Hạt Giống Cụm Bắc (Trận Mở Màn Giao Hữu Khởi Động)",
+      "difficulty": "normal",
+      "scene": "championship_hall",
+      "preDialogue": [
+        { "speaker": "Nana", "emotion": "awed", "text": "Từ đường hầm bước ra sân chính mà nghe tiếng vang của khán đài rợn cả người... Đấu trường Chung kết Toàn thành rộng gấp năm lần nhà thi đấu cụm luôn!" },
+        { "speaker": "Aoi", "emotion": "looking_up", "text": "Trần nhà cao vút thế này thì lúc đỡ bóng bổng rất dễ mất cảm giác khoảng cách với đèn chiếu sáng." },
+        { "speaker": "Kuroe", "emotion": "calm", "text": "Còn một yếu tố nữa: hệ thống điều hòa trên mái vòm thổi hơi lạnh khá đều xuống khu vực giữa sân. Mio nhớ để ý độ trôi của bóng khi đẩy ra biên." },
+        { "speaker": "Hana", "emotion": "steady", "text": "Sáng nay ban tổ chức cho mỗi đội đánh một ván làm quen mặt sân với đại diện Cụm Bắc trước khi chia bảng chính thức chiều nay." },
+        { "speaker": "Rin", "emotion": "stretching", "text": "Sàn gỗ ở đây có độ nảy tốt hơn hẳn sân trường mình. Chạy đà thích thật đấy!" },
+        { "speaker": "Mio", "emotion": "focused", "text": "Thử hai đường chuyền ra biên và một quả vào giữa ngay từ ba điểm đầu tiên để canh lại cự ly trần nhà nhé mọi người." }
+      ],
+      "postWinDialogue": [
+        { "speaker": "Aoi", "emotion": "relieved", "text": "Mấy quả đầu nhìn bóng trên nền trần xám hơi bị lóa một chút, nhưng sau năm phút là mắt quen hẳn rồi." },
+        { "speaker": "Mio", "emotion": "nod", "text": "Luồng gió điều hòa đúng là đẩy bóng lệch sang phải khoảng năm phân thật. May mà Kuroe nhắc trước để kịp chỉnh góc chuyền." },
+        { "speaker": "Hana", "emotion": "calm", "text": "Lễ khai mạc sắp xong rồi. Chiều nay bắt đầu lượt trận vòng bảng đầu tiên — đối thủ là người quen cũ." }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Kuroe", "emotion": "analytical", "text": "Trong nhà thi đấu mái vòm quá cao, đừng ngửa cổ quá lâu chờ bóng rơi mà hãy định vị mép lưới làm mốc tham chiếu trước khi bước vào vị trí đỡ." }
+      ]
+    },
+    {
+      "matchId": "ch6_m2",
+      "episodeLabel": "6-2",
+      "title": "Lượt Trận Vòng Bảng Đầu Tiên",
+      "opponentClub": "akatsuki",
+      "opponentDisplay": "CLB Akatsuki (Noa, Fuyumi & Hinata - Vòng Bảng)",
+      "difficulty": "hard",
+      "scene": "championship_hall",
+      "preDialogue": [
+        { "speaker": "Noa", "emotion": "serious", "text": "Lại gặp nhau tại Giải Vô Địch Khu Vực rồi, Hinatazaka. Sau giải Liên trường, Akatsuki cũng giành được suất hạt giống ở nhánh còn lại để tới đây." },
+        { "speaker": "Hinata_Aka", "emotion": "grin", "text": "Chị Kaede đã lui về làm cố vấn tinh thần cho lứa trẻ tụi tớ từ mùa thu này rồi. Hôm nay đội hình mới của Akatsuki sẽ thử sức sòng phẳng với các bạn!" },
+        { "speaker": "Fuyumi", "emotion": "calm", "text": "Dưới luồng điều hòa của nhà thi đấu lớn, cú Phiêu Phát của mình sẽ còn lắc khó lường hơn đêm trại thu nhiều." },
+        { "speaker": "Nana", "emotion": "determined", "text": "Nhưng bọn mình cũng đâu còn là đội hình dễ rối như tháng trước nữa. Chị Aoi, giữ chắc hàng sau nhé!" },
+        {
+          "speaker": "Hana",
+          "emotion": "warm",
+          "ifFlag": "co_loi_hen_akatsuki",
+          "text": "Nhìn lên hàng ghế đầu kìa, chị Kaede cũng tới theo dõi cả hai đội thi đấu đấy. Đánh một trận thật đẹp nào!"
+        },
+        { "speaker": "Mio", "emotion": "steady", "text": "Vào sân thôi. Thắng trận mở màn vòng bảng sẽ giúp tụi mình nhẹ đầu hẳn ở hai lượt sau." }
+      ],
+      "postWinDialogue": [
+        { "speaker": "Noa", "emotion": "panting_smile", "text": "Vẫn chưa đuổi kịp nhịp phối hợp giữa hàng trước và hàng sau của các bạn... Nhưng đánh trên sân lớn thế này sướng hơn hẳn sân tập." },
+        { "speaker": "Fuyumi", "emotion": "nod", "text": "Chúc mừng Hinatazaka giành ba điểm đầu tiên. Hai lượt bảng sau các bạn sẽ đụng độ CLB Hoshizora — nhớ cẩn thận mấy cầu thủ năm trên giấu bài của họ." },
+        { "speaker": "Hana", "emotion": "curious", "text": "Hoshizora giấu bài sao? Nghe nói họ là đội có thành tích vòng bảng ấn tượng nhất." }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Fuyumi", "emotion": "calm", "text": "Trong không gian rộng, quỹ đạo bóng Phiêu Phát rất dễ bị luồng gió điều hòa bẻ gãy ở mét cuối. Phải lùi chân giữ khoảng cách an toàn trước khi đưa cẳng tay ra đỡ." }
+      ]
+    },
+    {
+      "matchId": "ch6_m3",
+      "episodeLabel": "6-3",
+      "title": "Áp Lực Từ Những Thiên Tài",
+      "opponentClub": "hoshizora",
+      "opponentDisplay": "CLB Hoshizora (Reina & Kotone - Vòng Bảng Thăm Dò)",
+      "difficulty": "hard",
+      "scene": "championship_hall",
+      "preDialogue": [
+        { "speaker": "Reina", "emotion": "composed", "text": "Chào Hinatazaka. Mình là Reina, đội trưởng CLB Hoshizora. Lượt trận vòng bảng này hai đội chúng ta gặp nhau sớm hơn dự kiến một chút." },
+        { "speaker": "Kotone", "emotion": "casual", "text": "Mình là Kotone. Nói thật trước cho đỡ bất ngờ nhé: ở vòng bảng này, ba chủ lực thật sự của Hoshizora là Akira, Celeste và Valkyrie vẫn ngồi trên khán đài quan sát." },
+        { "speaker": "Rin", "emotion": "surprised", "text": "Hả?! Họ tự tin tới mức không cần tung đội hình mạnh nhất ở vòng bảng luôn sao?!" },
+        { "speaker": "Reina", "emotion": "calm", "text": "Không phải coi thường đối thủ, mà là ban huấn luyện muốn giữ thể lực cho họ ở vòng loại trực tiếp. Tuy nhiên, nếu ngay cả đội hình hai của Hoshizora các bạn cũng không vượt qua được thì không cần nghĩ tới Bán kết." },
+        { "speaker": "Kuroe", "emotion": "observant", "text": "Nhìn chiều cao và sải chân của Reina cùng Kotone kìa... Dù chỉ là đội hình luân phiên nhưng tốc độ bật nhảy của Hoshizora vẫn vượt trội mặt bằng chung." },
+        { "speaker": "Hana", "emotion": "steady", "text": "Không cần nhìn lên khán đài vội. Việc của tụi mình bây giờ là thắng trận vòng bảng này đã." }
+      ],
+      "postWinDialogue": [
+        { "speaker": "Reina", "emotion": "nod", "text": "Phối hợp rất chắc chắn. Có vẻ tin đồn về việc Hinatazaka đánh bại Seiran bằng lối đánh đa tầng không phải phóng đại." },
+        { "speaker": "Kotone", "emotion": "wink", "text": "Nhưng nhắc thật lòng nhé: nếu hai đội gặp lại nhau ở Bán kết, độ cao trên lưới của Akira và sải tay của Valkyrie ở một thế giới hoàn toàn khác với tụi mình hôm nay đấy." },
+        { "speaker": "Aoi", "emotion": "tense", "text": "(Ngước nhìn lên khu khán đài đối diện) Ba người mặc áo khoác xanh đậm ngồi ở hàng ghế trên cùng vừa đứng dậy rời đi... Ánh mắt của họ lạnh lùng ghê." }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Reina", "emotion": "calm", "text": "Khi gặp đội có sức bật tốt hơn mình, nếu hàng chắn của các bạn tách khe dù chỉ nửa bàn tay thì bóng vẫn sẽ xuyên thẳng xuống sàn." }
+      ]
+    },
+    {
+      "matchId": "ch6_m4",
+      "episodeLabel": "6-4",
+      "title": "Tấm Vé Vào Tứ Kết",
+      "opponentClub": "west_seed",
+      "opponentDisplay": "CLB Cụm Tây (Trận Chốt Bảng)",
+      "difficulty": "normal",
+      "scene": "championship_hall",
+      "preDialogue": [
+        { "speaker": "Kuroe", "emotion": "analytical", "text": "Trận cuối vòng bảng gặp đại diện Cụm Tây. Chỉ cần thắng gọn trong hai ván là Hinatazaka giữ vững ngôi đầu bảng và tránh được nhánh của Kurogane cho tới tận Chung kết." },
+        { "speaker": "Mio", "emotion": "focused", "text": "Lịch thi đấu ngày mai sẽ rất nặng. Hôm nay mình thử dùng thêm Nana luân phiên ở nửa sau ván để giữ thể lực cho cả đội." },
+        { "speaker": "Nana", "emotion": "determined", "text": "Vâng! Em sẽ điều phối nhịp bóng đều để mọi người không phải mất quá nhiều sức." },
+        { "speaker": "Hana", "emotion": "calm", "text": "Đừng đánh chủ quan. Giải quyết gọn gàng trong bốn mươi phút thôi." }
+      ],
+      "postWinDialogue": [
+        { "speaker": "Hana", "emotion": "exhaling", "text": "Ba trận toàn thắng vòng bảng, đứng nhất bảng A rồi! Cả đội đều giữ được thể trạng rất tốt." },
+        { "speaker": "Rin", "emotion": "curious", "text": "Nhìn bảng phân nhánh Tứ kết ngày mai đi... Ủa, nhánh nhì bảng B lọt vào gặp tụi mình lại là Seiran hả?!" },
+        { "speaker": "Mio", "emotion": "serious", "text": "Họ vượt qua trận tranh vé vớt để vào vòng trong. Ngày mai tụi mình sẽ phải tái đấu với Seiran ở Tứ kết Khu Vực." }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Kuroe", "emotion": "firm", "text": "Chủ quan trước đối thủ mới ở lượt chốt bảng khiến đội hình tự đánh mất nhịp. Luôn giữ kỷ luật bước một bất kể đối thủ là ai." }
+      ]
+    },
+    {
+      "matchId": "ch6_m5",
+      "episodeLabel": "6-5",
+      "title": "Tứ Kết Khốc Liệt",
+      "opponentClub": "seiran",
+      "opponentDisplay": "CLB Seiran (Ayaka & Kurosawa - Tứ Kết Khu Vực)",
+      "difficulty": "hard",
+      "scene": "championship_hall",
+      "preDialogue": [
+        { "speaker": "Ayaka", "emotion": "calm", "text": "Chào buổi sáng, Hinatazaka. Tụi mình vất vả mới leo được vào tới Tứ kết Khu Vực qua suất đội nhì bảng xuất sắc. Không ngờ lại gặp lại các bạn sớm thế này." },
+        { "speaker": "Kurosawa", "emotion": "focused", "text": "Từ sau trận thua ở vòng loại cụm, Seiran đã bổ sung toàn bộ dữ liệu về Hậu Trung Công và đội hình hai chuyền hai của các bạn vào phương án kèm người." },
+        { "speaker": "Hana", "emotion": "steady", "text": "Thật sự khâm phục sự bền bỉ của Seiran. Mới hai tuần thôi mà đã sửa xong cả sơ đồ phòng ngự rồi." },
+        { "speaker": "Mio", "emotion": "determined", "text": "Nhưng tụi mình cũng đâu đứng yên một chỗ. Rin, Kuroe, Nana và Aoi đều đã đạt phong độ cao nhất tại đấu trường này." },
+        {
+          "speaker": "Aoi",
+          "emotion": "alert",
+          "ifFlag": "co_hau_trung_cong",
+          "text": "Họ có đề phòng Hậu Trung Công thì tụi mình lại đẩy bóng nhanh ra biên hoặc đánh chồng ngay trước mặt chắn giữa!"
+        },
+        {
+          "speaker": "Nana",
+          "emotion": "ready",
+          "ifFlag": "co_song_chuyen_hai",
+          "text": "Hai chuyền hai cùng xoay vòng thì dù cuốn sổ của Ayaka dày tới đâu cũng không khóa hết được mọi hướng chuyền đâu!"
+        }
+      ],
+      "postWinDialogue": [
+        { "speaker": "Kurosawa", "emotion": "bow_respect", "text": "Thua ở Tứ kết Khu Vực... Nhưng lần này Seiran đã bung hết toàn bộ những gì có thể. Chúc mừng Hinatazaka tiến vào Bán kết." },
+        { "speaker": "Ayaka", "emotion": "smile_slight", "text": "Đúng hẹn trước đây nhé: tập tài liệu phân tích chi tiết các pha đánh của Hoshizora mà tụi mình quay được tuần trước, tối nay mình gửi sang cho Kuroe. Hãy thắng tiếp giùm phần của tụi mình!" },
+        { "speaker": "Kuroe", "emotion": "grateful", "text": "Cảm ơn Ayaka và Kurosawa rất nhiều. Sự giúp đỡ này cực kỳ quý giá cho đêm nay." },
+        { "speaker": "Rin", "emotion": "panting", "text": "Bán kết Khu Vực rồi... Đối thủ ngày mai chính là Hoshizora với đầy đủ bộ ba chủ lực S+!" }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Ayaka", "emotion": "analytical", "text": "Khi Seiran đã bố trí người canh sẵn Hậu Trung Công ở giữa sân, các bạn lại quên mất khoảng trống ngay sát cột lưới hai bên." }
+      ]
+    },
+    {
+      "matchId": "ch6_m6",
+      "episodeLabel": "6-6",
+      "title": "Đêm Trước Bán Kết",
+      "opponentClub": "hina_intrasquad",
+      "opponentDisplay": "Mô Phỏng Chiến Thuật (Băng Ghi Hình Hoshizora)",
+      "difficulty": "normal",
+      "scene": "clubroom",
+      "preDialogue": [
+        { "speaker": "Kuroe", "emotion": "serious", "text": "Mở băng ghi hình mà Ayaka và chị Kaede vừa gửi sang đi mọi người. Mười giờ tối rồi nhưng xem kỹ từng khung hình của bộ ba Hoshizora rồi hẳn đi ngủ." },
+        { "speaker": "Nana", "emotion": "wide_eyed", "text": "Nhìn số 9 của họ nhảy kìa... Tên là Akira đúng không ạ? Lúc cô ấy vung tay, đầu cô ấy gần như ngang với mép trên cùng của lưới!" },
+        { "speaker": "Mio", "emotion": "tense", "text": "Còn chuyền hai Celeste — cách cô ấy đẩy bóng lên cho Akira vừa cao lại vừa chuẩn xác từng phân, không hề có độ rung hay lệch vòng xoay." },
+        { "speaker": "Rin", "emotion": "sweat", "text": "Và phụ công tóc dài tên Valkyrie nữa... Sải tay của cô ấy khi giơ lên chắn phủ gần như kín cả nửa phần sân bên trái." },
+        {
+          "speaker": "Hana",
+          "emotion": "grateful",
+          "ifFlag": "co_loi_hen_akatsuki",
+          "text": "Trong tin nhắn chị Kaede gửi kèm băng ghi hình có ghi một dòng rất rõ: 'Đừng nhảy tranh tầm cao với Akira. Hãy giữ chân trên mặt đất lâu hơn nửa nhịp để nhìn góc cổ tay cô ấy'."
+        },
+        { "speaker": "Kuroe", "emotion": "analytical", "text": "Chuẩn xác. Ngày mai Rin và mình không thể chắn chết bóng của Akira trên không được. Toàn đội chỉ có một con đường: Nhu Chắn giảm lực kết hợp phản công cực nhanh trước khi Valkyrie kịp thu tay về chắn." },
+        { "speaker": "Aoi", "emotion": "determined", "text": "Bóng chạm nhẹ tay chắn rồi văng ra hướng nào em cũng sẽ lao tới cứu bằng được. Tối nay tập mô phỏng thêm hai mươi phút phản xạ rồi nghỉ." }
+      ],
+      "postWinDialogue": [
+        { "speaker": "Mio", "emotion": "calm", "text": "Ổn rồi. Cả đội đều nắm rõ điểm mạnh và góc chết của đội hình Hoshizora. Về phòng nghỉ ngơi đủ giấc đi mọi người." },
+        { "speaker": "Hana", "emotion": "steady", "text": "Ngày mai bước vào Bán kết Khu Vực. Chỉ cần giữ đúng cái đầu lạnh như tối nay thôi." }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Kuroe", "emotion": "calm", "text": "Lúc tập mô phỏng phản công mà chân hàng sau vẫn đứng yên chờ bóng chạm sàn thì ngày mai trước Akira sẽ không kịp trở tay đâu." }
+      ]
+    },
+    {
+      "matchId": "ch6_m7",
+      "episodeLabel": "6-7",
+      "title": "Bầu Trời Của Hoshizora",
+      "opponentClub": "hoshizora",
+      "opponentDisplay": "CLB Hoshizora (Akira & Celeste - Bán Kết Ván 1)",
+      "difficulty": "hard",
+      "scene": "championship_hall",
+      "preDialogue": [
+        { "speaker": "Akira", "emotion": "aloof", "text": "Cuối cùng cũng chịu bước tới trận Bán kết để đứng đối diện với tôi rồi à, Hinatazaka. Xem băng ghi hình nhiều lần lắm phải không? Nhưng nhìn qua màn hình với đứng dưới bóng của tôi trên sân là hai chuyện khác hẳn." },
+        { "speaker": "Celeste", "emotion": "elegant_cold", "text": "Tôi là Celeste. Nhiệm vụ của tôi rất đơn giản: đặt quả bóng vào độ cao mà hàng chắn của các bạn không bao giờ với tới được." },
+        { "speaker": "Hana", "emotion": "tense", "text": "Lúc khởi động mới tận mắt thấy điểm chạm bóng của Akira... Cao hơn bất kỳ chủ công nào tụi mình từng gặp, kể cả Sora." },
+        { "speaker": "Rin", "emotion": "sweat", "text": "Sức bật của cô ấy như đi thẳng từ dưới sàn lên vậy... Không hề bị chựng lại ở đỉnh nhảy." },
+        { "speaker": "Mio", "emotion": "focused", "text": "Bình tĩnh nào! Cứ theo đúng kế hoạch tối qua: giữ cự ly Nhu Chắn và chờ cơ hội phản công!" },
+        { "speaker": "Akira", "emotion": "calm", "text": "Nếu với tới được bầu trời của tôi thì thử nhảy lên xem." }
+      ],
+      "postWinDialogue": [
+        { "speaker": "Celeste", "emotion": "surprised_slight", "text": "Họ không cố nhảy cao bằng Akira mà lùi nửa bước làm Nhu Chắn để cứu được hai quả liên tiếp ở cuối ván... Tính toán kỹ lưỡng đấy." },
+        { "speaker": "Aoi", "emotion": "panting", "text": "Nhưng mà lực bóng rơi từ trên cao xuống góc cắm gắt quá... Vẫn bị Akira ăn mất quá nhiều điểm trực tiếp." }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Akira", "emotion": "flat", "text": "17-25. Chưa chạm nổi đầu ngón tay vào bóng của tôi thì lấy gì đòi đánh bại Hoshizora? Hàng chắn của các bạn quá thấp." },
+        { "speaker": "Kuroe", "emotion": "firm", "text": "Đừng dao động. Ván một chỉ là làm quen với độ dốc quỹ đạo bóng của Akira. Ván hai tụi mình điều chỉnh khoảng cách chắn lùi lại hai mươi phân." }
+      ]
+    },
+    {
+      "matchId": "ch6_m8",
+      "episodeLabel": "6-8",
+      "title": "Bức Tường Sải Tay Dài",
+      "opponentClub": "hoshizora",
+      "opponentDisplay": "CLB Hoshizora (Valkyrie & Reina - Bán Kết Ván 2)",
+      "difficulty": "hard",
+      "scene": "championship_hall",
+      "preDialogue": [
+        { "speaker": "Valkyrie", "emotion": "fierce", "text": "Tới lượt tôi canh mặt lưới rồi. Nghe nói ở vòng loại các bạn thắng Seiran bằng cách đẩy bóng ra hai biên hoặc dùng Bỏ Nhỏ? Với sải tay dài nhất giải đấu này của tôi, đừng hòng qua dễ dàng." },
+        { "speaker": "Reina", "emotion": "steady", "text": "Khoá chặt hai cánh của Hana và Kuroe, Valkyrie! Buộc họ phải đánh vào giữa sân nơi hàng sau của chúng ta chờ sẵn." },
+        { "speaker": "Hana", "emotion": "biting_lip", "text": "Chắn của Valkyrie vươn rộng kinh khủng... Cứ như có hai bức rèm kéo kín từ giữa ra sát cột ăng-ten vậy!" },
+        { "speaker": "Mio", "emotion": "tense", "text": "Bị dẫn điểm ván hai rồi... Nếu thua nốt ván này thì mọi cố gắng suốt mùa hè dừng lại ở Bán kết sao?" },
+        {
+          "speaker": "Nana",
+          "emotion": "urgent_focused",
+          "ifFlag": "co_hau_trung_cong",
+          "text": "Chị Mio! Valkyrie đang dâng hết sang hai biên — giữa sân sau vạch ba mét đang hở! Dùng Hậu Trung Công ngay đi chị!"
+        },
+        {
+          "speaker": "Rin",
+          "emotion": "determined",
+          "ifFlag": "co_nhu_chan_doi",
+          "text": "Còn lúc Akira lên đánh, Kuroe với tớ kéo lùi tay chắn nửa gang áp sát cổ tay để dùng Nhu Chắn Đôi hãm lực!"
+        }
+      ],
+      "postWinDialogue": [
+        { "speaker": "Valkyrie", "emotion": "shocked", "text": "Cái gì?! Hai người hàng trước chạy sang hai cánh để kéo sải tay mình dạt ra, rồi số 4 lại bay từ sau vạch ba mét xuyên giữa lưới?!" },
+        { "speaker": "Celeste", "emotion": "analytical", "text": "Không chỉ thế... Mỗi lần Akira đập xuống, hai phụ công bên đó không nhảy tranh độ cao nữa mà khép tay thấp ngay tầm bóng bay qua lưới để làm chậm lực đập." },
+        { "speaker": "Hana", "emotion": "panting", "text": "Bắt đầu thấy khe hở của dải ngân hà rồi đấy, mọi người!" }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Valkyrie", "emotion": "calm", "text": "Đánh biên trước sải tay dài của tôi mà không dùng Hư Công kéo chắn giữa rời vị trí thì bóng chỉ dội ngược lại thôi." }
+      ]
+    },
+    {
+      "matchId": "ch6_m9",
+      "episodeLabel": "6-9",
+      "title": "Cú Phản Công Từ Bóng Chạm",
+      "opponentClub": "hoshizora",
+      "opponentDisplay": "CLB Hoshizora (Bộ Ba Tinh Tú - Ván 2 Cuối)",
+      "difficulty": "hard",
+      "scene": "championship_hall",
+      "preDialogue": [
+        { "speaker": "Akira", "emotion": "annoyed", "text": "Chậm lại hết rồi... Tại sao mấy quả đập mạnh nhất của mình lại bị hãm lực dễ dàng như thế ở nửa sau ván hai này?!" },
+        { "speaker": "Celeste", "emotion": "frowning", "text": "Bởi vì họ hoàn toàn bỏ qua lòng tự trọng về chiều cao — chấp nhận không chắn chết bóng, chỉ cần đầu ngón tay chạm nhẹ để đưa bóng về cho chuyền hai phản công nhanh trước khi Valkyrie kịp quay về." },
+        { "speaker": "Kuroe", "emotion": "focused", "text": "Chính xác. Tỉ số đang 23-22 nghiêng về Hinatazaka. Đúng hai điểm nữa là gỡ hòa 1-1!" },
+        { "speaker": "Aoi", "emotion": "determined", "text": "Cứ chạm nhẹ tay là phần phía sau giao hết cho em!" }
+      ],
+      "postWinDialogue": [
+        { "speaker": "Akira", "emotion": "breathless", "text": "25-23... Họ thắng ngược ván hai thật rồi sao? Một đội không có ai cao tới mét bảy lăm lại kéo được Hoshizora vào ván ba?!" },
+        { "speaker": "Kaede", "emotion": "standing_cheering", "text": "(Từ hàng ghế đầu khán đài) Đúng bài rồi đấy Hinatazaka! Chỉ còn một ván cuối cùng nữa thôi!" },
+        { "speaker": "Hana", "emotion": "wiping_sweat", "text": "Hòa 1-1! Nhưng nhìn ánh mắt của Akira và Celeste kìa... Ván ba họ sẽ không chỉ đánh bằng tài năng cá nhân nữa đâu." }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Celeste", "emotion": "calm", "text": "Khi Nhu Chắn làm bóng nảy bổng về sau, tốc độ phản công của các bạn hơi chậm một nhịp nên Valkyrie kịp khép tay chắn trở lại." }
+      ]
+    },
+    {
+      "matchId": "ch6_m10",
+      "episodeLabel": "6-10",
+      "title": "Chạm Tới Bầu Trời",
+      "opponentClub": "hoshizora",
+      "opponentDisplay": "CLB Hoshizora Toàn Lực (Bán Kết Ván 3 Quyết Định)",
+      "difficulty": "hard",
+      "scene": "championship_hall",
+      "preDialogue": [
+        { "speaker": "Akira", "emotion": "serious", "text": "Tôi thừa nhận đã đánh giá thấp các bạn ở ván một. Nhưng từ đầu ván ba này, Celeste sẽ không chuyền bóng cao đơn điệu cho tôi nữa — Hoshizora sẽ phối hợp toàn sân." },
+        { "speaker": "Celeste", "emotion": "focused", "text": "Xin lỗi vì vừa rồi quá tin vào thông số nhảy cao. Ván quyết định này tôi sẽ chuyền cho cả Reina, Valkyrie lẫn Akira ở mọi nhịp độ." },
+        { "speaker": "Valkyrie", "emotion": "grin", "text": "Lâu lắm mới phải đánh ván ba căng thẳng thế này! Chuẩn bị tinh thần đi Hinatazaka!" },
+        { "speaker": "Mio", "emotion": "calm", "text": "Khi những thiên tài bắt đầu chơi bóng chuyền tập thể, họ mới thật sự đáng sợ nhất. Nhưng tụi mình cũng đã đánh bóng như một tập thể suốt cả mùa hè rồi." },
+        { "speaker": "Rin", "emotion": "focused", "text": "Chân hơi tê nhưng nhảy thêm mười lăm điểm nữa thì vô tư!" },
+        { "speaker": "Hana", "emotion": "steady", "text": "Tất cả dồn hết vào ván cuối này. Không để lỡ một đường bóng nào!" }
+      ],
+      "postWinDialogue": [
+        { "speaker": "Akira", "emotion": "staring_at_floor", "text": "16-14... Quả bóng chạm sàn bên sân Hoshizora rồi sao? Chúng tôi... thua ở Bán kết thật rồi..." },
+        { "speaker": "Celeste", "emotion": "exhaling_smile", "text": "Quả phản công cuối cùng đó... lúc Hana nhảy từ hàng sau và Rin lao lên nhử ở giữa lưới, nhìn đường chuyền của Mio có một sự tin tưởng kỳ lạ mà tôi chưa từng có với đồng đội của mình." },
+        { "speaker": "Valkyrie", "emotion": "patting_akira", "text": "Này Akira, ngẩng đầu lên đi. Thua trước một đội đánh hay như thế này chẳng có gì phải xấu hổ cả." },
+        { "speaker": "Akira", "emotion": "respectful", "text": "Hana, Mio... Tụi mình thua hôm nay là vì Hoshizora chỉ là ba cá nhân ghép lại, còn các bạn là một đội bóng thực thụ. Nếu các bạn vô địch Khu Vực và tiến ra Toàn Quốc, mùa tới chúng tôi nhất định sẽ tìm các bạn tái đấu — bằng một Hoshizora hoàn toàn mới." },
+        { "speaker": "Hana", "emotion": "bow", "text": "Cảm ơn Akira, Celeste và Valkyrie. Nếu sau giải này các bạn rảnh, tụi mình rất muốn được đấu tập cùng nhau." },
+        {
+          "speaker": "Kaede",
+          "emotion": "joyful",
+          "ifFlag": "co_loi_hen_akatsuki",
+          "text": "(Từ khán đài vọng xuống) Tuyệt vời lắm Hinatazaka!! Chỉ còn trận Chung kết cuối cùng với Kurogane nữa thôi!"
+        },
+        { "speaker": "Nana", "emotion": "teary_happy", "text": "Chung kết Khu Vực... Tụi mình thật sự vào tới Chung kết Giải Khu Vực rồi chị Hana ơi!" }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Akira", "emotion": "serious", "text": "Khi cả tôi, Valkyrie và Reina cùng phối hợp đa tầng ở ván ba, hàng chắn của các bạn không thể giữ mãi một nhịp độ. Hãy luân phiên dùng cả chắn chết lẫn Nhu Chắn và đẩy Nana vào tăng áp lực phát bóng." }
+      ]
+    },
+    {
+      "matchId": "ch6_m11",
+      "episodeLabel": "6-11",
+      "title": "Khoảng Nghỉ Trước Giờ G",
+      "opponentClub": "hina_intrasquad",
+      "opponentDisplay": "Khởi Động Nhẹ Trước Chung Kết (Aoi & Toàn Đội)",
+      "difficulty": "normal",
+      "scene": "rooftop",
+      "preDialogue": [
+        { "speaker": "Hana", "emotion": "calm", "text": "Còn chín mươi phút nữa mới tới trận Chung kết với Học viện Kurogane. Lên sân thượng nhà thi đấu hóng gió một chút cho thoáng đầu nhé." },
+        { "speaker": "Aoi", "emotion": "looking_at_hands", "text": "Gió chiều mát quá... Tay em hơi đỏ lên sau trận Hoshizora nhưng cổ tay vẫn gập duỗi bình thường." },
+        {
+          "speaker": "Hana",
+          "emotion": "curious",
+          "ifFlag": "co_giao_uoc_san_dem",
+          "text": "À Aoi, nghe nói mấy tuần trước em tình cờ tập đêm ngoài công viên cùng Kaya bên Kurogane hả?"
+        },
+        {
+          "speaker": "Aoi",
+          "emotion": "smile",
+          "ifFlag": "co_giao_uoc_san_dem",
+          "text": "Vâng... Hôm đó chị Kaya chỉ cho em cách nghe tiếng giày giậm nhảy để đoán hướng bóng. Chị ấy còn hẹn em gặp lại ở Chung kết Khu Vực — hôm nay lời hẹn đó thành thật rồi."
+        },
+        { "speaker": "Mio", "emotion": "thoughtful", "text": "Kurogane vừa thắng nhánh bên kia 2-0 gọn gàng. Lần này Kaya đã bình phục hoàn toàn và chắc chắn ra sân ngay từ đầu." },
+        { "speaker": "Kuroe", "emotion": "steady", "text": "Không chỉ có Kaya trở lại. Theo thông tin từ trận bán kết bên kia, đường chuyền của Yuki dành cho Sora đã được nâng cao hơn trước rất nhiều." },
+        { "speaker": "Rin", "emotion": "grin", "text": "Chuyền cao hơn nữa thì kệ họ. Dù sao xuống sân cũng tập nhẹ chuyền vòng tròn giữ cảm giác tay mười phút trước khi vào khởi động chính thức thôi." }
+      ],
+      "postWinDialogue": [
+        { "speaker": "Mio", "emotion": "calm", "text": "Độ nhạy đầu ngón tay ổn định rồi. Mọi người uống thêm nước điện giải rồi đi xuống đường hầm sân chính thôi." },
+        { "speaker": "Hana", "emotion": "warm", "text": "Từ một đội bóng thiếu người hồi đầu hè tới trận Chung kết Khu Vực hôm nay... Sáu người tụi mình cứ đánh một trận không có gì phải nuối tiếc nhé." }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Kuroe", "emotion": "calm", "text": "Tâm lý trước chung kết hơi căng cứng làm bước chân chuyền vòng tròn bị chậm. Thả lỏng vai và hít thở đều." }
+      ]
+    },
+    {
+      "matchId": "ch6_m12",
+      "episodeLabel": "6-12",
+      "title": "Chung Kết Khu Vực — Mở Màn",
+      "opponentClub": "kurogane",
+      "opponentDisplay": "Học Viện Kurogane Toàn Lực (Sora, Yuki & Kaya - Ván 1)",
+      "difficulty": "hard",
+      "scene": "championship_hall",
+      "preDialogue": [
+        { "speaker": "Sora", "emotion": "ecstatic", "text": "Cuối cùng cũng giữ đúng lời hẹn rồi, Hinatazaka! Các bạn hạ cả Seiran lẫn Hoshizora để đứng bên kia lưới trận Chung kết này!" },
+        { "speaker": "Yuki", "emotion": "composed", "text": "Và như đã nói ở giải Liên trường, lần này Kurogane có đội hình mạnh nhất. Kaya đã trở lại vị trí giữa lưới." },
+        { "speaker": "Kaya", "emotion": "intense_smile", "text": "Lâu rồi mới được đứng sân chính thức cùng Sora và Yuki. Hôm nay mình sẽ khóa chặt toàn bộ tuyến giữa và hàng sau." },
+        {
+          "speaker": "Sora",
+          "emotion": "grin",
+          "ifFlag": "co_duyen_no_kurogane",
+          "text": "Từ sau trận thua hôm đó, mình nhờ Yuki nâng điểm chuyền thêm mười lăm phân. Nào, thử xem lưới phòng ngự của các bạn có chạm nổi Xích Lưu Tinh phiên bản mới không!"
+        },
+        { "speaker": "Rin", "emotion": "shocked", "text": "Cao thêm mười lăm phân nữa á?! Quả đập mở màn vừa rồi bóng cắm thẳng xuống vạch ba mét trước khi tay tụi mình kịp chạm vào!" },
+        { "speaker": "Kuroe", "emotion": "tense", "text": "Cộng thêm Kaya bọc lót và chắn giữa cực kín... Sức ép đầu ván một nặng hơn trận Hoshizora nhiều." }
+      ],
+      "postWinDialogue": [
+        { "speaker": "Sora", "emotion": "surprised", "text": "Đỡ được cả quả Xích Lưu Tinh tầm cao mới ở cuối ván một sao?! Phản xạ của hàng sau Hinatazaka đúng là không đùa được." },
+        { "speaker": "Aoi", "emotion": "panting", "text": "Ván một kéo sát tới tận điểm hai lăm rồi... Cả hai bên đều không nhường nhau một phân đất nào." }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Yuki", "emotion": "calm", "text": "20-25. Khi tôi nâng điểm chuyền cao thêm mười lăm phân cho Sora, phụ công bên bạn vẫn nhảy theo nhịp cũ nên luôn hụt tầm chạm. Phải điều chỉnh lại thời điểm giậm nhảy chậm hơn một chút." },
+        { "speaker": "Rin", "emotion": "clenched_fist", "text": "Đúng là tụi mình nhảy sớm theo thói quen cũ nên bị bóng vượt qua đầu... Ván hai điều chỉnh lại nhịp nhảy chắn ngay!" }
+      ]
+    },
+    {
+      "matchId": "ch6_m13",
+      "episodeLabel": "6-13",
+      "title": "Cuộc Đấu Của Hai Tuyến Phòng Thủ",
+      "opponentClub": "kurogane",
+      "opponentDisplay": "Học Viện Kurogane Toàn Lực (Ván 2)",
+      "difficulty": "hard",
+      "scene": "championship_hall",
+      "preDialogue": [
+        { "speaker": "Kaya", "emotion": "focused", "text": "Sang ván hai rồi! Dù Hana có đánh mạnh hay Bỏ Nhỏ, hàng thủ của Kurogane sẽ thu hồi toàn bộ!" },
+        {
+          "speaker": "Aoi",
+          "emotion": "smiling_fierce",
+          "ifFlag": "co_giao_uoc_san_dem",
+          "text": "Kaya! Cuộc hẹn trên sân đèn đêm hôm trước hôm nay thành sự thật rồi! Nếu chị cứu được bóng của Hana thì em cũng sẽ không để cú Xích Lưu Tinh của Sora chạm sàn đâu!"
+        },
+        { "speaker": "Hana", "emotion": "steady", "text": "Pha bóng kéo dài gần một phút rồi... Cả hai đội không bên nào chịu để bóng rơi!" },
+        { "speaker": "Nana", "emotion": "breathless", "text": "Chị Aoi vừa lăn người cứu bóng sát bảng quảng cáo xong lại bật dậy ngay lập tức! Tụi mình cũng phải phản công ghi điểm ngay pha này!" },
+        { "speaker": "Mio", "emotion": "determined", "text": "Nhìn Kaya đang dồn về góc chéo kìa — đẩy dọc biên cho Kuroe hoặc bỏ vào góc trống ngay!" }
+      ],
+      "postWinDialogue": [
+        { "speaker": "Kaya", "emotion": "panting_grin", "text": "25-23 cho Hinatazaka! Trời ơi, đối đầu với hàng sau có Aoi và Nana thế này mệt mà sướng không chịu nổi!" },
+        { "speaker": "Sora", "emotion": "wiping_sweat", "text": "Hòa 1-1! Đúng là trận Chung kết Khu Vực hay nhất suốt ba năm cấp ba của mình. Ván ba ở trận Chung kết đánh đủ hai mươi lăm điểm — chuẩn bị bung hết sức ra đi!" },
+        { "speaker": "Hana", "emotion": "panting_smile", "text": "Ván quyết định hai mươi lăm điểm. Đánh tới đây rồi thì chẳng còn gì để giữ lại nữa!" }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Kaya", "emotion": "calm", "text": "Khi hai đội đôi công kéo dài trên hai mươi giây, bên nào nóng vội đánh mạnh vào giữa sân nơi libero đứng chờ sẵn sẽ mất lợi thế ngay." }
+      ]
+    },
+    {
+      "matchId": "ch6_m14",
+      "episodeLabel": "6-14",
+      "title": "Điểm Số Giằng Co 24-24",
+      "opponentClub": "kurogane",
+      "opponentDisplay": "Học Viện Kurogane Toàn Lực (Ván 3 - Khúc Cao Trào)",
+      "difficulty": "hard",
+      "scene": "championship_hall",
+      "preDialogue": [
+        { "speaker": "Yuki", "emotion": "sweat", "text": "Tỉ số ván ba đang là 22-22... Cả hai đội đều đã chạm ngưỡng giới hạn thể lực rồi." },
+        { "speaker": "Sora", "emotion": "panting", "text": "Bắp chân phải hơi căng một chút, nhưng chỉ còn ba điểm nữa thôi. Yuki, cứ đẩy bóng cho mình!" },
+        { "speaker": "Mio", "emotion": "breathless", "text": "Ngón tay tê buốt hết rồi... Nhưng Hana, Rin, Kuroe, Nana, Aoi — ánh mắt của mọi người vẫn sáng rõ lắm!" },
+        { "speaker": "Rin", "emotion": "determined", "text": "Mấy tiếng đồng hồ tập Nhu Chắn ở trại thu là để dùng đúng vào những giây phút này!" },
+        { "speaker": "Hana", "emotion": "focused", "text": "Kéo tới điểm 24-24 đi! Cả sáu người cùng giữ vững từng pha chạm bóng!" }
+      ],
+      "postWinDialogue": [
+        { "speaker": "Sora", "emotion": "intense", "text": "24-24! Không thể tin nổi, dù mệt đến mức thở không ra hơi mà đội hình Hinatazaka không hề nứt một khe nào!" },
+        { "speaker": "Hana", "emotion": "deep_breath", "text": "Đội dẫn hai điểm cách biệt sẽ giành chức vô địch Khu Vực... Chỉ còn đúng hai điểm nữa thôi!" }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Yuki", "emotion": "serious", "text": "Ở điểm số 22-22 cuối trận dài hơi, việc bỏ trống góc phát bóng ngắn khiến Kurogane dễ dàng cắt nhịp phản công. Hãy giữ đội hình chặt tới tận tiếng còi." }
+      ]
+    },
+    {
+      "matchId": "ch6_m15",
+      "episodeLabel": "6-15",
+      "title": "Nhà Vô Địch Khu Vực",
+      "opponentClub": "kurogane",
+      "opponentDisplay": "Học Viện Kurogane Toàn Lực (Điểm Quyết Định Chung Kết)",
+      "difficulty": "hard",
+      "scene": "championship_hall",
+      "preDialogue": [
+        { "speaker": "Kaya", "emotion": "panting", "text": "25-24 rồi lại 25-25... Cả nhà thi đấu nín thở theo từng lần bóng qua lưới!" },
+        { "speaker": "Aoi", "emotion": "diving", "text": "Quả đập vừa rồi của Sora... em vớt lên được rồi! Chị Mio ơi, phản công!!" },
+        { "speaker": "Mio", "emotion": "steady", "text": "Bóng đang bay về giữa vạch ba mét! Cả bốn mũi công của Hinatazaka đều đang chạy đà cùng lúc!" },
+        { "speaker": "Sora", "emotion": "alert", "text": "Kaya, Yuki, khép chắn nhanh! Bọn họ sắp tung đòn kết liễu rồi!" }
+      ],
+      "choice": {
+        "choiceKey": "ch6_m15_diem_quyet_dinh_khu_vuc",
+        "prompt": "Ở điểm quyết định của trận Chung kết Khu Vực, giữa hai phương án quen thuộc nhất của cả mùa hè, Mio đưa ra lựa chọn cuối cùng:",
+        "options": [
+          {
+            "optionId": "chon_xich_kich_xuyen_pha",
+            "label": "Đẩy cú Lam Tốc nhanh nhất cho Hana tung đòn Xích Kích đối đầu trực diện hai chắn của Sora & Kaya!",
+            "replyLine": { "speaker": "Hana", "emotion": "focused", "text": "Tin hoàn toàn vào đường chuyền của Mio... TẤT CẢ SỨC LỰC CÒN LẠI DỒN VÀO CÚ ĐẬP NÀY!" },
+            "rewards": { "bondPair": "hana_mio", "bondExp": 100, "coins": 600 },
+            "setsFlag": "co_vo_dich_xich_kich"
+          },
+          {
+            "optionId": "chon_hu_cong_toan_doi",
+            "label": "Hana và Rin chạy nhử kép hút Sora & Kaya, bất ngờ đẩy bóng cho Kuroe và Nana kết liễu góc trống!",
+            "replyLine": { "speaker": "Kuroe", "emotion": "determined", "text": "Kaya bị kéo đi rồi! Điểm quyết định này là thành quả của cả sáu người Hinatazaka!" },
+            "rewards": { "bondPair": "rin_kuroe", "bondExp": 100, "exp": 600 },
+            "setsFlag": "co_vo_dich_toan_doi"
+          }
+        ]
+      },
+      "postWinDialogue": [
+        { "speaker": "Sora", "emotion": "stunned_then_smiling", "text": "27-25... Bóng chạm sàn ngay sát vạch cuối rồi. Tiếng còi kết thúc trận đấu vang lên rồi... Bọn tôi thua thật rồi..." },
+        { "speaker": "Kaya", "emotion": "exhaling_grin", "text": "Nằm bệt ra sàn một chút đi Sora... Mệt đứt hơi mà công nhận đây là trận đấu hay nhất đời tôi. Aoi, cậu giữ lời hứa thắng rồi đấy." },
+        { "speaker": "Aoi", "emotion": "crying_happy", "text": "Chị Kaya ơi... cảm ơn chị vì đêm tập hôm trước... em làm được thật rồi!" },
+        { "speaker": "Yuki", "emotion": "bow_respect", "text": "Chức Vô Địch Khu Vực năm nay hoàn toàn xứng đáng thuộc về CLB Hinatazaka. Hãy mang lá cờ đại diện khu vực chúng ta tiến ra Giải Toàn Quốc thật kiêu hãnh nhé." },
+        { "speaker": "Mio", "emotion": "teary_smile", "text": "Hana... Rin... Aoi... Kuroe... Nana... Nhìn bảng điểm đi kìa... Tụi mình thật sự vô địch Khu Vực rồi!" },
+        { "speaker": "Rin", "emotion": "hugging_kuroe", "text": "Kuroe ơi tụi mình thắng cả Kurogane toàn lực rồi nè!! Trời ơi không phải mơ đâu đúng không?!" },
+        { "speaker": "Nana", "emotion": "wiping_tears", "text": "Từ lúc chỉ là đội mới gom đủ người mà hôm nay tụi mình đứng trên bục nhận cúp Khu Vực rồi..." },
+        { "speaker": "Hana", "emotion": "looking_at_trophy", "text": "Cảm ơn cả đội, cảm ơn tất cả những đối thủ từ Aoba, Kaze, Shirayuki, Akatsuki, Seiran, Hoshizora và Kurogane. Nhờ mọi người mà Hinatazaka mới đi tới được ngày hôm nay. Đích đến tiếp theo của chúng ta — là Giải Vô Địch Toàn Quốc!" }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Sora", "emotion": "respect", "text": "25-27. Kéo được Kurogane toàn lực tới tận điểm hai lăm của ván ba đã chứng minh thực lực của các bạn. Ở thời khắc Deuce cuối cùng, hãy đổi nhịp sang Bỏ Nhỏ hoặc Hậu Trung Công khi cả mình và Kaya đều đang dồn sức chắn biên." }
+      ]
+    }
+  ]
+}

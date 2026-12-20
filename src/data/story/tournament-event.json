@@ -1,0 +1,267 @@
+{
+  "tournamentNarratives": [
+    {
+      "tournamentId": "cup_sprint_4",
+      "name": "Cúp Giao Hữu 4 Đội",
+      "unlockCondition": "Mở từ Chương 1",
+      "scene": "gym_morning",
+      "introDialogue": [
+        { "speaker": "Hana", "emotion": "excited", "text": "Lần đầu tiên câu lạc bộ mình điền tên vào một giải đấu loại trực tiếp chính thức đấy! Tuy chỉ có bốn trường tham gia nhưng nhìn bảng bốc thăm treo ngoài sảnh vẫn thấy hồi hộp ghê." },
+        { "speaker": "Mio", "emotion": "focused", "text": "Bốn đội tức là chỉ có hai vòng đấu: Bán kết và Chung kết. Thể thức đánh một trận loại luôn không có chỗ cho việc khởi đầu chậm chạp để dò đường như đấu tập đâu." },
+        { "speaker": "Rin", "emotion": "stretching", "text": "Không sao, hôm nay sàn gỗ phòng tập liên trường này bám giày tốt lắm. Chỉ cần hiệp một mình bắt nhịp được ngay từ năm điểm đầu tiên là ổn." },
+        { "speaker": "Aoi", "emotion": "checking_shoes", "text": "Em kiểm tra lại băng cổ tay với dây giày hai lượt rồi. Nãy đi ngang qua sân khởi động thấy bên Aoba với Kaze cũng mang đội hình rất gọn." },
+        { "speaker": "Nana", "emotion": "eager", "text": "Nếu tụi mình thắng trận đầu mà gặp lại Kaze hay Aoba ở Chung kết thì vui lắm ạ. Ít nhất lần này sẽ có trọng tài bấm bảng điểm đàng hoàng!" },
+        { "speaker": "Hikari", "emotion": "polite", "text": "(Đi ngang qua khu vực khởi động cùng Mei và Toma) Chào Hinatazaka. Cúp bốn đội hôm nay là dịp tốt để kiểm tra đội hình đầu hè đấy, chúc hai đội mình sớm gặp nhau ở trận cuối." },
+        { "speaker": "Mei", "emotion": "calm", "text": "Đừng mất sức ở vòng đầu đấy, Toma đã tập thêm biến thể phát bóng xoáy nhắm sát vạch biên rồi." },
+        { "speaker": "Hana", "emotion": "grin", "text": "Nghe thế thì bọn mình càng phải giữ sạch bước một ngay từ quả phát bóng đầu tiên rồi. Vào sân khởi động thôi mọi người!" }
+      ],
+      "semiFinalDialogue": [
+        { "speaker": "Mio", "emotion": "alert", "text": "Trận mở màn Cúp 4 Đội! Đừng để không khí giải đấu làm chân bị cứng nhé. Ai đỡ bước một xong nhớ hô to ngay hướng chạy của mình." },
+        { "speaker": "Rin", "emotion": "ready", "text": "Tớ đứng giữa lưới trước. Cứ giữ đúng nhịp thở như lúc tập luyện ở trường là được." },
+        {
+          "speaker": "Hana",
+          "emotion": "confident",
+          "ifFlag": "co_lam_toc",
+          "text": "Mio, tụi mình đã chốt nhịp Lam Tốc hôm trước rồi. Cứ mạnh dạn đẩy tốc độ từ mấy quả đầu để kéo giãn hàng chắn của họ."
+        }
+      ],
+      "preFinalDialogue": [
+        { "speaker": "Aoi", "emotion": "panting", "text": "Qua được trận bán kết rồi! Chỉ còn đúng một trận Chung kết nữa thôi là mang chiếc cúp đầu tiên về tủ kính câu lạc bộ!" },
+        { "speaker": "Nana", "emotion": "helpful", "text": "Chai nước mát và khăn lau mồ hôi đây ạ. Mọi người nghỉ đúng mười phút giữ ấm bắp chân nhé, ban tổ chức sắp gọi tên vào sân chung kết rồi." },
+        { "speaker": "Mio", "emotion": "calm", "text": "Đối thủ trận cuối đã nhìn thấy toàn bộ bài đánh của tụi mình ở trận bán kết vừa rồi. Vào hiệp một đừng vội phô diễn một góc đánh duy nhất, chia đều bóng cho cả Rin đánh nhanh giữa lưới." },
+        { "speaker": "Hana", "emotion": "determined", "text": "Rõ rồi. Đánh hết mình một trận nữa rồi tối nay cả đội ghé tiệm ăn mì lạnh ăn mừng!" }
+      ],
+      "championDialogue": [
+        { "speaker": "Rin", "emotion": "amazed", "text": "Cầm thật trên tay rồi này... Tuy chỉ là chiếc cúp lưu niệm cỡ nhỏ của giải giao hữu bốn trường, nhưng nặng phết chứ đùa đâu!" },
+        { "speaker": "Aoi", "emotion": "happy", "text": "Hồi tháng tư phòng sinh hoạt còn trống trơn, tủ kính chỉ có đúng mấy quả bóng cũ với cuộn băng keo. Giờ thì có chỗ đặt chiếc cúp đầu tiên rồi!" },
+        { "speaker": "Nana", "emotion": "taking_photo", "text": "Mọi người đứng xích lại gần nhau chút đi, em chụp một tấm làm kỷ niệm dán lên bảng thông báo câu lạc bộ!" },
+        { "speaker": "Mio", "emotion": "warm_smile", "text": "Thắng hai trận liên tiếp trong cùng một buổi sáng giúp bọn mình thấy rõ chỗ nào còn hụt hơi. Có chiếc cúp này làm điểm tựa, tụi mình sẽ tự tin hơn nhiều khi bước vào các giải lớn." },
+        { "speaker": "Hana", "emotion": "looking_ahead", "text": "Được rồi, tối nay đặt cúp vào ngăn giữa tủ kính, sáng mai lại cất băng keo vào túi đi tập tiếp. Mùa hè mới chỉ bắt đầu thôi!" }
+      ],
+      "defeatDialogue": [
+        { "speaker": "Mio", "emotion": "calm", "text": "Đánh hai trận nối tiếp nhau đúng là không dễ giữ độ tập trung như khi đá từng trận giao hữu lẻ." },
+        { "speaker": "Rin", "emotion": "tired", "text": "Hiệp cuối chân tớ hơi nặng nên nhảy chắn chậm mất nửa nhịp. Lần tới phải phân phối thể lực đều hơn ở trận đầu tiên để giữ sức cho trận sau." },
+        { "speaker": "Hana", "emotion": "encouraging", "text": "Không sao đâu, thua một trận loại trực tiếp sớm giúp mình nhìn ra điểm yếu về sức bền ngay bây giờ còn hơn là để tới giải Khu Vực." }
+      ],
+      "rivalScoutDialogues": [
+        { "clubId": "aoba", "speaker": "Hikari", "text": "Gặp lại nhau ở giải đấu chính thức rồi. Hôm nay Mei và Toma sẽ không nương tay ở mấy quả phát bóng xoáy đâu." },
+        { "clubId": "kaze", "speaker": "Rina", "text": "Trên sân rộng thế này tốc độ đánh chồng của Haru và Kairi phát huy cực tốt đấy. Coi chừng bị cuốn theo nhịp của bọn tớ!" },
+        { "clubId": "shirayuki", "speaker": "Sayaka", "text": "Sena và Reika đã sẵn sàng trên lưới. Để xem các bạn phá tường chắn tuyết trắng trong giải cúp thế nào." },
+        { "clubId": "akatsuki", "speaker": "Kaede", "text": "Một giải đấu ngắn là bài kiểm tra tốt nhất cho độ lỳ đòn của đội hình mới. Hãy đánh một trận ra trò nào!" }
+      ]
+    },
+    {
+      "tournamentId": "cup_summer_8",
+      "name": "Cúp Mùa Hè 8 Đội",
+      "unlockCondition": "Hoàn thành Chương 3",
+      "scene": "regional_arena",
+      "introDialogue": [
+        { "speaker": "Hana", "emotion": "looking_around", "text": "Cúp Mùa Hè quy tụ tận tám trường cùng lúc, tiếng giày rít với tiếng còi trọng tài vang khắp cả bốn sân đấu song song luôn." },
+        { "speaker": "Kuroe", "emotion": "analytical", "text": "Sơ đồ nhánh tám đội đồng nghĩa với việc muốn cầm cúp, chúng ta phải thắng trọn vẹn ba trận: Tứ kết, Bán kết rồi Chung kết trong vòng một ngày thi đấu." },
+        { "speaker": "Aoi", "emotion": "determined", "text": "Từ ngày có Kuroe đứng cặp giữa lưới với Rin, áp lực dội xuống hàng sau giảm đi rõ rệt. Nhưng đánh ba trận một ngày chắc chắn sẽ có lúc chân mỏi nhừ." },
+        { "speaker": "Nana", "emotion": "ready", "text": "Em đã tập sẵn cả phát bóng chiến thuật lẫn chuyền cứu bóng rồi. Lúc nào chị Mio cần đổi nhịp hoặc dưỡng sức, cứ gọi em vào thay luân phiên ngay nhé." },
+        {
+          "speaker": "Haru",
+          "emotion": "grin",
+          "ifFlag": "co_lam_toc",
+          "text": "(Từ sân khởi động kế bên) Nghe nói Hinatazaka mới thắng được cả Seiran lẫn đội dự khuyết của Kurogane. Hôm nay Kaze tụi mình cùng Aoba quyết không để các cậu đi dạo tới chung kết đâu!"
+        },
+        {
+          "speaker": "Sena",
+          "emotion": "calm",
+          "ifFlag": "co_doc_vai_bo_nho",
+          "text": "(Cùng Reika đi ngang qua) Lần trước bọn tớ bị bất ngờ bởi mấy pha bỏ nhỏ sau tay chắn của các bạn. Cúp Mùa Hè lần này hàng sau bên Shirayuki đã bọc lót kỹ hơn nhiều rồi."
+        },
+        { "speaker": "Mio", "emotion": "focused", "text": "Các trường đều đã tiến bộ sau đầu hè. Đừng giữ mãi một công thức, hãy thay đổi nhịp công linh hoạt theo từng đối thủ trong nhánh đấu." }
+      ],
+      "semiFinalDialogue": [
+        { "speaker": "Rin", "emotion": "panting", "text": "Thắng trận Tứ kết xong mà mồ hôi ướt đẫm lưng áo rồi. Nhánh Bán kết này đối thủ bắt đầu tăng tốc hẳn lên đấy." },
+        { "speaker": "Kuroe", "emotion": "steady", "text": "Tất cả nhớ giữ vững cự ly chắn đôi. Đừng để các pha đánh chồng giữa lưới hay phát bóng không xoáy làm đứt liên lạc giữa hàng trước và hàng sau." },
+        {
+          "speaker": "Aoi",
+          "emotion": "alert",
+          "ifFlag": "co_doc_vai_bo_nho",
+          "text": "Em sẽ để ý kỹ vai của chủ công đối phương trước mỗi pha đập biên để nhắc chắn kịp thời khi họ định bỏ nhỏ."
+        }
+      ],
+      "preFinalDialogue": [
+        { "speaker": "Hana", "emotion": "tired_smile", "text": "Tới được trận Chung kết Cúp Mùa Hè rồi! Hai đầu gối hơi căng nhưng cảm giác bóng trên tay đang rất thật." },
+        { "speaker": "Mio", "emotion": "serious", "text": "Trận thứ ba trong ngày luôn là cuộc chiến về cái đầu lạnh. Nếu bước một hơi chệch khỏi vạch ba mét, đừng cố đánh mạnh quá — hãy tận dụng Tá Thủ Xuất Biên hoặc chuyền bổng an toàn sang cánh đối diện." },
+        { "speaker": "Kuroe", "emotion": "calm", "text": "Với lại hãy nhớ, bên kia cũng đã phải đánh hai trận vất vả như mình mới tới được đây. Ai giữ kỷ luật phòng thủ lâu hơn sẽ nâng cúp." },
+        { "speaker": "Nana", "emotion": "cheering", "text": "Cố lên mọi người! Chỉ còn một trận cuối cùng nữa thôi!" }
+      ],
+      "championDialogue": [
+        { "speaker": "Hana", "emotion": "exhausted_happy", "text": "Hộc... Trọng tài thổi còi kết thúc trận Chung kết rồi... Vô địch Cúp Mùa Hè thật rồi mọi người ơi!" },
+        { "speaker": "Kuroe", "emotion": "small_smile", "text": "Thắng ba trận liên tiếp trước những đối thủ có phong cách hoàn toàn khác nhau trong cùng một ngày. Độ gắn kết của đội hình bảy người hôm nay gần như đạt mức chuẩn mực." },
+        { "speaker": "Aoi", "emotion": "checking_arms", "text": "Hai cẳng tay em đỏ rần hết lên rồi nhưng bước một ở hiệp quyết định không rơi quả nào luôn!" },
+        { "speaker": "Kaede", "emotion": "clapping", "text": "(Từ hàng ghế khán giả vỗ tay) Chúc mừng Hinatazaka! Các bạn đã chứng minh chiến thắng trước Akatsuki và Seiran không hề là may mắn." },
+        { "speaker": "Mio", "emotion": "grateful", "text": "Cảm ơn tất cả mọi người. Nhưng đừng ngủ quên trên chiếc cúp mùa hè này — phía trước vẫn còn trại huấn luyện mùa thu và Giải Khu Vực đang chờ." }
+      ],
+      "defeatDialogue": [
+        { "speaker": "Kuroe", "emotion": "analytical", "text": "Ba trận liên tiếp trong một ngày khiến độ bật nhảy của hàng chắn giảm xuống rõ rệt ở hiệp cuối. Chúng ta cần bổ sung thêm bài tập sức bền và luân chuyển vị trí với Nana." },
+        { "speaker": "Aoi", "emotion": "regret", "text": "Mấy quả bóng ở cuối trận em đọc đúng hướng nhưng chân không đạp nổi nữa... Về trường phải tập chạy bền nghiêm túc hơn mới được." }
+      ],
+      "rivalScoutDialogues": [
+        { "clubId": "seiran", "speaker": "Ayaka", "text": "Lần trước sổ tay của tôi bị các bạn phá nhịp, nhưng ở Cúp Mùa Hè này Seiran đã cập nhật toàn bộ dữ liệu mới của Kuroe và Nana rồi." },
+        { "clubId": "akatsuki", "speaker": "Hinata_Aka", "text": "Chào Hinatazaka! Hôm nay tụi mình sẽ thử thách hàng sau của các bạn bằng cả hỏa lực biên lẫn phát bóng Phiêu Phát." },
+        { "clubId": "kurogane", "speaker": "Yuki", "text": "Một giải đấu tám đội rất hợp để kiểm tra độ ổn định của các bạn. Hãy cho chúng tôi xem Hinatazaka tiến bộ tới đâu." },
+        { "clubId": "hoshizora", "speaker": "Kotone", "text": "Chào mấy bạn! Nghe đồn về Hinatazaka nhiều lắm rồi, hôm nay Hoshizora muốn trực tiếp thử sức với nhịp Lam Tốc của các bạn!" }
+      ]
+    },
+    {
+      "tournamentId": "cup_champions_8",
+      "name": "Cúp Siêu Sao 8 Đội",
+      "unlockCondition": "Hoàn thành Chương 6",
+      "scene": "championship_hall",
+      "introDialogue": [
+        { "speaker": "Mio", "emotion": "awe", "text": "Không khí ở Cúp Siêu Sao khác hẳn giải mùa hè... Toàn bộ tám đội góp mặt đều là những đội mạnh nhất khu vực cùng các câu lạc bộ hạt giống hàng đầu." },
+        { "speaker": "Hana", "emotion": "smiling", "text": "Lần này chúng ta bước vào nhà thi đấu lớn với tư cách là Nhà Vô Địch Khu Vực, nhưng ai ở đây cũng có ít nhất một mũi công hoặc tay chắn tầm cỡ quốc gia." },
+        { "speaker": "Rin", "emotion": "alert", "text": "Nhìn sang nhánh bên kia kìa, cả Kurogane lẫn bộ ba của Hoshizora đều tham gia đầy đủ đội hình mạnh nhất luôn." },
+        {
+          "speaker": "Akira",
+          "emotion": "steady",
+          "ifFlag": "co_dong_minh_hoshizora",
+          "text": "(Cùng Celeste và Valkyrie đi tới chào) Sau đợt tập huấn ở trường các bạn, Hoshizora đã chỉnh lại toàn bộ nhịp phối hợp giữa chuyền hai và hàng sau. Nếu gặp lại ở Cúp Siêu Sao này, đừng nghĩ tụi mình vẫn đánh đơn độc như trước nhé."
+        },
+        {
+          "speaker": "Sora",
+          "emotion": "grin",
+          "ifFlag": "co_duyen_no_kurogane",
+          "text": "(Đứng khoanh tay bên đường biên) Đã đeo tấm huy chương vô địch khu vực trên cổ rồi thì đừng có để bị loại sớm ở Tứ kết nhé, Hinatazaka. Bọn tôi đang chờ phục thù sòng phẳng ở trận cuối đấy!"
+        },
+        { "speaker": "Kuroe", "emotion": "calm", "text": "Hãy coi giải đấu này là màn tổng duyệt thực chiến khắc nghiệt nhất trước ngày lên tàu đi dự Giải Toàn Quốc." }
+      ],
+      "semiFinalDialogue": [
+        { "speaker": "Kuroe", "emotion": "serious", "text": "Vòng Bán kết Cúp Siêu Sao. Tốc độ bóng từ đây trở đi sẽ tương đương với các đội hạt giống ở vòng chung kết Toàn Quốc." },
+        {
+          "speaker": "Rin",
+          "emotion": "determined",
+          "ifFlag": "co_nhu_chan_doi",
+          "text": "Cứ bám sát kỷ luật Nhu Chắn Đôi! Không cần cố úp chắn mọi quả bóng cao, chỉ cần hãm lực gọn cho Aoi và Nana tổ chức phản công."
+        },
+        {
+          "speaker": "Hana",
+          "emotion": "focused",
+          "ifFlag": "co_hau_trung_cong",
+          "text": "Nếu hàng trước bị phong tỏa, tớ sẽ lùi ngay sau vạch ba mét giữ nhịp Hậu Trung Công. Mio cứ tự tin phân phối đều cả hai tầng."
+        }
+      ],
+      "preFinalDialogue": [
+        { "speaker": "Aoi", "emotion": "intense", "text": "Một bước nữa là chạm tới chiếc cúp danh giá nhất mùa giải trước ngày lên đường đi Toàn Quốc!" },
+        {
+          "speaker": "Kaya",
+          "emotion": "respect",
+          "ifFlag": "co_giao_uoc_san_dem",
+          "text": "(Nếu gặp Kurogane hoặc đứng quan sát sát sân) Aoi, giữ gót chân nhấc nhẹ như lúc tập ở sân công viên nhé. Ở trận cuối thế này chỉ một khoảnh khắc chậm nửa bước là mất cả hiệp đấu."
+        },
+        { "speaker": "Mio", "emotion": "calm_determined", "text": "Tất cả mọi người đều đã đổ mồ hôi suốt từ đầu mùa hè tới giờ. Đánh một trận khiến cả nhà thi đấu này phải nhớ tên Hinatazaka!" }
+      ],
+      "championDialogue": [
+        { "speaker": "Hana", "emotion": "radiant", "text": "Chiếc Cúp Siêu Sao... Cả đội đã vượt qua tám trường mạnh nhất để giữ lại danh hiệu này trước khi bước ra sân chơi Toàn Quốc!" },
+        { "speaker": "Celeste", "emotion": "applaud", "text": "Khả năng chuyển trạng thái từ Nhu Chắn sang Hậu Trung Công của các bạn ở trận chung kết thật sự rất ấn tượng. Không còn nghi ngờ gì nữa, Hinatazaka hoàn toàn đủ bản lĩnh đối đầu với các đại diện vùng khác." },
+        { "speaker": "Yuki", "emotion": "nod", "text": "Cầm lấy chức vô địch này mà lên đường tới Giải Toàn Quốc đi. Đừng để thua ở vòng bảng đấy, vì chúng tôi sẽ theo dõi từng trận một." },
+        { "speaker": "Tsubaki", "emotion": "warm", "text": "(Cùng Shiori và Kaede đứng vỗ tay từ hàng ghế khách mời) Cả khu vực này đặt niềm tin vào các em đấy, Hinatazaka!" },
+        { "speaker": "Mio", "emotion": "teary_smile", "text": "Từ sáu người tập trên mặt sân gỗ cũ kỹ hồi đầu hè... bây giờ chúng ta đã sẵn sàng bước qua tấm lưới để tiến ra Giải Toàn Quốc rồi!" }
+      ],
+      "defeatDialogue": [
+        { "speaker": "Sora", "emotion": "serious", "text": "Ở cấp độ Siêu Sao, chỉ một sai sót nhỏ ở Điểm Giằng Co cũng đủ định đoạt cả trận đấu. Nhưng chính những trận thua sát nút thế này mới giúp các bạn tránh được cú sốc khi bước ra Giải Toàn Quốc." },
+        { "speaker": "Kuroe", "emotion": "calm", "text": "Về trường mổ băng ghi hình trận này ngay trong tuần. Thà nhìn thấy lỗ hổng chiến thuật ở Cúp Siêu Sao còn hơn là để tới ngày thi đấu Toàn Quốc." }
+      ],
+      "rivalScoutDialogues": [
+        { "clubId": "hoshizora", "speaker": "Akira", "text": "Lần này Celeste và Valkyrie sẽ không đứng tách rời nhau nữa. Hãy xem hàng chắn của các bạn đối phó với phiên bản hoàn chỉnh của Hoshizora thế nào." },
+        { "clubId": "kurogane", "speaker": "Sora", "text": "Đường chuyền của Yuki và chốt chặn Kaya đều đang ở phong độ cao nhất. Đánh hết sức một trận để đời đi, Hinatazaka!" },
+        { "clubId": "seiran", "speaker": "Kurosawa", "text": "Seiran đã đưa toàn bộ biến thể Hậu Trung Công của các bạn vào mô hình phòng thủ mới. Đừng mong thoát dễ dàng như vòng loại." },
+        { "clubId": "akatsuki", "speaker": "Noa", "text": "Thế hệ mới của Akatsuki cũng đã giành suất dự Cúp Siêu Sao rồi! Cùng chứng minh bóng chuyền mùa thu của tụi mình đi!" }
+      ]
+    }
+  ],
+  "eventNarratives": [
+    {
+      "eventId": "evt_kurogane_rivalry",
+      "title": "Đại Chiến Học Viện Kurogane",
+      "eventType": "special_match",
+      "scene": "regional_arena",
+      "introDialogue": [
+        { "speaker": "Sora", "emotion": "excited", "text": "Đấu trường Rực Nắng cuối tuần này được mở riêng cho loạt trận giao hữu đặc biệt giữa các trường hạt giống. Không tính điểm xếp hạng, nhưng Kurogane tụi này muốn mời Hinatazaka đánh một trận sòng phẳng!" },
+        { "speaker": "Hana", "emotion": "ready", "text": "Lời mời giao hữu từ Kurogane thì không bao giờ có chuyện từ chối rồi. Trận này Kaya có ra sân ngay từ đầu không?" },
+        { "speaker": "Kaya", "emotion": "calm", "text": "Có. Trận sự kiện hôm nay chúng tôi mang đủ đội hình chuẩn để kiểm tra lại nhịp phối hợp hàng sau. Aoi, để xem độ phản xạ của cậu dạo này thế nào rồi." },
+        { "speaker": "Aoi", "emotion": "smiling_determined", "text": "Lúc nào mình cũng sẵn sàng đón bóng của Kurogane!" },
+        {
+          "speaker": "Yuki",
+          "emotion": "alert",
+          "ifFlag": "co_duyen_no_kurogane",
+          "text": "Hinatazaka đã từng làm chúng tôi phải nhìn lại lối chơi của chính mình. Hôm nay đừng giữ bài, hãy thử nghiệm những pha phối hợp táo bạo nhất của cả hai đội."
+        },
+        { "speaker": "Mio", "emotion": "focused", "text": "Đây là cơ hội hiếm có để va chạm trực tiếp với tốc độ của Xích Lưu Tinh mà không bị áp lực loại trực tiếp. Cả đội giữ nhịp thở đều, vào sân thôi!" }
+      ],
+      "outroWinDialogue": [
+        { "speaker": "Sora", "emotion": "laughing_breathless", "text": "Lại thua sát nút dưới tay các cậu nữa rồi! Hừ, nhưng mà trận giao hữu hôm nay đánh sướng tay thật đấy. Cầm lấy phần thưởng của sự kiện đi!" },
+        { "speaker": "Yuki", "emotion": "analytical", "text": "Các pha chuyển hướng từ hàng trước ra sau của Mio ngày càng khó lường. Thất bại hôm nay cho chúng tôi thêm rất nhiều dữ liệu để chỉnh lại hàng chắn." },
+        { "speaker": "Hana", "emotion": "grateful", "text": "Chính nhờ sức ép từ Kurogane mà tụi mình mới dám đẩy giới hạn phối hợp lên cao hơn. Cảm ơn về trận đấu hôm nay nhé!" },
+        { "speaker": "Kaya", "emotion": "nod", "text": "Hẹn gặp lại ở giải đấu chính thức tiếp theo. Lần tới tôi sẽ không để lọt pha bỏ nhỏ nào nữa đâu." }
+      ],
+      "outroLoseDialogue": [
+        { "speaker": "Sora", "emotion": "grin", "text": "Haha, lần này chiến thắng thuộc về Kurogane rồi nhé! Thấy rõ uy lực khi bọn tôi phối hợp đủ cả ba mũi chưa?" },
+        { "speaker": "Yuki", "emotion": "helpful", "text": "Các bạn bị lúng túng ở mấy quả giữa hiệp khi Kaya đọc được hướng đánh chéo của Hana. Lần sau thử kết hợp thêm Hư Công của phụ công và đánh Tá Thủ Xuất Biên để kéo hàng chắn ra ngoài." },
+        { "speaker": "Rin", "emotion": "determined", "text": "Ghi nhận! Đợi bọn mình chỉnh lại nhịp chắn đôi rồi sẽ quay lại đòi món nợ này ngay!" }
+      ]
+    },
+    {
+      "eventId": "evt_starlight_recruit",
+      "title": "Lễ Hội Chiêu Mộ Tinh Tú",
+      "eventType": "milestone_collection",
+      "scene": "rooftop",
+      "introDialogue": [
+        { "speaker": "Nana", "emotion": "sparkling", "text": "Chị Hana, chị Mio! Hội đồng thể thao liên trường vừa mở đợt giao lưu Chiêu Mộ Tinh Tú đấy ạ! Nghe nói rất nhiều tuyển thủ nổi bật từ Aoba, Kaze, Shirayuki tới cả bộ ba của Hoshizora đều đăng ký tham gia chương trình trao đổi tập huấn!" },
+        { "speaker": "Hana", "emotion": "curious", "text": "Chương trình trao đổi tập huấn á? Nghĩa là nếu mình gửi lời mời chiêu mộ đủ nhiều và chứng minh được thực lực câu lạc bộ, mấy bạn trường khác có thể sang ghép đội hình tập chung với tụi mình luôn sao?" },
+        { "speaker": "Mio", "emotion": "thoughtful", "text": "Đúng lúc câu lạc bộ mình đang cần thêm phương án dự bị chiến thuật. Nếu có cơ hội tập cùng những người có phong cách khác biệt như Mei của Aoba, Haru của Kaze hay thậm chí Akira bên Hoshizora, chiều sâu đội hình sẽ tăng lên rất nhiều." },
+        { "speaker": "Rin", "emotion": "grin", "text": "Tớ cũng muốn thử xem phối hợp chắn đôi với Sena của Shirayuki hay Kairi của Kaze thì cảm giác trên lưới sẽ ra sao!" },
+        { "speaker": "Kuroe", "emotion": "calm", "text": "Mục tiêu đợt giao lưu này là thực hiện đủ mười lượt chiêu mộ để hoàn thiện danh sách đội hình mở rộng. Mọi người tranh thủ tham gia cho kịp thời hạn sự kiện nhé." }
+      ],
+      "progressMilestoneDialogue": [
+        { "speaker": "Nana", "emotion": "happy", "text": "Đã có thêm nhiều gương mặt mới gửi đơn tham gia tập huấn cùng Hinatazaka rồi! Phòng sinh hoạt dạo này rộn ràng hẳn lên luôn!" }
+      ],
+      "completionDialogue": [
+        { "speaker": "Mio", "emotion": "warm_smile", "text": "Đủ mười lượt chiêu mộ trong Lễ Hội Tinh Tú rồi! Nhìn bảng danh sách chiến thuật bây giờ phong phú hơn hồi đầu hè gấp nhiều lần." },
+        { "speaker": "Hana", "emotion": "excited", "text": "Mỗi người đến từ một trường đều mang theo một sở trường riêng — từ phát bóng xoáy, phòng thủ hàng sau tới tầm bật nhảy áp đảo. Có thêm những đồng đội mới này, tụi mình tha hồ thử nghiệm đủ mọi đội hình mới!" },
+        { "speaker": "Aoi", "emotion": "cheering", "text": "Hoàn thành trọn vẹn sự kiện Chiêu Mộ Tinh Tú rồi, nhận quà tổng kết để tiếp tục nâng cấp đội hình thôi mọi người!" }
+      ]
+    },
+    {
+      "eventId": "evt_autumn_cup",
+      "title": "Cúp Mùa Thu Giới Hạn",
+      "eventType": "tournament_milestone",
+      "scene": "championship_hall",
+      "introDialogue": [
+        { "speaker": "Kuroe", "emotion": "holding_poster", "text": "Thông báo mới từ ban tổ chức các giải đấu mùa thu: trong thời gian diễn ra sự kiện Cúp Mùa Thu Giới Hạn, bất kỳ câu lạc bộ nào hoàn thành trọn vẹn một giải đấu loại trực tiếp đều nhận được gói tài trợ trang thiết bị và thưởng thành tích đặc biệt." },
+        { "speaker": "Rin", "emotion": "eager", "text": "Tức là mình chỉ cần đăng ký vào một trong các giải Cúp hiện có và đánh tới trận cuối cùng là xong mục tiêu sự kiện đúng không?" },
+        { "speaker": "Mio", "emotion": "nod", "text": "Đúng vậy. Vừa có thêm trải nghiệm thi đấu loại trực tiếp cọ xát chiến thuật, vừa mang về ngân sách bổ sung cho câu lạc bộ." },
+        { "speaker": "Hana", "emotion": "ready", "text": "Quá hợp lý luôn! Chọn giải đấu vừa sức nhất với đội hình hiện tại rồi tiến thẳng tới trận Chung kết nào!" }
+      ],
+      "completionDialogue": [
+        { "speaker": "Aoi", "emotion": "proud", "text": "Hoàn thành trọn vẹn giải đấu trong khuôn khổ Cúp Mùa Thu Giới Hạn rồi! Đánh liền mạch từ vòng đầu tới trận cuối giúp cảm giác sân của cả đội ổn định hẳn." },
+        { "speaker": "Kuroe", "emotion": "satisfied", "text": "Phần thưởng tài trợ từ ban tổ chức cũng đã chuyển về quỹ câu lạc bộ. Số tài nguyên này đủ để chúng ta nâng cấp thể lực và độ ăn ý cho các trụ cột chuẩn bị cho chặng đường tiếp theo." }
+      ]
+    },
+    {
+      "eventId": "evt_perfect_clinic",
+      "title": "Trại Huấn Luyện Hoàn Hảo",
+      "eventType": "training_milestone",
+      "scene": "gym_morning",
+      "introDialogue": [
+        { "speaker": "Mio", "emotion": "serious", "text": "Chiến thuật phối hợp có sáng tạo tới đâu mà nền tảng thể lực, phản xạ bước một hay lực cổ tay không đủ vững thì tới hiệp quyết định vẫn gãy như thường." },
+        { "speaker": "Kuroe", "emotion": "agreeing", "text": "Đúng vậy. Tuần này chúng ta mở đợt Trại Huấn Luyện Hoàn Hảo: toàn đội cần hoàn thành đủ năm buổi tập chuyên sâu — từ bài tập bật nhảy, đỡ bước một tới rèn chuyền hai chuẩn xác." },
+        { "speaker": "Hana", "emotion": "wry_smile", "text": "Năm buổi tập cường độ cao luôn à... Mới nghe thôi đã thấy bắp chân hơi ê rồi, nhưng nghĩ tới mấy tay chắn cao của Shirayuki với Hoshizora là hết dám lười ngay." },
+        { "speaker": "Nana", "emotion": "determined", "text": "Em đã chuẩn bị sẵn nước điện giải với khăn lạnh cho cả đội rồi! Chắc chắn hoàn thành đủ năm buổi không thiếu buổi nào ạ!" }
+      ],
+      "progressMilestoneDialogue": [
+        { "speaker": "Rin", "emotion": "panting", "text": "Xong ba buổi tập rồi... Công nhận tập liên tục đúng giáo án thấy cổ tay khỏe hơn hẳn, chạm bóng đỡ bị rát như trước." }
+      ],
+      "completionDialogue": [
+        { "speaker": "Kuroe", "emotion": "checking_notes", "text": "Buổi tập thứ năm hoàn tất. Nhìn lại bảng chỉ số sau đợt tập huấn, tốc độ phản ứng lẫn sức bền của toàn đội đều tăng lên rõ rệt." },
+        { "speaker": "Hana", "emotion": "energized", "text": "Nhảy lên chạm lưới bây giờ cảm giác nhẹ tênh luôn! Mồ hôi đổ ra cả tuần qua thật sự rất đáng giá." },
+        { "speaker": "Mio", "emotion": "smile", "text": "Thu dọn dụng cụ rồi nhận phần thưởng hoàn thành Trại Huấn Luyện thôi. Với nền tảng này, chúng ta chẳng ngán bất kỳ đối thủ nào ở vòng đấu sắp tới nữa!" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,478 @@
+{
+  "version": 1,
+  "purpose": "Authored visual reference proposals, not extracted runtime settings or sprites.",
+  "precedence": "Latest user element mapping overrides old reports. Rank uses later Phase 2C SSOT table.",
+  "rankAura": {
+    "C": {
+      "motes": 0,
+      "palette": "white-grey"
+    },
+    "B": {
+      "motes": 2,
+      "palette": "two-tone"
+    },
+    "A": {
+      "motes": 4
+    },
+    "S": {
+      "motes": 6
+    },
+    "S+": {
+      "motes": 8
+    },
+    "SS": {
+      "motes": 8
+    }
+  },
+  "speedRibbon": {
+    "status": "proposed art direction; not verified The Spike thresholds",
+    "colors": [
+      "pearl",
+      "pale_yellow",
+      "orange",
+      "crimson"
+    ],
+    "numericThresholds": null,
+    "trajectories": [
+      "curved_pass",
+      "straight_spike"
+    ],
+    "rule": "Follow actual ball history. Signature palette overrides speed hue during skill; speed still controls length/width. Do not layer two competing ribbons."
+  },
+  "characters": [
+    {
+      "id": "mei",
+      "rank": "C",
+      "element": "wind",
+      "palette": [
+        "#F6F6F2",
+        "#8E9292"
+      ],
+      "trajectory": "curved_pass",
+      "impact": "low_air_brush",
+      "particles": [
+        "leaf"
+      ]
+    },
+    {
+      "id": "haru",
+      "rank": "C",
+      "element": "wind",
+      "palette": [
+        "#F6F6F2",
+        "#8E9292"
+      ],
+      "trajectory": "curved_pass",
+      "impact": "pressure_pinch",
+      "particles": [
+        "feather"
+      ]
+    },
+    {
+      "id": "toma",
+      "rank": "C",
+      "element": "iron",
+      "palette": [
+        "#F6F6F2",
+        "#8E9292"
+      ],
+      "trajectory": "straight_spike",
+      "impact": "broken_empty_plate",
+      "particles": [
+        "diamond"
+      ]
+    },
+    {
+      "id": "kairi",
+      "rank": "B",
+      "element": "wind",
+      "palette": [
+        "#1FB6AA",
+        "#CEFFF1"
+      ],
+      "trajectory": "straight_spike",
+      "impact": "lateral_air_slash",
+      "particles": [
+        "leaf"
+      ]
+    },
+    {
+      "id": "sena",
+      "rank": "B",
+      "element": "wind",
+      "palette": [
+        "#36C2CF",
+        "#FFF8E0"
+      ],
+      "trajectory": "curved_pass",
+      "impact": "twin_pressure_ticks",
+      "particles": [
+        "note"
+      ]
+    },
+    {
+      "id": "reika",
+      "rank": "B",
+      "element": "wind",
+      "palette": [
+        "#8CAABB",
+        "#FFF8E0"
+      ],
+      "trajectory": "straight_spike",
+      "impact": "deflection_fan",
+      "particles": [
+        "feather"
+      ]
+    },
+    {
+      "id": "tsubaki",
+      "rank": "B",
+      "element": "star",
+      "palette": [
+        "#909CE8",
+        "#FFF8E0"
+      ],
+      "trajectory": "curved_pass",
+      "impact": "four_point_star",
+      "particles": [
+        "star"
+      ]
+    },
+    {
+      "id": "hana",
+      "rank": "A",
+      "element": "fire",
+      "palette": [
+        "#E34C48",
+        "#F79848",
+        "#FFF8E0"
+      ],
+      "trajectory": "straight_spike",
+      "impact": "flame_petal",
+      "particles": [
+        "spark",
+        "petal"
+      ]
+    },
+    {
+      "id": "mio",
+      "rank": "A",
+      "element": "wind",
+      "palette": [
+        "#48AFC4",
+        "#BDEFF2",
+        "#FFF8E0"
+      ],
+      "trajectory": "curved_pass",
+      "impact": "rhythm_air_comb",
+      "particles": [
+        "note",
+        "feather"
+      ]
+    },
+    {
+      "id": "rin",
+      "rank": "A",
+      "element": "wind",
+      "palette": [
+        "#8B6CD9",
+        "#D6C2FF",
+        "#F7F2FF"
+      ],
+      "trajectory": "straight_spike",
+      "impact": "paired_pressure_wedges",
+      "particles": [
+        "feather",
+        "spark"
+      ]
+    },
+    {
+      "id": "shiori",
+      "rank": "A",
+      "element": "wind",
+      "palette": [
+        "#6EA8C8",
+        "#DDF1FA",
+        "#FFFFFF"
+      ],
+      "trajectory": "straight_spike",
+      "impact": "needle_cross_cut",
+      "particles": [
+        "feather",
+        "diamond"
+      ]
+    },
+    {
+      "id": "fuyumi",
+      "rank": "A",
+      "element": "ice",
+      "palette": [
+        "#5A8AC4",
+        "#D4ECFF",
+        "#FFFFFF"
+      ],
+      "trajectory": "straight_spike",
+      "impact": "crystal_crown",
+      "particles": [
+        "ice_shard",
+        "diamond"
+      ]
+    },
+    {
+      "id": "hinata",
+      "rank": "A",
+      "element": "fire",
+      "palette": [
+        "#F59342",
+        "#FFE6A8",
+        "#FFFDF5"
+      ],
+      "trajectory": "curved_pass",
+      "impact": "rising_flame_fan",
+      "particles": [
+        "spark",
+        "petal"
+      ]
+    },
+    {
+      "id": "renka",
+      "rank": "A",
+      "element": "fire",
+      "palette": [
+        "#D94336",
+        "#FFB37B",
+        "#FFF7ED"
+      ],
+      "trajectory": "straight_spike",
+      "impact": "lateral_flame_burst",
+      "particles": [
+        "spark",
+        "petal"
+      ]
+    },
+    {
+      "id": "sora",
+      "rank": "S",
+      "element": "ice",
+      "palette": [
+        "#7774CF",
+        "#A8D3FF",
+        "#FFFFFF"
+      ],
+      "trajectory": "straight_spike",
+      "impact": "ice_meteor_crown",
+      "particles": [
+        "ice_shard",
+        "diamond"
+      ]
+    },
+    {
+      "id": "yuki",
+      "rank": "S",
+      "element": "ice",
+      "palette": [
+        "#7DA8F0",
+        "#DCEEFF",
+        "#FFFFFF"
+      ],
+      "trajectory": "curved_pass",
+      "impact": "crystal_pinch",
+      "particles": [
+        "ice_shard",
+        "note"
+      ]
+    },
+    {
+      "id": "kaya",
+      "rank": "S",
+      "element": "lightning",
+      "palette": [
+        "#4B67B0",
+        "#A8C5FF",
+        "#FFF1A8"
+      ],
+      "trajectory": "straight_spike",
+      "impact": "electric_cross",
+      "particles": [
+        "bolt",
+        "diamond"
+      ]
+    },
+    {
+      "id": "aoi",
+      "rank": "S",
+      "element": "star",
+      "palette": [
+        "#2E9E76",
+        "#9CF5D1",
+        "#F0FFF8"
+      ],
+      "trajectory": "curved_pass",
+      "impact": "stellar_fracture",
+      "particles": [
+        "star",
+        "prism"
+      ]
+    },
+    {
+      "id": "nana",
+      "rank": "S",
+      "element": "star",
+      "palette": [
+        "#E5A93B",
+        "#FFF0B3",
+        "#FFFDF5"
+      ],
+      "trajectory": "curved_pass",
+      "impact": "sunlit_cross",
+      "particles": [
+        "star",
+        "note"
+      ]
+    },
+    {
+      "id": "kuroe",
+      "rank": "S",
+      "element": "lightning",
+      "palette": [
+        "#4B508A",
+        "#B8ACFF",
+        "#FFFFFF"
+      ],
+      "trajectory": "straight_spike",
+      "impact": "electric_branch_crack",
+      "particles": [
+        "bolt",
+        "diamond"
+      ]
+    },
+    {
+      "id": "kaede",
+      "rank": "S",
+      "element": "fire",
+      "palette": [
+        "#F26430",
+        "#FFE066",
+        "#FFFDF0"
+      ],
+      "trajectory": "straight_spike",
+      "impact": "flame_cone",
+      "particles": [
+        "petal",
+        "spark"
+      ]
+    },
+    {
+      "id": "akira",
+      "rank": "S+",
+      "element": "fire",
+      "palette": [
+        "#FF4F63",
+        "#FFAE48",
+        "#FFFFFF"
+      ],
+      "trajectory": "straight_spike",
+      "impact": "supernova_flame_star",
+      "particles": [
+        "petal",
+        "spark"
+      ]
+    },
+    {
+      "id": "celeste",
+      "rank": "S+",
+      "element": "star",
+      "palette": [
+        "#7F6BFF",
+        "#FFEFA8",
+        "#FFFFFF"
+      ],
+      "trajectory": "curved_pass",
+      "impact": "stellar_six_point",
+      "particles": [
+        "star",
+        "note"
+      ]
+    },
+    {
+      "id": "valkyrie",
+      "rank": "S+",
+      "element": "star",
+      "palette": [
+        "#4E5CE6",
+        "#AFE2FF",
+        "#FFE27A"
+      ],
+      "trajectory": "straight_spike",
+      "impact": "polaris_empty_hex",
+      "particles": [
+        "diamond",
+        "star"
+      ]
+    },
+    {
+      "id": "nishikawa",
+      "rank": "S+",
+      "element": "lightning",
+      "palette": [
+        "#FFE135",
+        "#B88900",
+        "#FFFDF2"
+      ],
+      "trajectory": "straight_spike",
+      "impact": "forked_electric_snap",
+      "particles": [
+        "bolt",
+        "spark"
+      ]
+    },
+    {
+      "id": "nc_nhan",
+      "rank": "SS",
+      "element": "star",
+      "palette": [
+        "#E11D48",
+        "#4C1025",
+        "#FFF0F3"
+      ],
+      "trajectory": "straight_spike",
+      "impact": "ruby_star_slit",
+      "particles": [
+        "star",
+        "prism"
+      ]
+    },
+    {
+      "id": "cn_nghiem",
+      "rank": "SS",
+      "element": "lightning",
+      "palette": [
+        "#FF7EB6",
+        "#A584D9",
+        "#FFFFFF"
+      ],
+      "trajectory": "curved_pass",
+      "impact": "electric_prism_cross",
+      "particles": [
+        "bolt",
+        "prism"
+      ]
+    }
+  ],
+  "signatureTrailOwners": [
+    "nishikawa",
+    "akira",
+    "celeste",
+    "valkyrie",
+    "nc_nhan",
+    "cn_nghiem",
+    "sora",
+    "hana"
+  ],
+  "notes": [
+    "Toma retains iron support from report; Valkyrie retains star/iron Polaris support.",
+    "Actual character appearances are not specified; figures in the boards are scale mannequins.",
+    "The audit mentions 28 materials but does not enumerate a complete canonical registry. This pack does not invent 28 authoritative material IDs.",
+    "Exact implementation values and particle counts follow this specification, not counts inferred from generated images."
+  ]
+}

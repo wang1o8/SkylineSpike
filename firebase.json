@@ -1,0 +1,6 @@
+{
+  "firestore": {
+    "database": "ai-studio-spikegirls-5bb0f7d4-c63c-461a-ab72-5d1c1aaf26cd",
+    "rules": "firestore.rules"
+  }
+}

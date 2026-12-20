@@ -1,0 +1,6 @@
+{
+  "name": "Spike Girls",
+  "description": "Game bóng chuyền 2D anime 3v3 nhìn ngang với đồ họa vẽ bằng code và âm thanh WebAudio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

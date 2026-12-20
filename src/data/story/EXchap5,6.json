@@ -1,0 +1,234 @@
+[
+  {
+    "sideId": "ngoai_truyen_5",
+    "chapterNumber": 5,
+    "title": "Ngoại Truyện 05 — Đêm Trước Ngày Bàn Giao",
+    "pair": ["Kaede", "Noa"],
+    "featuredCast": ["Kaede", "Noa", "Hinata_Aka", "Renka", "Fuyumi", "Tsubaki", "Shiori", "Sena", "Reika", "Hana", "Mio"],
+    "unlockCondition": "Mở sau Chương 2 (Khuyến nghị đọc trước trận gặp Akatsuki thế hệ mới ở Chương 4)",
+    "estimatedReadTime": "11-14 phút",
+    "summary": "Trước khi các học sinh năm cuối Akatsuki và Shirayuki rời đội hình chính để ôn thi đại học, Kaede cùng Tsubaki và Shiori tổ chức một buổi đấu tập giao thời để truyền lại kinh nghiệm Điểm Giằng Co, Phiêu Phát và trao tận tay băng ghi hình Khu Vực cho Hinatazaka.",
+    "episodes": [
+      {
+        "episodeId": "nt5_e1",
+        "episodeLabel": "NT5-1",
+        "title": "Tủ Đồ Năm Ba Của Akatsuki",
+        "scene": "clubroom",
+        "dialogue": [
+          { "speaker": "Kaede", "emotion": "calm", "text": "Từ hôm nay tủ đồ góc bên trái phòng sinh hoạt chuyển sang cho Noa dùng nhé. Chìa khóa dự phòng chị treo sẵn ở móc phía sau bảng chiến thuật." },
+          { "speaker": "Noa", "emotion": "hesitant", "text": "Chị Kaede... tụi em vẫn thấy hơi sớm. Nếu chị ở lại thêm tới hết Giải Khu Vực rồi hẵng bàn giao đội hình thì tụi em vẫn kịp..." },
+          { "speaker": "Kaede", "emotion": "gentle_smile", "text": "Không được đâu Noa. Quy định của câu lạc bộ mình từ trước tới giờ là năm ba rút khỏi đội chính sau giải đầu hè để các em năm hai có trọn một mùa thu tự đứng trên đôi chân mình." },
+          { "speaker": "Hinata_Aka", "emotion": "sigh", "text": "Nói thế thôi chứ dọn hết băng cổ tay với đôi giày thi đấu ra khỏi tủ mà thấy trống trải kinh khủng. Mùa hè kết thúc nhanh hơn mình tưởng nhiều." },
+          { "speaker": "Renka", "emotion": "practical", "text": "Bọn mình vẫn còn hai buổi đấu tập cuối tuần để ráp nhịp cho Noa với Fuyumi trước khi bàn giao hẳn mà. Này Fuyumi, cổ tay cậu hết đau chưa?" },
+          { "speaker": "Fuyumi", "emotion": "nod", "text": "Hết hẳn rồi. Mấy hôm nay tớ tập thêm kỹ thuật phát bóng Phiêu Phát vào tường ngoài sân. Lúc gió thổi ngang qua sân, quỹ đạo bóng không xoáy lắc khó chịu lắm, ngay cả người đỡ bước một kỳ cựu cũng dễ bắt trượt tâm." },
+          { "speaker": "Kaede", "emotion": "approving", "text": "Tốt lắm. Ở mùa giải tới, Akatsuki không còn lợi thế sức công thuần túy ở cánh trái như lúc chị còn đánh chính, nên vũ khí phát bóng phá bước một của Fuyumi và khả năng phản công của Noa sẽ là trục chính." },
+          { "speaker": "Noa", "emotion": "serious", "text": "Chị Kaede, em hỏi thật nhé: sau trận thua sát nút trước Hinatazaka hôm trước, chị có thấy tiếc không?" },
+          { "speaker": "Kaede", "emotion": "looking_at_window", "text": "Tiếc chứ. Lúc quả bóng cuối cùng chạm tay hàng sau bên đó bật lên rồi Hana đập chéo kết thúc trận đấu, hai chân chị nặng tới mức không nhấc nổi bước đi bắt tay." },
+          { "speaker": "Hinata_Aka", "emotion": "quiet", "text": "Cả đội mình hôm đó không ai ngủ sớm được luôn..." },
+          { "speaker": "Kaede", "emotion": "honest", "text": "Nhưng qua một đêm nghĩ lại, chị không thấy hối hận chút nào. Thua một đội đánh liều lĩnh và gắn kết như Hinatazaka tốt hơn nhiều so với việc thắng vài trận dễ rồi lại bị Kurogane đè bẹp ở vòng ngoài như năm ngoái." },
+          { "speaker": "Renka", "emotion": "remembering", "text": "Năm ngoái ở Tứ kết Khu Vực, mình gặp Kurogane khi Sora mới lên năm hai. Lúc đó hàng chắn của tụi mình hoàn toàn bất lực trước cú Xích Lưu Tinh." },
+          { "speaker": "Kaede", "emotion": "opening_bag", "text": "Trong chiếc túi vải này có ba cuộn băng ghi hình các trận của Kurogane và Seiran từ mùa giải trước, kèm theo ghi chú góc đánh quen thuộc của Sora và Ayaka mà chị tổng hợp suốt một năm nay." },
+          { "speaker": "Noa", "emotion": "surprised", "text": "Chị định để lại cho tụi em nghiên cứu cho trại huấn luyện mùa thu à?" },
+          { "speaker": "Kaede", "emotion": "thoughtful", "text": "Một phần cho các em chuẩn bị cho giải mùa thu. Còn một bản sao khác... lát nữa đấu tập giao lưu với bên Shirayuki xong, chị muốn ghé qua đưa tận tay cho đội trưởng của Hinatazaka." },
+          { "speaker": "Fuyumi", "emotion": "curious", "text": "Đưa dữ liệu cho đội vừa đánh bại mình luôn sao chị?" },
+          { "speaker": "Kaede", "emotion": "firm", "text": "Lứa của chị không còn cơ hội đứng chung sân với Kurogane nữa rồi. Nếu có một đội đủ bản lĩnh mang lá cờ của nhánh đấu này tiến thẳng vào nhà thi đấu lớn để phá vỡ thế độc tôn của họ, chị muốn tiếp sức cho họ hết khả năng có thể." }
+        ]
+      },
+      {
+        "episodeId": "nt5_e2",
+        "episodeLabel": "NT5-2",
+        "title": "Trận Đấu Tập Giao Thời",
+        "scene": "gym_sunset",
+        "dialogue": [
+          { "speaker": "Tsubaki", "emotion": "warm", "text": "Chào cả đội Akatsuki! Lâu lắm rồi hai trường mới mượn được chung một phòng tập lớn như thế này vào buổi chiều thứ bảy." },
+          { "speaker": "Shiori", "emotion": "smile", "text": "Chúc mừng Kaede sắp bước vào kỳ ôn thi nhé. Hôm nay Shirayuki cũng mang cả đội hình cũ lẫn các em năm dưới tới đánh một trận giao thời thật sảng khoái." },
+          { "speaker": "Sena", "emotion": "polite", "text": "Chào Noa và Fuyumi. Nghe Reika kể hai cậu đang thử nghiệm đội hình mới cho trại huấn luyện sắp tới à?" },
+          { "speaker": "Reika", "emotion": "friendly", "text": "Tớ mới chỉ sửa lại chút nhịp chạy chắn thôi, chủ yếu vẫn đang phối hợp với Sena và Yumi." },
+          { "speaker": "Noa", "emotion": "determined", "text": "Rất mong được học hỏi hàng chắn cao của Shirayuki ạ! Hôm nay xin đừng nương tay." },
+          { "speaker": "Tsubaki", "emotion": "instructing", "text": "Đánh một hiệp hai mươi lăm điểm nghiêm túc nhé. Sena, vào giữa lưới đi, xem cô chủ công kế nhiệm của Kaede có tìm được khe hở của em không." },
+          { "speaker": "Fuyumi", "emotion": "focused", "text": "(Đứng sau vạch phát bóng cuối sân, tung nhẹ quả bóng lên không trung rồi bước đà ngắn, đánh dứt điểm vào tâm bóng không xoáy.)" },
+          { "speaker": "Reika", "emotion": "alert", "text": "Cẩn thận! Quả phát Phiêu Phát đó vừa bay qua lưới thì đột ngột hạ độ cao và lắc sang trái!" },
+          { "speaker": "Shiori", "emotion": "calm", "text": "(Bước lùi nửa bước, không đưa cẳng tay ra đón sớm mà mở hai bàn tay lên trên để đẩy bóng qua giai đoạn lắc.) Bước một ổn định! Tsubaki, bóng vào biên!" },
+          { "speaker": "Tsubaki", "emotion": "effort", "text": "(Đánh sượt mép tay chắn của Noa bật ra ngoài biên — Tá Thủ Xuất Biên chuẩn xác.)" },
+          { "speaker": "Hinata_Aka", "emotion": "impressed", "text": "Đàn chị Shiori xử lý quả phát không xoáy gọn gàng quá... Đúng là gừng càng già càng cay." },
+          { "speaker": "Renka", "emotion": "thinking", "text": "Mà công nhận phong cách của chị Shiori bên Shirayuki khác hẳn cô Kurosawa bên trường Seiran luôn. Bên Seiran đánh lạnh và bám sát thống kê bao nhiêu, thì chị Shiori ở đây lại uyển chuyển và đọc tâm lý sân đấu tốt bấy nhiêu." },
+          { "speaker": "Shiori", "emotion": "laugh", "text": "(Từ bên kia lưới nói vọng sang) Này Renka, chị nghe thấy hết đấy nhé! May là hồi trước mấy người ngoài giải hay gọi nhầm tên, chứ phong cách hai bên khác nhau một trời một vực." },
+          { "speaker": "Kaede", "emotion": "focused", "text": "Điểm số đang là hai mươi bốn đều rồi đấy Noa. Quả tiếp theo Fuyumi lại cầm giao bóng, hai em tự quyết định phương án phối hợp cuối cùng đi, chị không nhắc bài nữa." },
+          { "speaker": "Noa", "emotion": "tense", "text": "Điểm Giằng Co... Tim đập nhanh quá, hai tay mình bắt đầu ra mồ hôi rồi." },
+          { "speaker": "Tsubaki", "emotion": "observing", "text": "Nhìn kìa Shiori, cô bé Noa bên kia vừa nhìn bảng điểm là vai hơi rụt lại một chút." },
+          { "speaker": "Shiori", "emotion": "gentle", "text": "Bình thường thôi, ai mới gánh trọng trách dứt điểm ở mốc hai mươi bốn đều chẳng thế. Lát hết hiệp nhớ nhắc hai đứa nhỏ bí quyết giữ nhịp thở nhé." },
+          { "speaker": "Noa", "emotion": "effort", "text": "(Sau khi Fuyumi phát bóng gây rối bước một của Shirayuki, Noa nhận đường chuyền trả từ Renka, cố lấy đà đập hết lực vào giữa hai tay chắn Sena — bóng dội thẳng xuống chân mình.)" },
+          { "speaker": "Sena", "emotion": "steady", "text": "Kết thúc hiệp! Hai mươi sáu — hai mươi bốn cho Shirayuki." },
+          { "speaker": "Noa", "emotion": "regret", "text": "Xin lỗi mọi người... Em thấy hàng chắn của Sena khép vào rồi mà vẫn cố đâm thẳng vào giữa vì lúc đó đầu óc trống rỗng luôn." },
+          { "speaker": "Tsubaki", "emotion": "walking_under_net", "text": "Không cần phải xin lỗi. Ở Điểm Giằng Co, người ta thua không phải vì thiếu kỹ thuật, mà vì để con số trên bảng điểm chiếm mất nửa sự tập trung." },
+          { "speaker": "Shiori", "emotion": "advice", "text": "Mẹo nhỏ cho Noa và cả Hinatazaka nếu các em có gặp lại: ở điểm hai mươi bốn đều, đừng nhìn sang mặt lưới xem chắn đối thủ cao tới đâu, cũng đừng nhìn bảng điểm. Chỉ cần tự nhủ mình đang đánh quả đầu tiên của hiệp mới và đưa bóng tới khoảng trống quen thuộc nhất của đồng đội là đủ." },
+          { "speaker": "Fuyumi", "emotion": "bow", "text": "Em nhớ kỹ rồi ạ! Cảm ơn hai chị nhiều lắm!" }
+        ]
+      },
+      {
+        "episodeId": "nt5_e3",
+        "episodeLabel": "NT5-3",
+        "title": "Cuốn Băng Ghi Hình Dưới Nắng Muộn",
+        "scene": "rooftop",
+        "dialogue": [
+          { "speaker": "Hana", "emotion": "surprised", "text": "Ơ, Kaede và Noa của Akatsuki? Hai người tìm bọn mình tận sang sân trường Hinatazaka luôn à?" },
+          { "speaker": "Mio", "emotion": "polite", "text": "Chào hai bạn. Tụi mình vừa dọn xong lưới để chuẩn bị về thì nghe bảo vệ cổng báo có khách." },
+          { "speaker": "Kaede", "emotion": "smile", "text": "Sẵn đường từ sân Shirayuki đi ngang qua đây nên tụi mình ghé lên hóng gió một chút, với lại có món đồ muốn gửi lại cho hai bạn." },
+          { "speaker": "Noa", "emotion": "bow", "text": "Còn đây là lời hẹn riêng của thế hệ năm sau tụi mình: ở trại huấn luyện mùa thu sắp tới, Akatsuki tụi mình nhất định sẽ tới sân đèn đêm tái đấu với Hinatazaka một trận!" },
+          { "speaker": "Hana", "emotion": "grin", "text": "Lúc nào tụi mình cũng tiếp đón! Mà Kaede mang gì trong cái hộp nhựa này thế?" },
+          { "speaker": "Kaede", "emotion": "calm", "text": "Bản sao băng ghi hình các trận đấu chính thức của Kurogane và Seiran năm ngoái, cộng với sổ ghi chép thói quen di chuyển chắn của đội họ mà tụi mình theo dõi suốt hai mùa." },
+          { "speaker": "Mio", "emotion": "shocked", "text": "Khoan đã... Đây là toàn bộ dữ liệu phân tích đối thủ mà Akatsuki tích lũy cả năm qua sao? Tụi mình không dám nhận không đâu..." },
+          { "speaker": "Kaede", "emotion": "honest", "text": "Đừng khách sáo. Lứa năm ba của tụi mình đã kết thúc giải đấu mùa hè rồi, giữ lại trong tủ cũng chỉ phủ bụi thôi. Với lại, chị Tsubaki bên Shirayuki cũng gửi kèm trong đó một tờ ghi chú kinh nghiệm xử lý Điểm Giằng Co cho Mio." },
+          { "speaker": "Noa", "emotion": "teasing", "text": "Nhưng đừng tưởng nhận xong là dễ thở đâu nhé. Đợt tập huấn mùa thu tới, bọn mình cũng sẽ nghiên cứu chính băng thi đấu của Hinatazaka để dùng Phiêu Phát phá bước một của các cậu đấy!" },
+          { "speaker": "Hana", "emotion": "laugh", "text": "Công bằng quá còn gì! Cảm ơn hai người nhiều lắm." },
+          { "speaker": "Kaede", "emotion": "serious", "text": "Hana, Mio... Phía trước còn cả Seiran, Hoshizora rồi tới bức tường lớn nhất là Kurogane. Sau khi đã nhận lấy ngọn lửa của tụi mình, hai bạn định bước tiếp tới giải Khu Vực với tâm thế như thế nào?" }
+        ],
+        "choice": {
+          "choiceKey": "nt5_e3_akatsuki_baton",
+          "prompt": "Đứng trên sân thượng nhìn xuống thành phố buổi chiều tà, Hinatazaka đáp lại sự gửi gắm của Kaede và thế hệ Akatsuki:",
+          "options": [
+            {
+              "optionId": "carry_akatsuki_will",
+              "label": "Chúng tôi sẽ nghiên cứu kỹ từng chi tiết trong cuốn băng này và bước tới trận gặp Kurogane không hề hối tiếc!",
+              "replyLine": { "speaker": "Kaede", "emotion": "moved", "text": "Nghe câu đó từ hai bạn là đủ rồi. Ngày khai mạc Giải Khu Vực, tụi mình sẽ ngồi ngay hàng ghế đầu cổ vũ cho Hinatazaka." },
+              "rewards": { "gems": 40, "coins": 300, "bondPair": "hana_aoi", "bondExp": 85 },
+              "setsFlag": "co_loi_hen_akatsuki"
+            },
+            {
+              "optionId": "promise_autumn_rematch",
+              "label": "Cảm ơn món quà quý giá này — và hẹn Akatsuki thế hệ mới một trận sòng phẳng tại trại huấn luyện mùa thu!",
+              "replyLine": { "speaker": "Noa", "emotion": "determined", "text": "Nhất trí! Tới lúc đó đừng bất ngờ khi đối mặt với những cú phát bóng Phiêu Phát của Fuyumi nhé!" },
+              "rewards": { "gems": 40, "exp": 300, "bondPair": "nana_hana", "bondExp": 85 },
+              "setsFlag": "co_loi_hen_akatsuki"
+            }
+          ]
+        }
+      },
+      {
+        "episodeId": "nt5_e4",
+        "episodeLabel": "NT5-4",
+        "title": "Hàng Ghế Đầu Giải Khu Vực",
+        "scene": "regional_arena",
+        "dialogue": [
+          { "speaker": "Hinata_Aka", "emotion": "excited", "text": "Chỗ ngồi này nhìn thẳng xuống vạch giữa sân luôn nè chị Kaede! May mà bọn mình tới xếp hàng từ tám giờ sáng." },
+          { "speaker": "Renka", "emotion": "smiling", "text": "Nhìn sang dãy ghế bên kia kìa, cả Sena, Reika, Tsubaki và Shiori bên Shirayuki cũng đi xem đông đủ luôn." },
+          { "speaker": "Tsubaki", "emotion": "waving", "text": "Chào mấy đứa Akatsuki! Ngồi cùng khu này cho vui đi. Hôm nay Noa với Fuyumi cũng đi học hỏi chiến thuật các đội hạt giống hả?" },
+          { "speaker": "Fuyumi", "emotion": "focused", "text": "Vâng ạ. Em mang sẵn sổ tay để ghi lại góc di chuyển của chuyền hai Mio bên Hinatazaka với cả Kurogane." },
+          { "speaker": "Kaede", "emotion": "content", "text": "Mặc đồng phục học sinh ngồi trên khán đài thế này mới thấy thời gian trôi nhanh thật... Nhưng nhìn thấy lớp kế cận của tụi mình lẫn mấy đứa nhóc Hinatazaka đều đang tiến lên phía trước, tự dưng trong lòng nhẹ hẳn." },
+          { "speaker": "Noa", "emotion": "looking_at_court", "text": "Đội Hinatazaka bước ra từ đường hầm rồi kìa! Áo đấu của họ trông gọn gàng và tự tin hơn hồi đầu hè hẳn luôn." },
+          { "speaker": "Sena", "emotion": "nod", "text": "Đúng đấy. Trước kia họ chỉ trông chờ vào Hana, còn bây giờ từng vị trí từ phụ công tới hàng sau đều có dáng dấp của một tập thể thật sự." },
+          { "speaker": "Kaede", "emotion": "warm_smile", "text": "Đi nào, tiếng còi khởi động sắp vang lên rồi. Hôm nay tới lượt tụi mình cổ vũ hết mình cho họ!" }
+        ]
+      }
+    ]
+  },
+  {
+    "sideId": "ngoai_truyen_6",
+    "chapterNumber": 6,
+    "title": "Ngoại Truyện 06 — Sau Màn Hạ Màn Của Tinh Tú",
+    "pair": ["Akira", "Celeste"],
+    "featuredCast": ["Akira", "Celeste", "Valkyrie", "Reina", "Kotone", "Hana", "Mio", "Nana"],
+    "unlockCondition": "Mở sau khi thắng trận Bán kết Khu Vực gặp Hoshizora ở Chương 6",
+    "estimatedReadTime": "12-15 phút",
+    "summary": "Thất bại cay đắng ở Bán kết Khu Vực buộc bộ ba thiên tài Akira, Celeste và Valkyrie phải đối diện với sự cô độc trong lối đánh cá nhân của Hoshizora, trước khi chủ động bước sang sân Hinatazaka để cùng tập huấn cho Giải Toàn Quốc.",
+    "episodes": [
+      {
+        "episodeId": "nt6_e1",
+        "episodeLabel": "NT6-1",
+        "title": "Hành Lang Sau Trận Bán Kết",
+        "scene": "championship_hall",
+        "dialogue": [
+          { "speaker": "Akira", "emotion": "quiet", "text": "Ngoài sân chính tiếng hò reo của khán giả chuẩn bị cho trận Chung kết vẫn vang vọng xuyên qua bức tường bê-tông này. Ngồi đây nghe rõ từng tiếng trống cổ vũ luôn." },
+          { "speaker": "Valkyrie", "emotion": "frustrated", "text": "Cửa hành lang đóng kín rồi mà vẫn không át nổi tiếng của nhà thi đấu lớn. Chết tiệt... Đáng lẽ đội đang khởi động cho trận Chung kết ngoài kia phải là Hoshizora mới đúng." },
+          { "speaker": "Celeste", "emotion": "cold_self", "text": "Đừng nói câu 'đáng lẽ' nữa Valkyrie. Bảng tỷ số không biết nói dối. Chúng ta thua hai hiệp không phải vì trọng tài thiên vị hay thể lực suy giảm, mà vì bị đánh bại hoàn toàn về mặt tổ chức." },
+          { "speaker": "Reina", "emotion": "calm", "text": "Nước uống đây mấy đứa. Lau mồ hôi đi kẻo ngồi điều hòa lạnh quá lại cảm mất." },
+          { "speaker": "Kotone", "emotion": "gentle", "text": "Cả hai người đừng tự trách nữa. Thật ra hôm nay hàng chắn và sức bật của hai người vẫn làm Hinatazaka khốn đốn suốt hiệp một mà." },
+          { "speaker": "Akira", "emotion": "looking_at_hands", "text": "Không có tác dụng gì cả, Kotone. Từ nhỏ tới giờ tôi luôn được bảo rằng chỉ cần bật cao hơn mặt lưới của đối thủ hai mươi phân, mọi vấn đề đều được giải quyết. Vậy mà hôm nay..." },
+          { "speaker": "Akira", "emotion": "disbelief", "text": "Hai phụ công Rin và Kuroe bên đó thấp hơn tôi gần nửa cái đầu. Họ biết rõ không nhảy cao bằng tôi, nên họ dùng Nhu Chắn chạm nhẹ giảm nửa lực đập của tôi rồi đưa bóng thẳng về cho libero Aoi phía sau. Cứ lặp đi lặp lại như thế, bao nhiêu sức lực của tôi đều trôi vào khoảng không." },
+          { "speaker": "Celeste", "emotion": "tight_voice", "text": "Còn khi chúng ta chuyển sang kèm chặt mũi công biên trái của Hana, chuyền hai Mio của họ lập tức kéo Hana lùi sau vạch ba mét để đánh Hậu Trung Công xuyên qua khe giữa lưới. Tôi chưa từng tính tới kịch bản đó trong hiệp hai." },
+          { "speaker": "Valkyrie", "emotion": "clenched_fist", "text": "Cái làm tớ bực nhất là ở điểm thứ hai mươi ba của hiệp cuối. Lúc đường chuyền bị đẩy hơi lệch, thay vì tự điều chỉnh cho đồng đội dễ đánh, cả ba đứa mình đều chỉ chăm chăm nhìn vào vị trí của riêng mình!" },
+          { "speaker": "Reina", "emotion": "serious", "text": "Cuối cùng chính các em cũng tự nhìn ra điểm mù lớn nhất của Hoshizora rồi đấy." },
+          { "speaker": "Celeste", "emotion": "surprised", "text": "Chị Reina... chị biết điểm yếu đó từ trước rồi sao?" },
+          { "speaker": "Reina", "emotion": "honest", "text": "Từ mùa xuân tôi đã thấy, nhưng khi thắng liên tiếp trước các đội yếu, có nói thì ba thiên tài các em cũng chẳng tin đâu. Ở Hoshizora, Akira đánh bằng sức bật cá nhân, Valkyrie đánh bằng sải tay dài, còn Celeste chuyền bóng như một bản vẽ kỹ thuật không tì vết. Ba người đứng chung một sân nhưng mạnh ai nấy tỏa sáng như ba ngôi sao tách rời nhau." },
+          { "speaker": "Akira", "emotion": "silent", "text": "..." },
+          { "speaker": "Kotone", "emotion": "soft", "text": "Còn Hinatazaka hôm nay, dù từng cá nhân không có chỉ số bật nhảy áp đảo như các cậu, nhưng bóng từ tay Aoi lên tay Mio rồi tới Hana hay Nana đều như chảy cùng một dòng nước vậy." },
+          { "speaker": "Celeste", "emotion": "standing_up", "text": "Bản vẽ kỹ thuật không tì vết nhưng lại thiếu sự liên kết... Chị Reina, cho tôi xin toàn bộ dữ liệu quay hình góc rộng của trận bán kết vừa rồi. Ngày mai tôi muốn xem lại từng pha bóng một." }
+        ]
+      },
+      {
+        "episodeId": "nt6_e2",
+        "episodeLabel": "NT6-2",
+        "title": "Lỗ Hổng Trong Đường Chuyền Hoàn Hảo",
+        "scene": "clubroom",
+        "dialogue": [
+          { "speaker": "Valkyrie", "emotion": "tired", "text": "Mới tám giờ sáng chủ nhật mà phòng chiến thuật đã sáng đèn thế này. Hai người ngồi đây từ mấy giờ rồi?" },
+          { "speaker": "Celeste", "emotion": "focused", "text": "Từ bảy giờ. Akira đang tự bấm giờ kiểm tra lại nhịp chạy đà của chính mình, còn tớ đã xem lại đủ ba lần đoạn hiệp hai trận hôm qua." },
+          { "speaker": "Akira", "emotion": "plain", "text": "Nhìn đi Valkyrie. Đây là tám quả chuyền của Celeste cho tôi trong nửa sau hiệp hai. Quả nào độ cao cũng chuẩn xác tới từng phân đúng như yêu cầu trước mùa giải." },
+          { "speaker": "Valkyrie", "emotion": "confused", "text": "Chuẩn xác tới từng phân thì có gì sai? Chẳng phải chuyền hai giỏi nhất là người đưa bóng vào đúng một điểm cố định sao?" },
+          { "speaker": "Celeste", "emotion": "self_critical", "text": "Sai ở chỗ 'cố định'. Khi tôi đưa bóng lên cùng một độ cao và cùng một tốc độ cho Akira bất kể hàng chắn đối thủ đang đứng ở đâu, tôi đã vô tình đẩy toàn bộ gánh nặng vượt chắn lên vai Akira. Tôi chưa từng hạ độ cao xuống một chút để Akira đánh nhanh tránh Nhu Chắn, cũng chưa từng gọi Valkyrie chạy Hư Công ở giữa để kéo Rin ra khỏi cánh." },
+          { "speaker": "Akira", "emotion": "honest", "text": "Và lỗi của tôi cũng không nhỏ. Vì quá tự tin vào độ cao nhảy của mình, tôi chưa bao giờ nói với Celeste lúc nào cổ chân bắt đầu mỏi hay lúc nào cần một đường bóng nhanh hơn thay vì cao hơn. Tôi coi đường chuyền của cậu là thứ hiển nhiên phải tự đáp ứng." },
+          { "speaker": "Valkyrie", "emotion": "quiet", "text": "...Hồi mới lập đội, tớ cũng ghét phải chạy làm mồi nhử cho người khác lắm. Cảm giác chạy đà nhảy lên không mà chẳng được chạm bóng cứ thấy thừa thãi thế nào ấy." },
+          { "speaker": "Celeste", "emotion": "calm", "text": "Nhưng trận bán kết hôm qua cho thấy: nếu Valkyrie không chạy Hư Công thật sự để kéo phụ công đối thủ, thì dù Akira có nhảy cao tới đâu cũng vẫn bị hai đôi tay giăng Nhu Chắn chờ sẵn." },
+          { "speaker": "Akira", "emotion": "looking_at_partners", "text": "Này Celeste, Valkyrie... Sau trận Chung kết Khu Vực, bất kể Hinatazaka hay Kurogane thắng, đội vô địch sẽ đại diện khu vực mình đi đánh Giải Toàn Quốc. Còn Hoshizora chúng ta sẽ chuẩn bị cho Cúp Siêu Sao và mùa giải tiếp theo." },
+          { "speaker": "Valkyrie", "emotion": "curious", "text": "Ý cậu là muốn tụi mình sửa lại toàn bộ lối chơi từ đầu à?" },
+          { "speaker": "Akira", "emotion": "determined", "text": "Không phải bỏ hết ưu thế chiều cao, mà là học cách phối hợp giống một đội bóng chuyền thật sự. Nhưng nếu chỉ tự đóng cửa tập với nhau ở trường, tụi mình rất dễ quay về thói quen cũ." },
+          { "speaker": "Kotone", "emotion": "entering", "text": "(Gõ cửa bước vào phòng) Có tin mới nè! Hinatazaka vừa thắng Kurogane ở trận Chung kết Khu Vực kịch tính lắm! Tụi mình vừa nhận được lời mời giao hữu từ một số trường cụm khác, nhưng chị Reina bảo hỏi ý kiến ba người trước xem có muốn sang sân Hinatazaka tập huấn cùng họ trước thềm Giải Toàn Quốc không." },
+          { "speaker": "Celeste", "emotion": "slight_smile", "text": "Chậm hơn một bước thôi mà họ đã hạ gục cả Kurogane toàn lực rồi sao... Đúng là đội bóng đáng để chúng ta trực tiếp tới quan sát và va chạm." }
+        ]
+      },
+      {
+        "episodeId": "nt6_e3",
+        "episodeLabel": "NT6-3",
+        "title": "Lời Đề Nghị Dưới Nắng Chiều",
+        "scene": "rooftop",
+        "dialogue": [
+          { "speaker": "Hana", "emotion": "smiling", "text": "Lâu rồi mới thấy cả nhóm Hoshizora ghé qua trường tụi mình mà không phải ngày thi đấu chính thức. Sân thượng gió mát hơn trong nhà tập nhiều, mọi người tự nhiên đi." },
+          { "speaker": "Nana", "emotion": "eager", "text": "Em vừa mua thêm mấy chai nước chanh muối ở máy bán hàng tự động dưới tầng trệt nè, mời chị Akira, chị Celeste và chị Valkyrie!" },
+          { "speaker": "Valkyrie", "emotion": "awkward_smile", "text": "Cảm ơn em nhé, Nana. Hôm trước ở bán kết cú phát bóng của em làm hàng sau bên tụi chị bối rối không ít đâu." },
+          { "speaker": "Mio", "emotion": "polite", "text": "Nghe Kotone nhắn là Hoshizora muốn đề nghị một đợt đấu tập mô phỏng đối thủ Giải Toàn Quốc với tụi mình?" },
+          { "speaker": "Celeste", "emotion": "honest", "text": "Đúng vậy. Không giấu gì hai bạn, sau trận thua ở bán kết, cả ba chúng tôi nhận ra Hoshizora thiếu sự gắn kết nhịp nhàng giữa chuyền hai và các mũi công." },
+          { "speaker": "Akira", "emotion": "straightforward", "text": "Hinatazaka sắp ra sân Toàn Quốc, nơi có rất nhiều chủ công sở hữu tầm cao và sải tay như tôi và Valkyrie. Nếu đấu tập cùng nhau, các bạn có quân xanh tốt nhất để rèn phản xạ chắn và hàng sau, còn chúng tôi học cách thoát khỏi lối đánh cá nhân." },
+          { "speaker": "Hana", "emotion": "impressed", "text": "Chẳng có lý do gì để từ chối cả! Thật ra từ hôm cầm cúp Khu Vực về, tụi mình cũng lo lắm, sợ bước ra Toàn Quốc gặp người đánh cao như Akira lại bị choáng ngợp." },
+          { "speaker": "Kotone", "emotion": "cheerful", "text": "Vậy là đôi bên cùng có lợi rồi! Để chuẩn bị cho bài tập chiều nay và cả Cúp Siêu Sao sắp tới, Celeste muốn thử nghiệm bài đánh mới nào trước với Hinatazaka?" }
+        ],
+        "choice": {
+          "choiceKey": "nt6_e3_star_alliance",
+          "prompt": "Trên sân thượng Hinatazaka, hai đội thống nhất trọng tâm của đợt tập huấn liên trường tiền Toàn Quốc:",
+          "options": [
+            {
+              "optionId": "simulate_national_ace",
+              "label": "Thử nghiệm Akira đánh đa nhịp kết hợp Hư Công của Valkyrie để ép tối đa Nhu Chắn Đôi của Hinatazaka!",
+              "replyLine": { "speaker": "Akira", "emotion": "determined", "text": "Được. Lần này tôi sẽ không nhảy đơn độc nữa — hãy xem hàng thủ của nhà vô địch Khu Vực chịu nổi bao lâu." },
+              "rewards": { "gems": 50, "coins": 350, "bondPair": "akira_celeste", "bondExp": 90 },
+              "setsFlag": "co_dong_minh_hoshizora"
+            },
+            {
+              "optionId": "setter_exchange_clinic",
+              "label": "Để Celeste, Mio và Nana cùng trao đổi cách phân phối bóng sang hàng sau khi đối phương khóa lưới!",
+              "replyLine": { "speaker": "Celeste", "emotion": "pleased", "text": "Ý tưởng rất thực tế. Tôi rất muốn phân tích trực tiếp nhịp chuyển hướng của Mio từ khoảng cách gần." },
+              "rewards": { "gems": 50, "exp": 350, "bondPair": "akira_celeste", "bondExp": 90 },
+              "setsFlag": "co_dong_minh_hoshizora"
+            }
+          ]
+        }
+      },
+      {
+        "episodeId": "nt6_e4",
+        "episodeLabel": "NT6-4",
+        "title": "Đường Chuyền Không Còn Lạnh Lẽo",
+        "scene": "gym_sunset",
+        "dialogue": [
+          { "speaker": "Mio", "emotion": "amazed", "text": "Khoan đã... Quả chuyền lúc nãy của Celeste cho Akira không cao bằng mức tối đa bình thường, nhưng tốc độ lại nhanh hơn hẳn!" },
+          { "speaker": "Hana", "emotion": "panting_smile", "text": "Mà cùng lúc đó Valkyrie còn lao thẳng vào giữa lưới đánh Hư Công nữa chứ! Làm Rin với Kuroe bị tách đôi không kịp khép Nhu Chắn luôn!" },
+          { "speaker": "Celeste", "emotion": "warm_breathless", "text": "Lúc đẩy bóng đi tôi đã nhìn rõ bước chân thứ hai của Akira đang tăng tốc, chứ không phải chỉ ném bóng lên một tọa độ trống... Cảm giác bóng truyền qua đầu ngón tay khác hẳn trước đây." },
+          { "speaker": "Akira", "emotion": "rare_smile", "text": "Đường bóng đó vừa tầm vung tay của tôi tới mức không cần gồng lưng rướn theo chút nào. Phải công nhận, đánh bóng khi biết đồng đội đang nhìn cùng một hướng nhẹ nhõm hơn nhiều." },
+          { "speaker": "Valkyrie", "emotion": "grin", "text": "Thấy chưa! Chạy mồi nhử mà làm hàng chắn đối thủ rối tung lên thế kia cũng đâu có nhàm chán chút nào!" },
+          { "speaker": "Nana", "emotion": "inspired", "text": "Chị Mio ơi, nhìn cách Hoshizora thay đổi chỉ sau vài ngày mà em thấy nổi hết da gà. Ở Cúp Siêu Sao sắp tới chắc chắn họ sẽ còn đáng gờm hơn nữa!" },
+          { "speaker": "Hana", "emotion": "energized", "text": "Thế thì càng tốt chứ sao! Có đối thủ mạnh như Hoshizora với Kurogane cùng tập chung thế này, hành trình ra Toàn Quốc của Hinatazaka mới không bị tụt nhịp." },
+          { "speaker": "Kotone", "emotion": "calling_out", "text": "Mặt trời lặn sát mái trường rồi mọi người ơi! Đánh thêm một ván giao hữu không tính điểm nữa rồi đi ăn cơm tối chung một bữa nhé!" },
+          { "speaker": "Akira", "emotion": "nod", "text": "Được. Nào Celeste, Valkyrie — cho Hinatazaka thấy phiên bản mới của chúng ta đi." }
+        ]
+      }
+    ]
+  }
+]

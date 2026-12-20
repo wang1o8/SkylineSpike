@@ -1,0 +1,33 @@
+{
+  "version": "5.0.0",
+  "format": "the-spike-authentic-19part-puppet",
+  "metrics": {
+    "torsoLen": 36,
+    "neckLen": 4,
+    "thighLen": 32.5,
+    "shinLen": 32,
+    "upperArmLen": 21.8,
+    "foreArmLen": 20.8
+  },
+  "parts": {
+    "pelvis": { "width": 77, "height": 77, "xorigin": 34, "yorigin": 24, "scaleX": 0.235, "scaleY": 0.235 },
+    "waist": { "width": 141, "height": 173, "xorigin": 71, "yorigin": 111, "scaleX": 0.315, "scaleY": 0.315 },
+    "body": { "width": 166, "height": 128, "xorigin": 84, "yorigin": 87, "scaleX": 0.315, "scaleY": 0.315 },
+    "neck": { "width": 32, "height": 64, "xorigin": 14, "yorigin": 44, "scaleX": 0.315, "scaleY": 0.315 },
+    "head": { "width": 64, "height": 64, "xorigin": 23, "yorigin": 41, "scaleX": 0.292, "scaleY": 0.292 },
+    "hair_f": { "width": 256, "height": 256, "xorigin": 117, "yorigin": 141, "scaleX": 0.348, "scaleY": 0.348 },
+    "hair_b": { "width": 128, "height": 128, "xorigin": 54, "yorigin": 65, "scaleX": 0.33, "scaleY": 0.33 },
+    "arm_l1": { "width": 179, "height": 70, "xorigin": 46, "yorigin": 35, "scaleX": 0.32, "scaleY": 0.31 },
+    "arm_l2": { "width": 179, "height": 70, "xorigin": 58, "yorigin": 35, "scaleX": 0.32, "scaleY": 0.31 },
+    "arm_r1": { "width": 179, "height": 70, "xorigin": 50, "yorigin": 32, "scaleX": 0.32, "scaleY": 0.31 },
+    "arm_r2": { "width": 179, "height": 70, "xorigin": 57, "yorigin": 35, "scaleX": 0.32, "scaleY": 0.31 },
+    "hand_l": { "width": 38, "height": 32, "xorigin": 7, "yorigin": 16, "scaleX": 0.31, "scaleY": 0.31 },
+    "hand_r": { "width": 38, "height": 32, "xorigin": 7, "yorigin": 16, "scaleX": 0.31, "scaleY": 0.31 },
+    "leg_l1": { "width": 179, "height": 128, "xorigin": 35, "yorigin": 64, "scaleX": 0.278, "scaleY": 0.285 },
+    "leg_l2": { "width": 134, "height": 106, "xorigin": 29, "yorigin": 54, "scaleX": 0.33, "scaleY": 0.305 },
+    "leg_r1": { "width": 179, "height": 128, "xorigin": 35, "yorigin": 64, "scaleX": 0.278, "scaleY": 0.285 },
+    "leg_r2": { "width": 134, "height": 106, "xorigin": 29, "yorigin": 54, "scaleX": 0.33, "scaleY": 0.305 },
+    "foot_l": { "width": 154, "height": 36, "xorigin": 50, "yorigin": 20, "scaleX": 0.27, "scaleY": 0.27 },
+    "foot_r": { "width": 86, "height": 36, "xorigin": 20, "yorigin": 26, "scaleX": 0.27, "scaleY": 0.27 }
+  }
+}

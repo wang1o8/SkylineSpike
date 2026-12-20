@@ -1,0 +1,58 @@
+{
+  "database": "ai-studio-spikegirls-5bb0f7d4-c63c-461a-ab72-5d1c1aaf26cd",
+  "collection": "giftcodes",
+  "documents": {
+    "welcome": {
+      "code": "welcome",
+      "title": "Quà Chào Mừng Tân Thủ (welcome)",
+      "enabled": true,
+      "perAccountOnce": true,
+      "expiresAt": null,
+      "maxUses": null,
+      "rewards": [
+        { "type": "recruitTickets", "amount": 10 },
+        { "type": "diamonds", "amount": 1600 },
+        { "type": "gold", "amount": 5000 }
+      ]
+    },
+    "mrbeast": {
+      "code": "mrbeast",
+      "title": "Quà Siêu Tài Trợ (mrbeast)",
+      "enabled": true,
+      "perAccountOnce": true,
+      "expiresAt": null,
+      "maxUses": null,
+      "rewards": [
+        { "type": "recruitTickets", "amount": 100 },
+        { "type": "diamonds", "amount": 8000 },
+        { "type": "gold", "amount": 15000 }
+      ]
+    },
+    "debug": {
+      "code": "debug",
+      "title": "Mở Khóa Công Cụ Debug F3 / F4 (DEBUG)",
+      "enabled": true,
+      "perAccountOnce": true,
+      "expiresAt": null,
+      "maxUses": null,
+      "rewards": [
+        { "type": "feature", "feature": "debug" }
+      ]
+    },
+    "admincumming": {
+      "code": "admincumming",
+      "title": "Gói Toàn Quyền Tài Nguyên & Đội Hình (AdminCumming)",
+      "enabled": true,
+      "perAccountOnce": true,
+      "expiresAt": null,
+      "maxUses": null,
+      "rewards": [
+        { "type": "diamonds", "amount": 999999 },
+        { "type": "gold", "amount": 999999 },
+        { "type": "recruitTickets", "amount": 999999 },
+        { "type": "character", "characterId": "ALL" },
+        { "type": "courtSkin", "skinId": "ALL" }
+      ]
+    }
+  }
+}

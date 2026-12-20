@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: skyline-spike
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npx tsx server.ts
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DISABLE_HMR
+        value: "true"

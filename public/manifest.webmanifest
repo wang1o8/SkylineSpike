@@ -1,0 +1,33 @@
+{
+  "id": "/",
+  "name": "Skyline Spike — Anime 3v3 Volleyball",
+  "short_name": "SkylineSpike",
+  "description": "Game bóng chuyền anime 2D 3v3 nhìn ngang với hoạt ảnh khung xương 60fps.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "landscape",
+  "background_color": "#14101a",
+  "theme_color": "#14101a",
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

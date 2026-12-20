@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 -24 48 64">
+  <g id="back-hair">
+    <path fill="#__HAIR_DEEP__" stroke="#__OUTLINE__" stroke-width="1.15" stroke-linejoin="round" d="M-9 -5 C-11 0 -9 6 -5 8 L1 7 L3 -5 Z"/>
+  </g>
+  <g id="front-hair">
+    <path fill="#__HAIR_BASE__" stroke="#__OUTLINE__" stroke-width="1.15" stroke-linejoin="round" d="M-9 1 C-11 -6 -8 -13 -1 -14 L-3 -16 L2 -14 L5 -16 L6 -12 C10 -10 10 -5 8 -2 L4 -6 L1 -4 L-2 -6 L-4 2 Z"/>
+    <path fill="#__HAIR_LIGHT__" opacity="0.38" d="M-5 -10 Q1 -13 6 -9 Q1 -10 -4 -8 Z"/>
+  </g>
+  <g id="accessory">
+    <rect x="2.2" y="-1.8" width="6.2" height="3.8" rx="1" fill="rgba(232,245,255,0.45)" stroke="#231C2D" stroke-width="1.15"/>
+    <path fill="none" stroke="#231C2D" stroke-width="1.1" d="M-2.2 -0.2 L2.2 -0.2"/>
+  </g>
+  <g id="back-turn">
+    <path fill="#__HAIR_DEEP__" stroke="#__OUTLINE__" stroke-width="1.15" stroke-linejoin="round" d="M-9 -5 C-11 0 -9 6 -5 8 L1 7 L3 -5 Z"/>
+  </g>
+</svg>

@@ -1,0 +1,283 @@
+{
+  "entities": {
+    "UsernameIndex": {
+      "title": "UsernameIndex",
+      "description": "Maps unique lowercase username to Firebase Auth UID (Spark plan). Signed-in get-only + create-once when unused.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "username": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 20,
+          "pattern": "^[a-z0-9_]{3,20}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "username", "createdAt"]
+    },
+    "GiftCode": {
+      "title": "GiftCode",
+      "description": "Giftcode definition keyed by lowercase code. Signed-in single-document get only (no list); write restricted to ADMIN_UID.",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "perAccountOnce": {
+          "type": "boolean"
+        },
+        "rewards": {
+          "type": "array",
+          "description": "List of reward items supporting diamonds, gold, recruitTickets, character, feature."
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "maxUses": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["code", "title", "enabled", "perAccountOnce", "rewards"]
+    },
+    "PlayerProfile": {
+      "title": "PlayerProfile",
+      "description": "Authoritative cloud save document mirroring SaveData without creating a secondary currency or inventory system. Owner-only read and rule-bounded updates.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "username": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 20,
+          "pattern": "^[a-z0-9_]{3,20}$"
+        },
+        "level": {
+          "type": "integer"
+        },
+        "exp": {
+          "type": "integer"
+        },
+        "diamonds": {
+          "type": "integer",
+          "description": "Maps 1:1 to SaveData.gems (Ngoc Tinh Tu)."
+        },
+        "gold": {
+          "type": "integer",
+          "description": "Maps 1:1 to SaveData.coins (Xu Cau Lac Bo)."
+        },
+        "recruitTickets": {
+          "type": "integer",
+          "description": "Maps 1:1 to SaveData.recruitTickets (Ve Chieu Mo)."
+        },
+        "roster": {
+          "type": "object"
+        },
+        "inventory": {
+          "type": "object"
+        },
+        "formation": {
+          "type": "object"
+        },
+        "progress": {
+          "type": "object"
+        },
+        "unlockedFeatures": {
+          "type": "array",
+          "description": "Feature flags such as ['debug'] gated on redemptions/debug existence."
+        },
+        "hasCloudProgress": {
+          "type": "boolean"
+        },
+        "lastMailClaimId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "username", "level", "exp", "diamonds", "gold", "recruitTickets", "roster", "inventory", "formation", "progress", "unlockedFeatures", "hasCloudProgress", "createdAt", "updatedAt"]
+    },
+    "PlayerMail": {
+      "title": "PlayerMail",
+      "description": "In-game mailbox entry created atomically alongside a valid giftcode redemption. Owner can read, toggle read, or claim once (false->true with atomic transaction log).",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "sourceCode": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_\\-]+$"
+        },
+        "rewards": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "read": {
+          "type": "boolean"
+        },
+        "claimed": {
+          "type": "boolean"
+        },
+        "claimedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "title", "rewards", "createdAt", "read", "claimed"]
+    },
+    "GiftCodeRedemption": {
+      "title": "GiftCodeRedemption",
+      "description": "Create-once per-account giftcode redemption record preventing duplicate redemptions.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "code": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_\\-]+$"
+        },
+        "mailId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "redeemedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "code", "mailId", "redeemedAt"]
+    },
+    "RewardTransaction": {
+      "title": "RewardTransaction",
+      "description": "Create-only idempotent grantRewards audit entry written atomically with mail claims.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "txId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "rewards": {
+          "type": "array"
+        },
+        "appliedSummary": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "txId", "source", "rewards", "appliedSummary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/usernames/{name}": {
+      "schema": { "$ref": "#/entities/UsernameIndex" },
+      "description": "Signed-in get & create-once username reservation index."
+    },
+    "/giftcodes/{code}": {
+      "schema": { "$ref": "#/entities/GiftCode" },
+      "description": "Signed-in single-doc get only (no list); create/update restricted to ADMIN_UID."
+    },
+    "/players/{uid}": {
+      "schema": { "$ref": "#/entities/PlayerProfile" },
+      "description": "Owner-only cloud profile with rule-bounded create/update and redemption-gated unlockedFeatures."
+    },
+    "/players/{uid}/mail/{mailId}": {
+      "schema": { "$ref": "#/entities/PlayerMail" },
+      "description": "Player mailbox; created only atomically with valid redemption & matching giftcode rewards; updated only for read or one-way claimed false->true."
+    },
+    "/players/{uid}/redemptions/{code}": {
+      "schema": { "$ref": "#/entities/GiftCodeRedemption" },
+      "description": "Create-once giftcode redemption records (never updatable or deletable)."
+    },
+    "/players/{uid}/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/RewardTransaction" },
+      "description": "Create-only grantRewards ledger entries (never updatable or deletable)."
+    }
+  }
+}

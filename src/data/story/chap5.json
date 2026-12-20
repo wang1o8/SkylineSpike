@@ -1,0 +1,354 @@
+{
+  "chapterId": "ch5",
+  "chapterNumber": 5,
+  "title": "CH.05 — Vòng Loại Sinh Tử",
+  "theme": "Giải đấu loại trực tiếp giành tấm vé dự Giải Vô Địch Khu Vực: vượt qua Aoba, Kaze biến hóa, Shirayuki lì lợm rồi phá giải thế trận khóa kín hàng trước của Seiran bằng Hậu Trung Công.",
+  "unlockCondition": "Thắng trận ch4_m12 (Hoàn thành Chương 4)",
+  "episodes": [
+    {
+      "matchId": "ch5_m1",
+      "episodeLabel": "5-1",
+      "title": "Lễ Bốc Thăm Chia Nhánh",
+      "opponentClub": "aoba",
+      "opponentDisplay": "CLB Aoba (Hikari & Mei - Vòng 1 Loại Trực Tiếp Ván 1)",
+      "difficulty": "normal",
+      "scene": "regional_arena",
+      "preDialogue": [
+        { "speaker": "Aoi", "emotion": "observant", "text": "Bảng chia nhánh treo ngoài sảnh chính rồi kìa... Toàn bộ sáu mươi tư trường trong khu vực gom lại thành tám cụm, mỗi cụm chỉ lấy đúng hai đội vào vòng chung kết Khu Vực." },
+        { "speaker": "Nana", "emotion": "nervous", "text": "Nhánh của tụi mình đông mấy trường quen quá: Aoba ở trận đầu, thắng thì gặp Kaze, bán kết nhánh đụng Shirayuki, còn nhánh bên kia gần như chắc chắn là Seiran..." },
+        { "speaker": "Rin", "emotion": "sigh", "text": "Không có trận nào dễ thở luôn hả trời. Mà lại còn thể thức loại trực tiếp nữa, thua một trận là thu dọn đồ nghỉ hè luôn." },
+        { "speaker": "Kuroe", "emotion": "calm", "text": "Nhưng đổi lại, đó đều là những đối thủ tụi mình từng đấu và hiểu rõ điểm mạnh điểm yếu của họ suốt mùa hè. Không phải đoán mò từ đầu." },
+        { "speaker": "Hikari", "emotion": "polite", "text": "(Đi ngang qua khu khởi động) Lại chạm mặt ở vòng mở màn rồi, Hinatazaka. Nghe nói tuần qua các bạn tập huấn rất kỹ ở trại thu." },
+        { "speaker": "Mei", "emotion": "focused", "text": "Từ sau trận thua ở vòng cụm, bọn mình cũng nâng cấp lại hàng chắn và nhịp phát bóng rồi. Sáng nay Aoba sẽ đánh hết lực ngay từ điểm đầu tiên." },
+        { "speaker": "Hana", "emotion": "steady", "text": "Vậy mới đáng một trận vòng loại. Cả đội giữ nhịp thở đều, khởi động cổ chân cho kỹ trước khi vào ván một." },
+        { "speaker": "Mio", "emotion": "calm", "text": "Lần này bước một của Aoi và khả năng bọc lót của Nana đã chắc chắn hơn hồi tháng sáu rất nhiều. Mình không còn lý do gì để rụt tay nữa." },
+        {
+          "speaker": "Nana",
+          "emotion": "determined",
+          "ifFlag": "co_phieu_phat_nana",
+          "text": "Nếu tới lượt em phát bóng sớm, em sẽ dùng ngay cú Phiêu Phát đã tập trong đêm cuối trại thu để kéo giãn đội hình Aoba."
+        }
+      ],
+      "postWinDialogue": [
+        { "speaker": "Hikari", "emotion": "panting", "text": "Thua ván một nhanh hơn mình dự tính... Bóng phát của Toma hầu như không còn làm hàng sau của Hinatazaka lúng túng nữa." },
+        { "speaker": "Aoi", "emotion": "relieved", "text": "Đỡ bước một hôm nay chắc tay hẳn lên thật! Cảm giác nhìn rõ quỹ đạo bóng xoáy hơn hẳn hai tháng trước." },
+        { "speaker": "Mio", "emotion": "nod", "text": "Nhờ bước một lên lưới đẹp mà mình đủ thời gian chia bóng cho cả Kuroe lẫn Rin, khiến chắn của Aoba không dám dồn về phía Hana." },
+        { "speaker": "Mei", "emotion": "serious", "text": "Hội ý nhanh đi cả đội Aoba. Nếu ván hai không phá được nhịp chuyền hai của họ thì bọn mình dừng bước ngay ở vòng đầu đấy." }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Mei", "emotion": "calm", "text": "Trong trận loại trực tiếp đầu ngày, nhập cuộc chậm năm phút đầu là mất cả ván đấu. Hãy khởi động kỹ tay và giữ tiếng hô ngay từ điểm một." },
+        { "speaker": "Kuroe", "emotion": "analytical", "text": "Chân mọi người hơi cứng vì căng thẳng trận mở màn. Thả lỏng vai và hạ thấp trọng tâm khi đỡ phát bóng." }
+      ]
+    },
+    {
+      "matchId": "ch5_m2",
+      "episodeLabel": "5-2",
+      "title": "Cái Bẫy Phát Bóng Của Toma",
+      "opponentClub": "aoba",
+      "opponentDisplay": "CLB Aoba Toàn Lực (Hikari, Mei & Toma - Ván 2)",
+      "difficulty": "normal",
+      "scene": "regional_arena",
+      "preDialogue": [
+        { "speaker": "Toma", "emotion": "determined", "text": "Ván hai rồi! Nếu thua ván này thì năm cuối của chị Hikari coi như kết thúc ngay tại đây. Mình sẽ tăng độ xoáy hết cỡ trong loạt phát bóng này!" },
+        { "speaker": "Hikari", "emotion": "focused", "text": "Cố lên Toma! Nếu kéo được bước một của họ rời vạch ba mét, chị và Mei sẽ khóa chặt biên trái." },
+        { "speaker": "Aoi", "emotion": "alert", "text": "Toma tung bóng thấp hơn bình thường... Bóng sắp rơi ngắn ngay sau lưới hoặc cắm gắt xuống góc phải!" },
+        { "speaker": "Hana", "emotion": "steady", "text": "Đừng lùi sâu quá Aoi. Cứ giữ cự ly trung bình, nếu bóng bay sâu chị bước lùi đón phụ cho." },
+        { "speaker": "Rin", "emotion": "ready", "text": "Nếu bước một có hơi lệch, tụi mình vẫn đánh Nhu Chắn kiếm lại nhịp phản công được. Không việc gì phải hoảng!" }
+      ],
+      "postWinDialogue": [
+        { "speaker": "Toma", "emotion": "teary_smile", "text": "Hết thật rồi... Quả phát bóng cuối cùng mình đã dồn hết lực mà bạn libero bên đó vẫn đỡ gọn lên lưới được." },
+        { "speaker": "Hikari", "emotion": "bow_gentle", "text": "Chúc mừng Hinatazaka. Từ hồi tháng sáu tới giờ, các bạn là đội tiến bộ rõ rệt nhất mà mình từng đối đầu. Hãy tiến sâu hết mức có thể ở nhánh đấu này nhé." },
+        { "speaker": "Mei", "emotion": "polite", "text": "Chiếc vé đi tiếp không nằm lại ở Aoba được thì mong các bạn giữ lấy nó thật chắc. Tạm biệt và hẹn gặp lại vào mùa thu hoặc sang năm." },
+        { "speaker": "Hana", "emotion": "respectful", "text": "Cảm ơn Aoba rất nhiều. Tụi mình sẽ không để trận thắng hôm nay trở nên lãng phí." },
+        { "speaker": "Nana", "emotion": "quiet", "text": "Thắng một trận loại trực tiếp vừa vui mà nhìn đối thủ rời sân cũng thấy chạnh lòng ghê..." },
+        { "speaker": "Kuroe", "emotion": "calm", "text": "Đó là quy luật của giải đấu. Thu dọn đồ uống nước, bốn tiếng nữa đánh trận Tứ kết nhánh gặp trường Kaze." }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Toma", "emotion": "serious", "text": "Khi Aoba thay đổi điểm rơi phát bóng xen kẽ giữa dài và ngắn, hai người hàng sau bên bạn bị giật mình chạy ngược chiều nhau. Phải phân công rõ ràng khu vực trước vạch ba mét thuộc về ai." }
+      ]
+    },
+    {
+      "matchId": "ch5_m3",
+      "episodeLabel": "5-3",
+      "title": "Tứ Kết Gặp Kaze",
+      "opponentClub": "kaze",
+      "opponentDisplay": "CLB Kaze (Đội hình tốc độ mới - Tứ Kết Nhánh Ván 1)",
+      "difficulty": "normal",
+      "scene": "regional_arena",
+      "preDialogue": [
+        { "speaker": "Rina", "emotion": "grin", "text": "Chào buổi chiều, Hinatazaka! Chúc mừng thắng Aoba sáng nay nhé. Nhưng đừng tưởng Kaze bây giờ vẫn chỉ có mỗi bài đánh nhanh chữ A như hồi sơ loại cụm." },
+        { "speaker": "Haru", "emotion": "confident", "text": "Hai tháng qua bọn mình đã luyện xong bài đánh chồng hai tầng — Kairi chạy nhử ngay trước mặt chuyền hai, còn mình lao cắt ngang từ sau lưng đánh vào khoảng trống." },
+        { "speaker": "Kairi", "emotion": "playful", "text": "Cộng thêm cả cánh phải sẵn sàng dứt điểm nữa. Xem cặp phụ công của các bạn chia nhau giữ lưới kiểu gì!" },
+        { "speaker": "Rin", "emotion": "tense", "text": "Vừa đánh nhanh giữa lưới vừa chồng biên chéo ngay sát phía sau... Nếu tớ theo Kairi thì Haru sẽ lọt khe, còn đuổi theo Haru thì hở giữa!" },
+        { "speaker": "Kuroe", "emotion": "analytical", "text": "Đừng tự ôm cả hai mũi tấn công một mình. Nguyên tắc đơn giản: người đứng gần khu vực bóng nhất khóa mũi chạy đầu tiên, người còn lại bọc lót tầng hai." },
+        { "speaker": "Mio", "emotion": "observant", "text": "Và thể lực của các bạn cũng đã hao đi một phần từ trận sáng. Đừng cố chạy đua theo tốc độ của Kaze ngay từ những điểm đầu tiên, giữ nhịp chắc để đọc bài của họ trước." }
+      ],
+      "postWinDialogue": [
+        { "speaker": "Rina", "emotion": "surprised", "text": "Bị dẫn ba điểm đầu vì bài đánh chồng hai tầng mà nửa sau ván một họ đã kịp phân chia lại khu vực kèm người rồi sao?" },
+        { "speaker": "Kuroe", "emotion": "exhaling", "text": "Tốc độ chạy chéo của Haru và Kairi nhanh hơn hẳn lần trước. Nếu không giữ cái đầu lạnh mà cứ đuổi theo bóng là thua chắc ván này." }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Rina", "emotion": "calm", "text": "Hai phụ công bên bạn cùng lúc lao theo Kairi ở tầng một nên bỏ hở hoàn toàn cho Haru đánh không cần chắn ở tầng hai. Phải tin đồng đội giữ nửa sân còn lại." }
+      ]
+    },
+    {
+      "matchId": "ch5_m4",
+      "episodeLabel": "5-4",
+      "title": "Đọc Nhịp Của Rina",
+      "opponentClub": "kaze",
+      "opponentDisplay": "CLB Kaze (Rina & Kairi - Ván 2)",
+      "difficulty": "hard",
+      "scene": "regional_arena",
+      "preDialogue": [
+        { "speaker": "Rina", "emotion": "focused", "text": "Ván hai! Khi Kaze đẩy nhịp nhanh mà bị kèm sát, tụi mình vẫn còn phương án chuyền hai tự xử lý hoặc đẩy bóng nhẹ qua chắn." },
+        { "speaker": "Kairi", "emotion": "smirk", "text": "Lần này tới lượt mình làm mồi nhử để Rina tự đẩy bóng lừa hàng chắn đấy." },
+        {
+          "speaker": "Aoi",
+          "emotion": "alert",
+          "ifFlag": "co_doc_vai_bo_nho",
+          "text": "Chị Rin, chú ý cái liếc mắt và độ khuỵu gối của Rina nhé! Hễ cô ấy hơi chùng vai trái mà không nhảy lên hẳn là sắp đẩy Bỏ Nhỏ ra sau tay chắn đấy!"
+        },
+        {
+          "speaker": "Rin",
+          "emotion": "focused",
+          "ifFlag": "co_nhu_chan_doi",
+          "text": "Kuroe, ván này nếu không kịp khép kín hai tầng thì cứ dùng Nhu Chắn chạm nhẹ bóng của Haru, để Aoi phản công lại ngay!"
+        },
+        { "speaker": "Hana", "emotion": "steady", "text": "Kaze đang bắt đầu nóng vội vì thấy bài đánh chồng chưa tạo được cách biệt lớn. Đây là cơ hội để tụi mình ép ngược lại." }
+      ],
+      "postWinDialogue": [
+        { "speaker": "Rina", "emotion": "frustrated", "text": "Pha đẩy bóng hai của mình bị cô libero Aoi lao lên đỡ gọn ngay sát vạch ba mét... Không giấu nổi họ cái gì nữa hả?!" },
+        { "speaker": "Kairi", "emotion": "panting", "text": "Mà mỗi lần Haru đập bóng đi, hai tay chắn của Rin và Kuroe vẫn kịp chạm nhẹ làm bóng chậm hẳn lại..." },
+        { "speaker": "Aoi", "emotion": "smile", "text": "Bài tập Nhu Chắn và đọc Bỏ Nhỏ suốt trại thu phát huy tác dụng hết rồi!" }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Rina", "emotion": "grin", "text": "Các bạn bị hút vào tốc độ của hai chủ công nên quên mất chuyền hai cũng có thể tự bỏ bóng ở chạm thứ hai. Hàng sau cần một người cảnh giác khu vực sát lưới." }
+      ]
+    },
+    {
+      "matchId": "ch5_m5",
+      "episodeLabel": "5-5",
+      "title": "Chiến Thắng Tại Tứ Kết",
+      "opponentClub": "kaze",
+      "opponentDisplay": "CLB Kaze Toàn Lực (Loạt Điểm Cuối Tứ Kết)",
+      "difficulty": "hard",
+      "scene": "regional_arena",
+      "preDialogue": [
+        { "speaker": "Haru", "emotion": "determined", "text": "Tỉ số ván hai đang 22-22 rồi! Kaze không thể thua ngay Tứ kết nhánh thế này được. Rina, cứ đẩy hết những quả nhanh nhất cho mình!" },
+        { "speaker": "Rina", "emotion": "focused", "text": "Biết rồi! Bọn mình đã tập tới kiệt sức cho giải đấu này rồi mà!" },
+        { "speaker": "Mio", "emotion": "calm", "text": "Bên kia đang đánh bằng tất cả ý chí còn lại. Tụi mình cũng không được phép chùn chân ở ba điểm cuối này." },
+        { "speaker": "Hana", "emotion": "steady", "text": "Kiên nhẫn giữ hàng thủ vững trước, khi có cơ hội phản công thì dứt điểm dứt khoát vào góc hở bên phải của Kaze." }
+      ],
+      "postWinDialogue": [
+        { "speaker": "Haru", "emotion": "panting_smile", "text": "25-23... Thua lại Hinatazaka lần nữa rồi, nhưng lần này tụi mình đã tung ra được hết những gì tập suốt hai tháng qua." },
+        { "speaker": "Rina", "emotion": "wiping_sweat", "text": "Chúc mừng vào Bán kết nhánh. Ở vòng tới nếu gặp Shirayuki hoặc Seiran, nhớ giữ chắc nhịp độ như cuối trận này nhé." },
+        { "speaker": "Kairi", "emotion": "wave", "text": "Bọn mình sẽ ngồi lại khán đài xem trận tiếp theo của các bạn đấy!" },
+        { "speaker": "Rin", "emotion": "exhaling", "text": "Thắng hai trận trong một ngày rồi... Chân hơi căng nhưng vẫn ổn. Mai được nghỉ một ngày trước Bán kết và Chung kết nhánh đúng không?" },
+        { "speaker": "Kuroe", "emotion": "nod", "text": "Ừ. Nghỉ một ngày rồi ngày kia đánh hai trận cuối cùng của vòng loại. Về ngâm nước đá giãn cơ ngay tối nay đi." }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Haru", "emotion": "serious", "text": "Ở những điểm cuối cùng của trận đấu thứ hai trong ngày, thể lực giảm làm bước chạy khép chắn chậm đi nửa giây. Hãy sử dụng hội ý đúng lúc để lấy lại nhịp thở." }
+      ]
+    },
+    {
+      "matchId": "ch5_m6",
+      "episodeLabel": "5-6",
+      "title": "Bán Kết Chạm Trán Shirayuki",
+      "opponentClub": "shirayuki",
+      "opponentDisplay": "CLB Shirayuki (Sayaka & Sena - Bán Kết Nhánh)",
+      "difficulty": "hard",
+      "scene": "regional_arena",
+      "preDialogue": [
+        { "speaker": "Sayaka", "emotion": "calm", "text": "Chào Hinatazaka. Hai ngày nghỉ trôi qua nhanh thật đấy. Đúng như tụi mình dự đoán, hai đội lại gặp nhau ở Bán kết nhánh tranh vé Khu Vực." },
+        { "speaker": "Sena", "emotion": "serious", "text": "Từ sau trận giao hữu tháng trước, Shirayuki đã điều chỉnh lại toàn bộ vị trí bọc lót sau lưng hàng chắn. Lần này bài Bỏ Nhỏ của các bạn sẽ không dễ ăn điểm như trước nữa đâu." },
+        { "speaker": "Yumi", "emotion": "focused", "text": "Cả mình và Reika đều được giao nhiệm vụ đứng sát khu vực ba mét mỗi khi các bạn chuẩn bị tấn công." },
+        { "speaker": "Hana", "emotion": "tense", "text": "Quả nhiên họ bịt hết đường Bỏ Nhỏ rồi... Giờ cả hàng chắn cao lẫn khoảng trống sau lưng chắn đều có người chờ sẵn." },
+        { "speaker": "Mio", "emotion": "steady", "text": "Đừng quên đội mình không còn như tháng trước nữa. Hôm nay có cả Rin và Kuroe giữ nhịp Nhu Chắn, còn Nana sẵn sàng phát động tấn công từ tuyến hai." },
+        { "speaker": "Kuroe", "emotion": "analytical", "text": "Nếu Yumi bước lên sát vạch ba mét để bắt Bỏ Nhỏ, nửa cuối sân bên cánh phải của Shirayuki sẽ mỏng đi. Hana, đánh sâu ra góc cuối sân hoặc Tá Thủ Xuất Biên." }
+      ],
+      "postWinDialogue": [
+        { "speaker": "Sayaka", "emotion": "impressed", "text": "Vừa thấy Yumi dâng lên một bước là họ lập tức chuyển sang đánh sâu ra góc cuối hoặc đánh chạm mép tay chắn bay ra ngoài... Khả năng quan sát của Hana tiến bộ nhanh quá." },
+        { "speaker": "Sena", "emotion": "panting", "text": "Thậm chí lúc mình đánh bóng xuống, hai phụ công bên họ cũng giữ Nhu Chắn khiến hàng công của Shirayuki mất hoàn toàn nhịp dứt điểm một chạm." }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Sayaka", "emotion": "calm", "text": "Khi thấy hàng sau đối thủ đã dâng lên đề phòng Bỏ Nhỏ mà bạn vẫn cố gõ nhẹ qua đầu tay chắn, chẳng khác nào tự dâng bóng cho họ tổ chức phản công miễn phí." }
+      ]
+    },
+    {
+      "matchId": "ch5_m7",
+      "episodeLabel": "5-7",
+      "title": "Lời Cổ Vũ Từ Đối Thủ Cũ",
+      "opponentClub": "shirayuki",
+      "opponentDisplay": "CLB Shirayuki Toàn Đội (Ván Quyết Định Bán Kết)",
+      "difficulty": "hard",
+      "scene": "regional_arena",
+      "preDialogue": [
+        { "speaker": "Reika", "emotion": "determined", "text": "Ván cuối cùng rồi, Shirayuki! Dù thế nào cũng phải giữ vững hàng chắn tới điểm cuối!" },
+        { "speaker": "Sena", "emotion": "focused", "text": "Chặn được một quả lúc này là lấy lại được thế trận ngay. Đừng lùi bước, Sayaka!" },
+        { "speaker": "Hana", "emotion": "steady", "text": "Áp lực từ hàng chắn của Shirayuki lúc họ dồn hết tinh thần đúng là ngạt thở thật... Nhưng chân tớ vẫn còn bật cao được." },
+        { "speaker": "Mio", "emotion": "focused", "text": "Cẩn thận mép lưới, Rin! Đừng để chạm lưới khi nhảy chắn sát quá." },
+        { "speaker": "Aoi", "emotion": "ready", "text": "Phía sau em che hết góc chéo rồi, cứ thoải mái chắn đi mọi người!" }
+      ],
+      "postWinDialogue": [
+        { "speaker": "Sayaka", "emotion": "gentle_smile", "text": "Thua tâm phục khẩu phục rồi. Lần này Hinatazaka thắng không phải bằng may mắn hay một mẹo nhỏ, mà bằng cả đội hình đồng đều ở mọi vị trí." },
+        { "speaker": "Sena", "emotion": "nod", "text": "Tụi mình phải dừng bước ở Bán kết nhánh, nhưng nhìn thấy các bạn tiến bộ như thế này, mình thật sự muốn thấy Hinatazaka đánh bại Seiran ở trận Chung kết chiều nay." },
+        { "speaker": "Yumi", "emotion": "warm", "text": "Bên nhánh kia Seiran thắng 2-0 rất nhanh nên họ nghỉ nhiều hơn các bạn hơn một tiếng đấy. Tranh thủ ăn nhẹ và thả lỏng cơ đi nhé." },
+        { "speaker": "Hana", "emotion": "grateful", "text": "Cảm ơn Shirayuki rất nhiều. Tụi mình sẽ giữ lấy tấm vé này tới cùng!" }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Sena", "emotion": "calm", "text": "Trong những pha giằng co với hàng chắn cao, đừng cố đẩy bóng quá sát mép lưới cho chuyền hai vì rất dễ bị tay chắn bên mình với sang gõ xuống ngay." }
+      ]
+    },
+    {
+      "matchId": "ch5_m8",
+      "episodeLabel": "5-8",
+      "title": "Bàn Chiến Thuật Trước Giờ Chung Kết",
+      "opponentClub": "hina_intrasquad",
+      "opponentDisplay": "Giả Lập Chiến Thuật Phá Chắn (Nana & Kuroe)",
+      "difficulty": "normal",
+      "scene": "clubroom",
+      "preDialogue": [
+        { "speaker": "Kuroe", "emotion": "serious", "text": "Chỉ còn hai tiếng nữa là đánh Chung kết nhánh tranh vé Giải Khu Vực với Seiran. Trong thời gian nghỉ, mình vừa xem lại đoạn ghi hình trận bán kết lúc sáng của Seiran." },
+        { "speaker": "Mio", "emotion": "anxious", "text": "Ayaka và Kurosawa có đổi lối đánh không?" },
+        { "speaker": "Kuroe", "emotion": "analytical", "text": "Không những không đổi mà còn cực đoan hơn nữa. Họ chuẩn bị sẵn sơ đồ khóa chết bốn góc đánh hàng trước quen thuộc của Hana: chéo dài, chéo ngắn, dọc biên và đánh chồng sát lưới." },
+        { "speaker": "Hana", "emotion": "frowning", "text": "Tức là cứ hễ tớ nhảy lên ở hàng trước thì bất kể đánh hướng nào cũng đụng phải hai tay chắn hoặc người đứng chờ sẵn ở dưới?" },
+        { "speaker": "Nana", "emotion": "thinking", "text": "Vậy còn khi chị Hana lùi về hàng sau thì sao ạ? Nếu họ dồn toàn bộ hàng chắn khóa sát vạch ba mét phía trên lưới..." },
+        { "speaker": "Mio", "emotion": "realizing", "text": "Khoan đã... Nếu mình đẩy một đường chuyền hơi lùi ra sau vạch ba mét một chút, để Hana chạy đà từ giữa sân lao lên đập bóng từ hàng sau — lối đánh Hậu Trung Công!" },
+        { "speaker": "Rin", "emotion": "curious", "text": "Đánh từ sau vạch ba mét xuyên giữa lưới á? Nhưng nếu bị lộ thì hàng chắn Seiran vẫn khép vào giữa kịp chứ?" },
+        { "speaker": "Mio", "emotion": "focused", "text": "Vì vậy cậu phải nhảy nhử Hư Công ngay trước mặt tớ! Lúc hàng chắn Seiran vừa khựng lại nhìn Rin và Kuroe ở hai biên, Hana từ hàng sau mới bật lên đánh vọt qua." },
+        { "speaker": "Hana", "emotion": "determined", "text": "Ra sân khởi động tập thử ngay mười quả phối hợp này trước giờ thi đấu đi. Không thử trước thì vào trận không kịp ăn ý đâu!" }
+      ],
+      "postWinDialogue": [
+        { "speaker": "Hana", "emotion": "panting", "text": "Cảm giác bay từ sau vạch ba mét lên nhìn xuống toàn bộ nửa sân đối thủ khác hẳn khi đứng sát lưới... Tầm nhìn rộng hơn hẳn!" },
+        { "speaker": "Nana", "emotion": "excited", "text": "Em cũng tập luôn phương án đứng hàng trước hỗ trợ chuyền hai khi chị Mio lùi sau hoặc ngược lại để làm rối sơ đồ đọc vị của Ayaka!" },
+        { "speaker": "Kuroe", "emotion": "nod", "text": "Tạm ổn rồi. Giữ kín bài này trong ván một, chỉ tung ra khi Seiran thật sự khóa chặt hàng trước." }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Mio", "emotion": "analytical", "text": "Nếu chuyền Hậu Trung Công quá sát lưới, Hana sẽ bị chạm chân vạch ba mét hoặc đụng thẳng vào tay chắn giữa. Điểm rơi bóng đẹp nhất là cách lưới một mét rưỡi." }
+      ]
+    },
+    {
+      "matchId": "ch5_m9",
+      "episodeLabel": "5-9",
+      "title": "Lưới Kín Không Khe Hở",
+      "opponentClub": "seiran",
+      "opponentDisplay": "CLB Seiran (Ayaka & Kurosawa - Chung Kết Nhánh Ván 1)",
+      "difficulty": "hard",
+      "scene": "regional_arena",
+      "preDialogue": [
+        { "speaker": "Ayaka", "emotion": "confident", "text": "Chào mừng tới trận Chung kết nhánh. Hai tháng trước các bạn bất ngờ đổi nhịp đánh bại được tụi mình ở Giải Liên trường. Nhưng lần này Seiran đã dành toàn bộ thời gian để nghiên cứu cả hai lối đánh cũ lẫn mới của Hinatazaka." },
+        { "speaker": "Kurosawa", "emotion": "sharp", "text": "Từ các bước chạy Lam Tốc của Mio, động tác Bỏ Nhỏ của Hana cho tới bài Nhu Chắn của Rin và Kuroe — tất cả đã được đưa vào mô hình phòng ngự." },
+        { "speaker": "Hana", "emotion": "tense", "text": "Họ bắt đầu rồi... Cả đường chéo lẫn dọc biên của tớ đều bị kẹp chặt giữa hai tay chắn và hai người hàng sau đứng sẵn!" },
+        { "speaker": "Mio", "emotion": "sweat", "text": "Ngay cả khi mình đẩy nhanh sang cánh phải cho Kuroe, phụ công bên Seiran vẫn di chuyển trước nửa nhịp như đọc sẵn kịch bản..." },
+        { "speaker": "Rin", "emotion": "biting_lip", "text": "Thật sự ngột ngạt... Cứ như đâm đầu vào một cái lưới giăng sẵn không có một khe hở nào vậy." },
+        { "speaker": "Aoi", "emotion": "focused", "text": "Cố giữ tỉ số đừng để trôi quá xa ở ván một! Em sẽ đỡ hết mọi quả phản công của Kurosawa để chờ thời cơ!" }
+      ],
+      "postWinDialogue": [
+        { "speaker": "Ayaka", "emotion": "surprised", "text": "Bị dẫn tới năm điểm mà vẫn lỳ lợm bám đuổi ở cuối ván một bằng những pha cứu bóng của hàng sau... Tinh thần của Hinatazaka đúng là phiền phức." },
+        { "speaker": "Hana", "emotion": "panting", "text": "Nhưng nếu cứ tiếp tục bị khóa góc thế này sang ván hai thì tụi mình không trụ nổi đâu... Đã tới lúc dùng bài tập lúc trưa rồi, Mio!" }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Ayaka", "emotion": "calm", "text": "18-25. Khi toàn bộ các mũi tấn công hàng trước bị phong tỏa bằng chắn đôi kỷ luật, việc cố đập mạnh vào khe hẹp chỉ khiến tỷ lệ lỗi tự đánh hỏng tăng vọt." },
+        { "speaker": "Kuroe", "emotion": "firm", "text": "Ván một mất rồi, nhưng thông số hàng trước của tụi mình cũng đã hút hết sự chú ý của Seiran lên sát lưới. Ván hai bắt đầu tung Hậu Trung Công!" }
+      ]
+    },
+    {
+      "matchId": "ch5_m10",
+      "episodeLabel": "5-10",
+      "title": "Ý Tưởng Sau Vạch Ba Mét",
+      "opponentClub": "seiran",
+      "opponentDisplay": "CLB Seiran (Ayaka & Kurosawa - Ván 2 Mở Đầu)",
+      "difficulty": "hard",
+      "scene": "regional_arena",
+      "preDialogue": [
+        { "speaker": "Kurosawa", "emotion": "analytical", "text": "Hana quay xuống hàng sau rồi, Ayaka. Trong ba lượt xoay vòng tiếp theo, sức tấn công biên của họ sẽ giảm mạnh — đây là lúc bứt lên kết thúc trận đấu." },
+        { "speaker": "Mio", "emotion": "whisper", "text": "(Gọi nhỏ lúc đứng nhận phát bóng) Hana, nhớ điểm rơi cách lưới một mét rưỡi nhé. Rin và Kuroe chạy đà hết lực ở hai cánh hàng trước để kéo phụ công Seiran dạt ra." },
+        { "speaker": "Hana", "emotion": "focused", "text": "Biết rồi. Ngay khi bước một của Aoi lên tay cậu, tớ sẽ xuất phát từ sát vạch cuối." },
+        { "speaker": "Ayaka", "emotion": "observant", "text": "Bước một đẹp. Mio sắp đẩy ra biên phải cho Kuroe... Khoan đã, sao bóng không bay ra biên?!" },
+        { "speaker": "Rin", "emotion": "grin", "text": "Hư Công thành công rồi! Cả hai phụ công bên Seiran đều nhảy theo tụi mình ra biên!" },
+        { "speaker": "Hana", "emotion": "focused", "text": "Phía trước hoàn toàn trống trải... Giữa lưới không có lấy một bàn tay chắn!" }
+      ],
+      "postWinDialogue": [
+        { "speaker": "Ayaka", "emotion": "shocked", "text": "Tấn công Hậu Trung Công từ sau vạch ba mét xuyên thẳng vào giữa lưới?! Sổ tay ghi chép của mình chưa từng có dữ liệu Hana đánh hàng sau ở nhịp nhanh thế này!" },
+        { "speaker": "Kurosawa", "emotion": "tense", "text": "Cú đánh từ phía sau đó khiến hàng thủ lùi sâu của chúng tôi không kịp nhìn góc vai của cô ấy vì bị chính đồng đội hàng trước che khuất tầm nhìn." },
+        { "speaker": "Nana", "emotion": "excited", "text": "Thấy hàng chắn Seiran đứng hình hết luôn kìa! Đúng lúc tụi mình tung đòn bất ngờ nhất!" }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Ayaka", "emotion": "analytical", "text": "Ý tưởng Hậu Trung Công rất hay nhưng người đánh từ hàng sau giậm nhảy hơi dẫm vạch ba mét hoặc bóng chuyền hơi thấp nên dễ rúc lưới." }
+      ]
+    },
+    {
+      "matchId": "ch5_m11",
+      "episodeLabel": "5-11",
+      "title": "Xoay Chuyển Thế Trận",
+      "opponentClub": "seiran",
+      "opponentDisplay": "CLB Seiran (Ván 2 Chốt Hạ)",
+      "difficulty": "hard",
+      "scene": "regional_arena",
+      "preDialogue": [
+        { "speaker": "Kurosawa", "emotion": "serious", "text": "Đừng hoảng loạn, Ayaka! Kể cả họ có thêm mũi đánh hàng sau, chỉ cần phụ công giữa của chúng ta đứng lùi lại nửa nhịp giữ trục trung tâm là khóa được ngay." },
+        { "speaker": "Ayaka", "emotion": "focused", "text": "Hiểu rồi! Giữ một người khóa giữa chờ Hậu Trung Công!" },
+        { "speaker": "Kuroe", "emotion": "calm", "text": "Họ buộc phải giữ phụ công đứng im ở giữa rồi kìa, Mio. Nghĩa là hai cánh hàng trước vừa được giải phóng khỏi chắn đôi!" },
+        { "speaker": "Mio", "emotion": "determined", "text": "Đúng như tính toán! Khi họ co vào giữa thì đánh biên, khi họ dạt ra biên thì đánh Hậu Trung Công." },
+        { "speaker": "Nana", "emotion": "ready", "text": "Chị Mio, nếu họ bắt đầu theo kèm cả hai, em sẽ vào sân luân phiên chuyền hai từ vị trí số 1 để đảo hẳn nhịp độ!" }
+      ],
+      "postWinDialogue": [
+        { "speaker": "Ayaka", "emotion": "breathless", "text": "Thua ngược ván hai 25-21... Toàn bộ bảng tính xác suất của Seiran bị đảo lộn vì giờ Hinatazaka có tận bốn điểm phát động tấn công cả hàng trước lẫn hàng sau." },
+        { "speaker": "Kurosawa", "emotion": "clenched_fist", "text": "Không sao. Vẫn còn ván ba quyết định. Với sự kỷ luật của mình, Seiran vẫn có thể điều chỉnh lại kịp trong mười lăm điểm cuối." },
+        { "speaker": "Hana", "emotion": "panting_smile", "text": "Hòa 1-1 rồi! Chỉ còn một ván cuối cùng để chạm tay vào tấm vé Giải Khu Vực!" }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Kurosawa", "emotion": "calm", "text": "Khi Seiran đã rút phụ công về canh giữa, các bạn lại tiếp tục cố đánh Hậu Trung Công xuyên vào hai tay chắn thay vì chuyển bóng ra hai biên đang hoàn toàn trống." }
+      ]
+    },
+    {
+      "matchId": "ch5_m12",
+      "episodeLabel": "5-12",
+      "title": "Tấm Vé Giải Khu Vực",
+      "opponentClub": "seiran",
+      "opponentDisplay": "CLB Seiran Toàn Lực (Chung Kết Nhánh Ván 3)",
+      "difficulty": "hard",
+      "scene": "regional_arena",
+      "preDialogue": [
+        { "speaker": "Ayaka", "emotion": "determined", "text": "Ván ba mười lăm điểm. Đã tới đây rồi thì không còn chỗ cho lý thuyết suông nữa — ai giữ được độ chính xác cao hơn trong mười phút tới sẽ đi tiếp." },
+        { "speaker": "Kurosawa", "emotion": "focused", "text": "Tôi sẽ không nhường bất kỳ đường bóng nào ở biên trái đâu, Hana." },
+        { "speaker": "Hana", "emotion": "steady", "text": "Tớ cũng vậy. Mọi nỗ lực từ buổi sáng lau sàn đầu hè cho tới năm đêm trại thu đều vì trận này." },
+        { "speaker": "Aoi", "emotion": "determined", "text": "Bước một đầu tiên chắc chắn vào nhé mọi người!" },
+        { "speaker": "Rin", "emotion": "ready", "text": "Sẵn sàng nhảy chắn tới điểm cuối cùng!" }
+      ],
+      "choice": {
+        "choiceKey": "ch5_m12_vu_khi_ve_khu_vuc",
+        "prompt": "Tỉ số ván ba đang 13-13 căng như dây đàn. Seiran dồn toàn bộ sự tập trung đoán hướng bóng tiếp theo của Hinatazaka:",
+        "options": [
+          {
+            "optionId": "chon_hau_trung_cong",
+            "label": "Tung biến thể Hậu Trung Công hoàn chỉnh: Rin và Kuroe nhảy nhử kép trên lưới, Hana bay từ sau vạch ba mét kết liễu!",
+            "replyLine": { "speaker": "Hana", "emotion": "focused", "text": "Hai phụ công kéo hết chắn lên lưới rồi... Khoảng trống giữa sân hoàn toàn là của tụi mình!" },
+            "rewards": { "bondPair": "hana_mio", "bondExp": 70, "coins": 380 },
+            "setsFlag": "co_hau_trung_cong"
+          },
+          {
+            "optionId": "chon_song_chuyen_hai",
+            "label": "Đưa Nana vào sân đánh đội hình hai chuyền hai cùng Mio, đảo vị trí đánh lừa hoàn toàn hệ thống đọc của Ayaka!",
+            "replyLine": { "speaker": "Nana", "emotion": "determined", "text": "Em và chị Mio đứng hai bên sân! Lần này đố Seiran đoán được ai là người chuyền cuối cùng!" },
+            "rewards": { "bondPair": "nana_hana", "bondExp": 70, "exp": 380 },
+            "setsFlag": "co_song_chuyen_hai"
+          }
+        ]
+      },
+      "postWinDialogue": [
+        { "speaker": "Ayaka", "emotion": "exhaling", "text": "15-13... Bóng chạm sàn rồi. Thua ở điểm quyết định mà không tìm thấy lỗi hệ thống nào để trách — đơn giản là Hinatazaka hôm nay biến hóa hơn tụi mình." },
+        { "speaker": "Kurosawa", "emotion": "bow_respect", "text": "Chúc mừng giành tấm vé đại diện cụm tiến vào Giải Vô Địch Khu Vực. Các bạn thắng hoàn toàn thuyết phục." },
+        { "speaker": "Ayaka", "emotion": "small_smile", "text": "À... Nếu vào giải Khu Vực gặp mấy đội tầm vóc như Hoshizora hay Kurogane toàn lực, nhớ đừng để lộ thói quen mới quá sớm. Tụi mình sẽ gửi băng tổng hợp các đối thủ bảng kia cho các bạn tham khảo nếu cần." },
+        { "speaker": "Kuroe", "emotion": "grateful", "text": "Thật sao? Cảm ơn sự hỗ trợ của Seiran rất nhiều." },
+        { "speaker": "Aoi", "emotion": "crying_happy", "text": "Tụi mình... làm được thật rồi! Vé vào Giải Vô Địch Khu Vực nằm trong tay Hinatazaka rồi mọi người ơi!" },
+        { "speaker": "Nana", "emotion": "hugging_aoi", "text": "Hồi đầu hè em còn chưa dám nghĩ đội mình qua nổi vòng cụm nữa chứ..." },
+        { "speaker": "Mio", "emotion": "teary_smile", "text": "Cảm ơn cả đội. Nhưng tới Đấu trường Khu Vực rồi, đối thủ không chỉ có Kurogane mà còn có CLB Hoshizora — đội sở hữu những cá nhân nhảy cao nhất khu vực." },
+        { "speaker": "Hana", "emotion": "calm_determined", "text": "Kệ đi, từng bước một thôi. Tối nay cả đội ăn một bữa thật no, rồi ngày mai bắt đầu chuẩn bị cho Giải Vô Địch Khu Vực!" }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Kurosawa", "emotion": "calm", "text": "Khi ván ba chỉ có mười lăm điểm mà bị Seiran kéo vào thế phòng thủ thụ động, các bạn cần dám dùng cả tấn công hàng sau lẫn đánh chạm tay chắn để phá vỡ nhịp đọc vị của chúng tôi." }
+      ]
+    }
+  ]
+}

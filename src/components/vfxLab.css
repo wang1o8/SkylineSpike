@@ -1,0 +1,213 @@
+.fxlab {
+  --line: #35425c;
+  --accent: #8cf1ce;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  background: #10182b;
+  color: #f4f8ff;
+  font:
+    600 13px var(--font-sans, Arial),
+    sans-serif;
+  overflow: hidden;
+  container-type: inline-size;
+}
+.fxlab nav,
+.fxlab header,
+.fxlab footer,
+.fxhead {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.fxlab nav {
+  overflow: auto;
+  padding: 10px 15px;
+  border-bottom: 1px solid var(--line);
+  background: #19233b;
+}
+.fxlab button,
+.fxlab select {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 12px;
+  color: #dee7f9;
+  background: #1a2842;
+  cursor: pointer;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 750;
+}
+.fxlab nav button {
+  flex: 1;
+}
+.fxlab button:hover {
+  border-color: #89cce9;
+  background: #2d4165;
+}
+.fxlab button[aria-pressed='true'],
+.fxlab .fxplay {
+  color: #071b21;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.fxgrid {
+  display: grid;
+  grid-template-columns: clamp(180px, 22%, 286px) minmax(0, 1fr);
+  min-height: 0;
+  flex: 1;
+}
+.fxlab aside,
+.fxlab article {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.fxlab aside {
+  border-right: 1px solid var(--line);
+}
+.fxhead {
+  padding: 18px 16px;
+  justify-content: space-between;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.fxhead span {
+  color: var(--accent);
+}
+.fxlist {
+  overflow: auto;
+  padding: 0 9px 8px;
+  scrollbar-width: thin;
+  scrollbar-color: #43547a transparent;
+}
+.fxlist button {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-align: left;
+  width: 100%;
+  background: transparent;
+  border-color: transparent;
+  white-space: normal;
+}
+.fxlist button b {
+  font: 600 11px monospace;
+  opacity: 0.75;
+}
+.fxlist small {
+  display: block;
+  font-size: 10px;
+  opacity: 0.69;
+  letter-spacing: 0.5px;
+  margin-top: 2px;
+}
+.fxlist button[aria-pressed='true'] {
+  background: #1d4147;
+  color: #a6ffe1;
+  border-color: #407570;
+}
+.fxlab article {
+  padding: 0 18px;
+}
+.fxlab header {
+  padding: 14px 0;
+}
+.fxlab header div {
+  margin-right: auto;
+}
+.fxlab header small {
+  color: var(--accent);
+  letter-spacing: 1.7px;
+  font-size: 10px;
+}
+.fxlab h2 {
+  font-size: clamp(15px, 2cqw, 26px);
+  font-weight: 900;
+  line-height: 1.22;
+  margin: 4px 0 0;
+}
+.fxstage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-height: 0;
+  background: #090f20;
+  overflow: hidden;
+  border-radius: 9px 9px 0 0;
+}
+.fxstage canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.fxprogress {
+  height: 4px;
+  background: #36465d;
+}
+.fxprogress div {
+  height: 100%;
+}
+.fxlab footer {
+  padding: 12px 0;
+  overflow: auto;
+}
+.fxlab output {
+  margin-left: auto;
+  font: 600 12px monospace;
+  white-space: nowrap;
+  color: #c3cedc;
+}
+@container (max-width:830px) {
+  .fxlab button,
+  .fxlab select {
+    padding: 5px 7px;
+    font-size: 11px;
+  }
+  .fxlab header,
+  .fxlab footer,
+  .fxlab nav {
+    padding: 5px 0;
+  }
+  .fxlab article {
+    padding: 0 6px;
+  }
+  .fxlab header small,
+  .fxlab output {
+    display: none;
+  }
+  .fxgrid {
+    grid-template-columns: 150px minmax(0, 1fr);
+  }
+}
+@container (max-width:590px) {
+  .fxgrid {
+    display: flex;
+    flex-direction: column;
+  }
+  .fxhead,
+  .fxlist small {
+    display: none;
+  }
+  .fxlist {
+    display: flex;
+    min-height: 44px;
+    padding: 4px;
+  }
+  .fxlab aside {
+    flex-shrink: 0;
+  }
+  .fxlist button {
+    white-space: nowrap;
+    width: auto;
+  }
+  .fxlab article {
+    flex: 1;
+  }
+  .fxlab header select {
+    max-width: 84px;
+  }
+}

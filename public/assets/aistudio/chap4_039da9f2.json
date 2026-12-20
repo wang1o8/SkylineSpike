@@ -1,0 +1,357 @@
+{
+  "chapterId": "ch4",
+  "chapterNumber": 4,
+  "title": "CH.04 — Trại Huấn Luyện Sân Đêm",
+  "theme": "Chuyển trọng tâm sang tuyến hai và hàng phòng ngự: rèn bước một của Aoi, vai trò chuyền cứu bóng của Nana, Nhu Chắn Đôi của Rin và Kuroe dưới áp lực thể lực trại thu.",
+  "unlockCondition": "Thắng trận ch3_m12 (Hoàn thành Chương 3)",
+  "episodes": [
+    {
+      "matchId": "ch4_m1",
+      "episodeLabel": "4-1",
+      "title": "Kiểm Tra Nền Tảng",
+      "opponentClub": "aoba",
+      "opponentDisplay": "CLB Aoba (Toma & Mei - Ngày 1 Trại Thu)",
+      "difficulty": "normal",
+      "scene": "gym_morning",
+      "preDialogue": [
+        { "speaker": "Kuroe", "emotion": "calm", "text": "Sáng đầu tiên của đợt tập huấn năm ngày trước vòng loại Khu Vực. Hôm nay đội mình chưa đánh phối hợp tấn công nhiều, chỉ tập trung vào một con số: tỷ lệ đỡ bước một chuẩn đạt từ bảy mươi lăm phần trăm trở lên." },
+        { "speaker": "Rin", "emotion": "stretching", "text": "Mới sáu rưỡi sáng mà gió thu đã lạnh rồi... Mà sao lần này cậu tự nguyện đứng ra lên giáo án luôn thế Kuroe?" },
+        { "speaker": "Kuroe", "emotion": "serious", "text": "Trận chung kết với Kurogane tuần trước cho thấy một sự thật rõ ràng: khi Hana và Mio mệt, tuyến sau của tụi mình không đủ sức gánh bóng nặng." },
+        { "speaker": "Aoi", "emotion": "determined", "text": "Em cũng thấy thế. Nên đợt trại thu này em tự xin tăng gấp đôi thời gian nhận phát bóng xoáy nặng." },
+        { "speaker": "Toma", "emotion": "grin", "text": "Chào buổi sáng Hinatazaka! Nghe thầy cố vấn hai trường hẹn nhau lập trại tập chung là Aoba vác túi qua sớm nhất luôn đây." },
+        { "speaker": "Mei", "emotion": "polite", "text": "Trong năm ngày này, bọn mình cũng muốn rèn độ ổn định khi đổi người phát bóng. Toma, nhắm thẳng vào vị trí số 5 và số 6 bên đó đi." },
+        { "speaker": "Toma", "emotion": "focused", "text": "Nói trước nhé, hôm nay mình mới chỉnh lại điểm tiếp xúc lòng bàn tay nên bóng sẽ cắm xuống vạch cuối nhanh hơn hồi tháng trước đấy." },
+        { "speaker": "Aoi", "emotion": "ready", "text": "Càng tốt! Cứ phát hết sức sang góc của em đi Toma." },
+        { "speaker": "Nana", "emotion": "tense", "text": "Em đứng chếch sang phải hỗ trợ nếu bóng liếm mép lưới rơi ngắn nhé." },
+        {
+          "speaker": "Hana",
+          "emotion": "steady",
+          "ifFlag": "co_duyen_no_kurogane",
+          "text": "Hẹn tháng sau tái đấu với Kurogane toàn lực rồi. Không chỉnh được bước một ngay từ tuần này thì ra Giải Khu Vực sẽ rất khổ."
+        },
+        {
+          "speaker": "Hana",
+          "emotion": "steady",
+          "ifFlag": "co_phong_thu_ben_bi",
+          "text": "Tụi mình đã hứa không để quả bóng nào rơi khi đồng đội vẫn còn chạy, vậy thì nền tảng đầu tiên phải là bước một chắc chắn."
+        }
+      ],
+      "postWinDialogue": [
+        { "speaker": "Toma", "emotion": "impressed", "text": "Bảy mươi tám phần trăm bóng phát xoáy của mình được đỡ gọn thẳng về đầu lưới... Bạn libero nhỏ người đó lên tay thấy rõ." },
+        { "speaker": "Aoi", "emotion": "blowing_hands", "text": "Học lỏm từ mấy lần đỡ bóng bật chắn của Sora đấy, chứ trước đây gặp bóng xoáy nhanh thế này là cổ tay em vẫn hơi run." },
+        { "speaker": "Mei", "emotion": "nod", "text": "Bước chân di chuyển trước khi bóng qua lưới của Aoi cũng gọn hơn nhiều, không còn nhảy giật mình nữa." },
+        { "speaker": "Kuroe", "emotion": "writing", "text": "Đạt chỉ tiêu buổi sáng. Nghỉ hai mươi phút rồi chuyển sang bài tập xử lý tình huống khi chuyền hai chính bị kéo khỏi lưới." }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Toma", "emotion": "helpful", "text": "Khi thấy người phát bóng lấy đà ngắn lại để giảm lực nhưng giữ độ xoáy, bóng sẽ rớt sớm ngay trước vạch ba mét. Aoi đứng hơi sâu quá nên phải lao người lên vớt bóng." },
+        { "speaker": "Aoi", "emotion": "nod", "text": "Em cứ quen đứng sát vạch cuối từ trận trước... Phải đọc độ dài bước chạy của người phát bóng ngay từ đầu." }
+      ]
+    },
+    {
+      "matchId": "ch4_m2",
+      "episodeLabel": "4-2",
+      "title": "Khi Chuyền Hai Chính Bị Kéo Khỏi Lưới",
+      "opponentClub": "aoba",
+      "opponentDisplay": "CLB Aoba (Hikari & Mei - Tập Tuyến Hai)",
+      "difficulty": "normal",
+      "scene": "clubroom",
+      "preDialogue": [
+        { "speaker": "Mio", "emotion": "serious", "text": "Buổi chiều hôm nay mình đổi sang bài tập mà Nana hay lo nhất: tình huống bóng khó buộc mình phải lao ra đỡ bước một." },
+        { "speaker": "Nana", "emotion": "nervous", "text": "Em... em vẫn hơi run mỗi lần thấy chị Mio hét 'Bước hai!'..." },
+        { "speaker": "Hana", "emotion": "calm", "text": "Sao phải run? Ở vị trí chuyền hai dự bị hay hỗ trợ hàng sau, việc của em là biến quả bóng hỏng thành quả bóng có thể đánh được." },
+        { "speaker": "Nana", "emotion": "hesitant", "text": "Nhưng em hay phân vân không biết nên chuyền nhanh như chị Mio hay đẩy bổng ra biên cho chắc..." },
+        { "speaker": "Mio", "emotion": "gentle", "text": "Nghe kỹ này Nana: đừng cố bắt chước nhịp của chị trong tình huống cứu bóng. Một đường chuyền thật tròn, cao vừa tầm và cách lưới khoảng nửa mét cho chị Hana hoặc Rin — thế là hoàn hảo nhất." },
+        { "speaker": "Kuroe", "emotion": "analytical", "text": "Và quan trọng hơn, khi thấy Mio chạm bóng đầu tiên, em phải lập tức hô lớn tên mình để hai chủ công biết hướng chạy tới nhận bóng." },
+        { "speaker": "Hikari", "emotion": "polite", "text": "(Gõ cửa phòng tập) Ván chiều Aoba sẽ cố tình phát bóng và đánh nhẹ về góc gần để kéo Mio rời vị trí chuyền hai nhé." },
+        { "speaker": "Mei", "emotion": "smile", "text": "Để xem chuyền hai thứ hai của Hinatazaka xoay xở thế nào khi bị dồn vào thế bị động." },
+        { "speaker": "Nana", "emotion": "deep_breath", "text": "Vâng... Em hiểu rồi. Chị Mio cứ yên tâm lao cứu bóng, phần bước hai cứ gọi em!" }
+      ],
+      "postWinDialogue": [
+        { "speaker": "Hikari", "emotion": "applaud", "text": "Pha bóng ở điểm hai mươi đó hay thật đấy! Mio vừa lao sát đường biên dọc cứu bóng lên là bạn số 7 đã đứng sẵn ở vạch ba mét đẩy bóng cực êm ra biên phải cho Kuroe dứt điểm." },
+        { "speaker": "Nana", "emotion": "happy", "text": "Lúc em hô 'Để em!' giọng vẫn hơi lạc đi một chút nhưng chị Hana với Kuroe đều nghe thấy và chạy đà đúng nhịp luôn!" },
+        { "speaker": "Mio", "emotion": "relieved", "text": "Có Nana đứng bọc lót phía sau như vậy, mình đỡ sợ mỗi lần phải đuổi theo bóng văng ra xa lưới hẳn." },
+        { "speaker": "Kuroe", "emotion": "nod", "text": "Hinatazaka bắt đầu có hai điểm phát động tấn công rồi. Tỷ lệ phản công từ bóng xấu tăng lên rõ rệt." }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Mei", "emotion": "calm", "text": "Lúc chuyền hai chính chạm bóng đầu tiên, hai chủ công bên bạn vẫn lúng túng không biết chạy đà hướng nào vì người nhận bước hai hô quá nhỏ và muộn." },
+        { "speaker": "Nana", "emotion": "apologetic", "text": "Em sợ mình hô sớm quá sẽ chạm chân với Aoi nên lại chần chừ nửa giây..." }
+      ]
+    },
+    {
+      "matchId": "ch4_m3",
+      "episodeLabel": "4-3",
+      "title": "Nhìn Vai Không Nhìn Bóng",
+      "opponentClub": "kaze",
+      "opponentDisplay": "CLB Kaze (Haru & Kairi - Ngày 2 Trại Thu)",
+      "difficulty": "normal",
+      "scene": "gym_sunset",
+      "preDialogue": [
+        { "speaker": "Kairi", "emotion": "grin", "text": "Ngày thứ hai tới lượt Kaze qua góp vui! Nghe nói hai phụ công của Hinatazaka muốn tập phản xạ nhìn hướng đánh?" },
+        { "speaker": "Rin", "emotion": "focused", "text": "Chào Kairi và Haru. Hôm nay hai tụi tớ cần tốc độ đánh chồng của Kaze để luyện bài tập mới." },
+        { "speaker": "Kuroe", "emotion": "calm", "text": "Thử thách đặt ra cho bản thân tụi mình hôm nay: không nhìn bóng rời tay chuyền hai Rina nữa, chỉ nhìn phần vai và hông của Haru với Kairi trong 0.2 giây trước khi họ vung tay." },
+        { "speaker": "Haru", "emotion": "interested", "text": "Tự tin dữ vậy sao? Nếu Rina đánh lừa bằng động tác giả thì hai cậu tính sao?" },
+        { "speaker": "Kuroe", "emotion": "analytical", "text": "Dù chuyền hai có đánh lừa giỏi thế nào thì người đập bóng vẫn phải xoay vai mở góc để vung tay. Cơ thể không nói dối được." },
+        { "speaker": "Rin", "emotion": "nod", "text": "Vai mở vào trong là đánh chéo, giữ vai song song lưới là đánh dọc biên. Tớ tập trung hết vào vai của Haru đây!" },
+        { "speaker": "Kairi", "emotion": "playful", "text": "Vậy để xem hai cái đầu lạnh của Hinatazaka có bắt kịp tốc độ chạy chéo của bọn mình không nhé!" }
+      ],
+      "postWinDialogue": [
+        { "speaker": "Kairi", "emotion": "surprised", "text": "Cả hiệp đấu mà mình với Haru hầu như không tìm thấy khe hở giữa hai tay chắn của Rin và Kuroe luôn..." },
+        { "speaker": "Haru", "emotion": "panting", "text": "Lúc mình vừa xoay vai định đánh chéo ngắn là thấy bàn tay của Kuroe khép thẳng góc đó rồi. Khó chịu thật." },
+        { "speaker": "Rin", "emotion": "grin", "text": "Quả cuối đó tớ không hề nhảy hớ theo cú nhảy giả của Kairi luôn nha Kuroe!" },
+        { "speaker": "Kuroe", "emotion": "small_smile", "text": "Ừ, chân cậu giữ trụ tốt lắm. Bước tiếp theo là học cách xử lý khi đối thủ nhảy cao hơn hẳn tầm chắn của mình." }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Haru", "emotion": "advice", "text": "Rin vẫn hay bị hút ánh mắt theo quả bóng ngay giây cuối nên nhảy nghiêng người sang một bên. Hãy giữ hai vai đối diện thẳng góc đánh chứ đừng với tay ngang." }
+      ]
+    },
+    {
+      "matchId": "ch4_m4",
+      "episodeLabel": "4-4",
+      "title": "Triết Lý Của Nhu Chắn",
+      "opponentClub": "shirayuki",
+      "opponentDisplay": "CLB Shirayuki (Sena & Yumi - Ngày 3 Trại Thu)",
+      "difficulty": "normal",
+      "scene": "gym_sunset",
+      "preDialogue": [
+        { "speaker": "Yumi", "emotion": "warm", "text": "Ngày thứ ba trại huấn luyện, Shirayuki cũng có mặt đây. Hôm nay đội trưởng Sayaka để mình và Sena sang làm đối thủ giả lập cho bài chắn tầm cao." },
+        { "speaker": "Sena", "emotion": "calm", "text": "Nghe Kuroe nhắn trước là các bạn muốn rèn kỹ thuật Nhu Chắn để đối phó với những chủ công có tầm đập cao như Sora bên Kurogane?" },
+        { "speaker": "Kuroe", "emotion": "nod", "text": "Đúng vậy. Cố nhảy tranh độ cao trực diện với người bật cao hơn mình mười lăm phân là bất khả thi. Thay vì cố chắn chết quả bóng để ghi điểm trực tiếp, tụi mình muốn học cách chạm nhẹ đầu ngón tay làm giảm lực đập." },
+        { "speaker": "Rin", "emotion": "hesitant", "text": "Nhưng lỡ chạm nhẹ không khéo mà bóng cắm thẳng xuống ngay chân mình thì sao?" },
+        { "speaker": "Sena", "emotion": "analytical", "text": "Đó là khác biệt giữa 'bị đánh xuyên chắn' và Nhu Chắn chủ động. Nếu để tay mềm và hơi ngửa ra sau, bóng sẽ nảy bổng lên về phía sau vạch ba mét cho libero đỡ dễ dàng." },
+        { "speaker": "Aoi", "emotion": "ready", "text": "Chỉ cần bóng bay chậm lại và lên cao một chút thôi là em đủ thời gian chạy tới đón gọn rồi!" },
+        { "speaker": "Sena", "emotion": "focused", "text": "Vậy mình sẽ đánh hết lực đúng góc trên của lưới, hai bạn thử nghiệm ngay đi." }
+      ],
+      "postWinDialogue": [
+        { "speaker": "Sena", "emotion": "impressed", "text": "Bốn quả đập nặng nhất của mình đều bị đầu ngón tay của Kuroe và Rin hãm lại, biến thành những quả bóng bổng êm cho Aoi chuyền về cho Hana phản công." },
+        { "speaker": "Yumi", "emotion": "smile", "text": "Nhìn cách các bạn chuyển hóa sức mạnh của đối thủ thành cơ hội phản công của chính mình rất thú vị đấy." },
+        { "speaker": "Aoi", "emotion": "happy", "text": "Khác hẳn cảm giác đỡ cú đập sống! Nhờ Nhu Chắn làm giảm bớt một nửa uy lực nên em nhìn rõ quỹ đạo bóng để đưa thẳng về tay chị Mio!" }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Yumi", "emotion": "helpful", "text": "Rin đang gồng cứng cổ tay quá nên khi bóng chạm vào lại bật mạnh ra ngoài biên dọc. Thả lỏng các khớp ngón tay và hơi nghiêng lòng bàn tay vào trong sân." }
+      ]
+    },
+    {
+      "matchId": "ch4_m5",
+      "episodeLabel": "4-5",
+      "title": "Tranh Luận Trong Phòng Thay Đồ",
+      "opponentClub": "shirayuki",
+      "opponentDisplay": "CLB Shirayuki (Đàn Chị Tsubaki & Shiori)",
+      "difficulty": "normal",
+      "scene": "clubroom",
+      "preDialogue": [
+        { "speaker": "Rin", "emotion": "frustrated", "text": "(Ném chai nước xuống ghế) Tập Nhu Chắn cả buổi chiều mà chẳng ăn được một điểm chắn trực tiếp nào! Cảm giác cứ đứng giơ tay cho người ta đập trúng rồi nhường bóng cho hàng sau bực lắm." },
+        { "speaker": "Kuroe", "emotion": "flat", "text": "Nếu cậu muốn chắn chết bóng trước Sena hay Sora thì cứ nhảy hết sức đi, xem mười quả ăn được mấy quả hay bị họ đánh chạm tay bay thẳng ra khán đài." },
+        { "speaker": "Rin", "emotion": "annoyed", "text": "Thì ít ra cũng có cảm giác mình đánh thắng người ta trực diện trên lưới chứ! Suốt ngày chỉ chạm hờ thế thì còn gì là khí thế phụ công?" },
+        { "speaker": "Kuroe", "emotion": "cold", "text": "Chắn chết bóng ghi một điểm. Nhu Chắn giúp Aoi cứu bóng rồi Hana ghi điểm phản công cũng tính là một điểm. Bóng chuyền là môn sáu người, không phải chỗ khoe thông số cá nhân." },
+        { "speaker": "Hana", "emotion": "intervening", "text": "Khoan đã hai đứa, bình tĩnh lại một chút nào..." },
+        { "speaker": "Tsubaki", "emotion": "calm", "text": "(Mở cửa phòng thay đồ bước vào cùng Shiori) Ôi chà, mùi thuốc xịt giãn cơ lẫn mùi tranh luận nồng nặc luôn này." },
+        { "speaker": "Shiori", "emotion": "gentle_smile", "text": "Chào Hinatazaka. Nghe Sayaka kể mấy em đang tập trại thu ở đây nên tôi và Tsubaki — hai đứa năm ba của Shirayuki — ghé qua thăm một chút. Nhắc nhỏ trước là tôi là Shiori bên Shirayuki, không phải Kurosawa bên Seiran đâu nhé." },
+        { "speaker": "Mio", "emotion": "polite", "text": "Em chào hai chị Tsubaki và Shiori ạ. Hôm nay hai chị cũng đánh cùng bọn em sao?" },
+        { "speaker": "Tsubaki", "emotion": "amused", "text": "Nghe hai em phụ công vừa cãi nhau chuyện chắn chết bóng hay Nhu Chắn đúng không? Để tụi chị đánh thử một ván với hai em, tự trải nghiệm xem hiệu quả của Nhu Chắn trong trận thật lớn cỡ nào." },
+        { "speaker": "Rin", "emotion": "sullen_ready", "text": "...Được thôi. Em sẽ thử đối đầu với hai đàn chị năm ba để kiểm chứng." }
+      ],
+      "postWinDialogue": [
+        { "speaker": "Shiori", "emotion": "warm", "text": "Ván vừa rồi, năm pha bóng cuối cùng em và Kuroe phối hợp Nhu Chắn cực kỳ mượt mà. Chính nhờ ba cú chạm hãm lực của em mà Aoi mới kịp lao tới cứu bóng cho Hana dứt điểm lật ngược tỉ số đấy, Rin." },
+        { "speaker": "Tsubaki", "emotion": "nod", "text": "Thấy vẻ mặt của đối phương khi quả đập mạnh nhất của mình không thể xuyên thủng hàng thủ chưa? Áp lực tâm lý do Nhu Chắn tạo ra còn đáng sợ hơn một quả chắn trực tiếp ngẫu nhiên nhiều." },
+        { "speaker": "Rin", "emotion": "sheepish", "text": "...Thôi được rồi, tớ nhận thua. Nhìn chị Tsubaki bực mình vì ba quả liên tiếp không ghi được điểm đúng là đã mắt thật." },
+        { "speaker": "Kuroe", "emotion": "soft", "text": "Thực ra khi gặp đối thủ tầm thấp hoặc chắn hở, mình vẫn có thể khép tay chắn chết bóng bình thường. Nhưng Nhu Chắn là vũ khí bắt buộc khi gặp nhóm tầm cao như Sora." },
+        { "speaker": "Rin", "emotion": "grin", "text": "Nói thế nghe lọt tai hơn hẳn! Vậy từ giờ khi nào cần chắn chết, khi nào cần Nhu Chắn thì hai đứa mình tự ra ký hiệu trước lưới nhé!" }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Tsubaki", "emotion": "firm", "text": "Khi hai phụ công không thống nhất được ý đồ — một người cố vung tay đập chắn xuống còn một người lại ngửa tay Nhu Chắn — bóng sẽ lọt thẳng qua khe giữa hai người ngay." }
+      ]
+    },
+    {
+      "matchId": "ch4_m6",
+      "episodeLabel": "4-6",
+      "title": "Đón Gió Phiêu Phát",
+      "opponentClub": "akatsuki",
+      "opponentDisplay": "CLB Akatsuki (Fuyumi & Renka - Ngày 4 Trại Thu)",
+      "difficulty": "normal",
+      "scene": "gym_morning",
+      "preDialogue": [
+        { "speaker": "Fuyumi", "emotion": "calm", "text": "Ngày thứ tư của trại tập huấn, tới lượt Akatsuki phụ trách bài kiểm tra phát bóng và thể lực. Chúc mừng Hinatazaka dạo này phối hợp tốt hẳn lên nhé." },
+        { "speaker": "Renka", "emotion": "warm", "text": "Chị Kaede vẫn hay hỏi thăm tình hình của các bạn đấy. Nhưng hôm nay bọn mình sang đây với tư cách quân xanh khắc nghiệt nhất." },
+        { "speaker": "Fuyumi", "emotion": "focused", "text": "Mình vừa tăng thêm tốc độ vung tay cho cú Phiêu Phát không xoáy. Không chỉ nhắm vào khoảng trống mà sẽ phát thẳng vào giữa vai của người đỡ bước một." },
+        { "speaker": "Nana", "emotion": "tense", "text": "Bóng Phiêu Phát bay tới ngay trước mặt mà cứ lắc qua lắc lại như lá rơi... Chỉ chậm một nhịp là va ngay vào ngực." },
+        { "speaker": "Aoi", "emotion": "steady", "text": "Chị Nana, nhớ nguyên tắc hôm trước không: không dùng phản xạ tay vớt bóng từ xa, phải di chuyển hai bước chân nhỏ để giữ tâm bóng luôn nằm thẳng trước ngực." },
+        { "speaker": "Nana", "emotion": "determined", "text": "Ừ! Di chuyển bằng chân trước, khóa cứng cẳng tay sau!" },
+        { "speaker": "Fuyumi", "emotion": "ready", "text": "Bắt đầu loạt phát bóng đầu tiên. Xem hôm nay hàng sau Hinatazaka trụ được bao nhiêu điểm." }
+      ],
+      "postWinDialogue": [
+        { "speaker": "Fuyumi", "emotion": "impressed", "text": "Nana đỡ gọn ba quả phát ép vai liên tiếp mà bóng vẫn bay đúng vào vùng chuyền hai... Em tập luyện kỹ thật đấy." },
+        { "speaker": "Nana", "emotion": "panting_smile", "text": "Lúc quả bóng lắc sang trái ngay sát mặt, em cứ giữ bình tĩnh nhích thêm nửa bước chân là ổn ngay!" },
+        { "speaker": "Renka", "emotion": "smile", "text": "Không những đỡ tốt Phiêu Phát, nãy lúc đảo vị trí, Nana còn tung một quả phát không xoáy đáp trả làm bên mình giật mình nữa chứ." }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Fuyumi", "emotion": "helpful", "text": "Khi bóng Phiêu Phát bay ngang tầm ngực mà có xu hướng tụt xuống đột ngột, đừng cố rụt người né để đỡ bằng cổ tay trên — hãy lùi nửa bước tạo khoảng trống vung tay từ dưới lên." }
+      ]
+    },
+    {
+      "matchId": "ch4_m7",
+      "episodeLabel": "4-7",
+      "title": "Ngưỡng Mệt Mỏi",
+      "opponentClub": "akatsuki",
+      "opponentDisplay": "CLB Akatsuki (Noa & Hinata_Aka)",
+      "difficulty": "hard",
+      "scene": "gym_sunset",
+      "preDialogue": [
+        { "speaker": "Hinata_Aka", "emotion": "panting", "text": "Ái chà... Từ sáng tới giờ đánh liên tục ba trận tập rồi, chân cẳng mỏi rã rời luôn rồi đây này!" },
+        { "speaker": "Noa", "emotion": "serious", "text": "Đó mới là mục đích của buổi chiều nay. Ở vòng loại Khu Vực tháng tới, đội thắng nhánh phải đánh hai trận chính thức trong cùng một ngày. Ai giữ được kỹ thuật khi thể lực xuống thấp mới là đội đi tiếp." },
+        { "speaker": "Hana", "emotion": "sweat", "text": "Bắp chân bắt đầu căng cứng rồi... Nhưng cảm giác bật nhảy vẫn ổn. Mio, nếu thấy tớ giậm đà hơi thấp thì nhớ đẩy bóng cao thêm năm phân nhé." },
+        { "speaker": "Mio", "emotion": "exhausted_focused", "text": "Ừ... Mình cũng thấy ngón tay hơi mỏi, nên những pha phản công gấp mình sẽ ưu tiên giữ độ ổn định thay vì mạo hiểm quá." },
+        { "speaker": "Rin", "emotion": "deep_breath", "text": "Thở đều nào cả đội. Đừng để hơi thở gấp làm hỏng nhịp chạy đà." }
+      ],
+      "postWinDialogue": [
+        { "speaker": "Noa", "emotion": "respect", "text": "Khi cả hai đội đều mệt rã rời ở những điểm số cuối, độ chính xác của Hinatazaka vẫn cao hơn tụi mình một bậc. Thật sự đáng nể." },
+        { "speaker": "Hinata_Aka", "emotion": "slumped", "text": "Thua rồi... Nằm ra sàn một phút được không trời ơi, hết sức thiệt rồi..." },
+        { "speaker": "Hana", "emotion": "wiping_sweat", "text": "Mệt thật... Nhưng vượt qua được ngưỡng mỏi này rồi, tự nhiên thấy tự tin hẳn cho lịch thi đấu hai trận một ngày ở vòng loại." }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Noa", "emotion": "serious", "text": "Khi chân đã mỏi và tầm bật nhảy giảm xuống, cố đập hết lực chỉ khiến bóng rúc lưới hoặc bay ra ngoài. Hãy chuyển sang đánh bóng sâu cuối sân hoặc Tá Thủ Xuất Biên để câu lại nhịp thở." }
+      ]
+    },
+    {
+      "matchId": "ch4_m8",
+      "episodeLabel": "4-8",
+      "title": "Sân Ngoài Trời Gió Đêm",
+      "opponentClub": "seiran",
+      "opponentDisplay": "CLB Seiran (Kurosawa & Đội hình kiểm tra)",
+      "difficulty": "hard",
+      "scene": "night_court",
+      "preDialogue": [
+        { "speaker": "Kurosawa", "emotion": "calm", "text": "Phòng tập chính đang bảo trì hệ thống đèn nên buổi tối hôm nay chuyển ra sân ngoài trời dưới ánh đèn cao áp. Cũng là cơ hội tốt." },
+        { "speaker": "Rin", "emotion": "shivering_slight", "text": "Ủa, Seiran cũng tới tham gia buổi tối hả? Trời tối có gió thổi tạt ngang sân lạnh phết đấy." },
+        { "speaker": "Kurosawa", "emotion": "analytical", "text": "Đấu ngoài trời có gió là bài tập hoàn hảo để kiểm tra khả năng điều chỉnh điểm chuyền. Khi các bạn vào nhà thi đấu lớn có hệ thống điều hòa thổi mạnh từ trần xuống, quỹ đạo bóng cũng bị lệch y hệt thế này." },
+        { "speaker": "Mio", "emotion": "observant", "text": "Gió thổi từ phía đông sang tây khá đều... Nếu đẩy bóng bổng quá lâu, gió sẽ tạt bóng lệch ra ngoài vạch biên mất." },
+        { "speaker": "Aoi", "emotion": "alert", "text": "Cẩn thận ánh đèn cao áp trên cao dễ bị lóa khi ngẩng đầu đón bóng cao nhé mọi người!" }
+      ],
+      "postWinDialogue": [
+        { "speaker": "Kurosawa", "emotion": "nod", "text": "Các bạn hạ thấp quỹ đạo chuyền xuống vừa đủ để cắt qua luồng gió mà không bị lỡ đà chủ công. Thích ứng điều kiện sân bãi rất nhanh." },
+        { "speaker": "Mio", "emotion": "exhaling", "text": "Quả đầu bị gió thổi lệch hụt mất một nhịp, nhưng từ giữa ván trở đi trừ hao khoảng mười phân là vừa khít." }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Kurosawa", "emotion": "flat", "text": "Đẩy bóng quá bổng trong điều kiện có luồng gió ngang khiến chủ công mất hoàn toàn điểm rơi chính xác. Phải giảm độ cao chuyền và giữ bóng gọn gần lưới hơn." }
+      ]
+    },
+    {
+      "matchId": "ch4_m9",
+      "episodeLabel": "4-9",
+      "title": "Phòng Thủ Tam Giác",
+      "opponentClub": "shirayuki",
+      "opponentDisplay": "CLB Shirayuki (Sena & Reika - Kiểm Tra Xoay Vòng)",
+      "difficulty": "normal",
+      "scene": "clubroom",
+      "preDialogue": [
+        { "speaker": "Reika", "emotion": "polite", "text": "Buổi sáng ngày cuối cùng của trại thu. Đêm nay sẽ là trận tổng duyệt dưới ánh đèn sân, nhưng trước hết Shirayuki muốn kiểm tra khả năng xoay vòng phòng thủ khi mất chắn giữa của các bạn." },
+        { "speaker": "Kuroe", "emotion": "calm", "text": "Tình huống đặt ra: khi mình hoặc Rin bị kéo ra biên kèm chủ công đối phương không kịp về giữa, khoảng trống sau vạch ba mét sẽ rất lớn." },
+        { "speaker": "Aoi", "emotion": "focused", "text": "Khi đó em và Nana cùng người hàng sau còn lại sẽ lập tức xoay chuyển theo hình tam giác — một người tiến lên lót bóng Bỏ Nhỏ, hai người lùi chia đôi nửa cuối sân." },
+        { "speaker": "Sena", "emotion": "steady", "text": "Tụi mình sẽ liên tục đảo cánh tấn công từ trái sang phải để kéo phụ công các bạn chạy hết công suất. Xem tam giác hàng sau của Hinatazaka giữ cự ly được bao lâu." }
+      ],
+      "postWinDialogue": [
+        { "speaker": "Reika", "emotion": "impressed", "text": "Dù bị kéo giãn hàng chắn suốt cả ván nhưng ba người tuyến dưới di chuyển liên kết như một sợi dây, hầu như không để lộ khoảng trống nào quá hai giây." },
+        { "speaker": "Aoi", "emotion": "happy", "text": "Giờ chỉ cần nhìn bước chân Nana bước lên là em tự động biết mình phải lùi chéo sang che góc nào rồi!" }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Sena", "emotion": "calm", "text": "Khi một người hàng sau tiến lên bọc lót gần lưới, hai người còn lại chậm lùi về sau nên bóng đánh sâu cuối sân rơi xuống dễ dàng." }
+      ]
+    },
+    {
+      "matchId": "ch4_m10",
+      "episodeLabel": "4-10",
+      "title": "Sức Ép Toàn Tuyến",
+      "opponentClub": "akatsuki",
+      "opponentDisplay": "CLB Akatsuki (Noa & Fuyumi - Tổng Duyệt Ván 1)",
+      "difficulty": "hard",
+      "scene": "night_court",
+      "preDialogue": [
+        { "speaker": "Noa", "emotion": "intense", "text": "Đêm cuối cùng của trại thu rồi. Dưới ánh đèn sân đêm, Akatsuki sẽ dùng toàn bộ những bài đánh khó chịu nhất để thử lửa đội hình hoàn chỉnh của Hinatazaka." },
+        { "speaker": "Fuyumi", "emotion": "focused", "text": "Tôi sẽ liên tục phát bóng Phiêu Phát vào điểm yếu nhất rồi Noa và Hinata thay phiên dứt điểm biên." },
+        { "speaker": "Kuroe", "emotion": "calm", "text": "Không cần suy nghĩ phức tạp. Tất cả những gì tụi mình đã rèn suốt năm ngày qua — bước một của Aoi, bước hai của Nana, Nhu Chắn Đôi — đem ra dùng hết đi." },
+        { "speaker": "Hana", "emotion": "steady", "text": "Trận này không chỉ của mình và Mio. Cả sáu người cùng chứng minh sự trưởng thành của tuyến hai nào." }
+      ],
+      "postWinDialogue": [
+        { "speaker": "Fuyumi", "emotion": "breathless", "text": "Chuỗi Phiêu Phát của mình hoàn toàn không phá vỡ được bước một của họ nữa rồi... Mỗi lần bóng bay qua lưới là bên kia phản công ngay." },
+        { "speaker": "Nana", "emotion": "proud_smile", "text": "Em không còn sợ bóng phát không xoáy nữa rồi, chị Aoi ơi!" }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Noa", "emotion": "serious", "text": "Khi bị ép liên tiếp bằng phát bóng khó và đánh biên nhanh, đừng vội phản công tốc độ cao ngay khi bước một còn lệch. Hãy chuyền cao ổn định để cả đội kịp chỉnh lại đội hình." }
+      ]
+    },
+    {
+      "matchId": "ch4_m11",
+      "episodeLabel": "4-11",
+      "title": "Đêm Không Ngủ Ở Sân Đèn",
+      "opponentClub": "akatsuki",
+      "opponentDisplay": "CLB Akatsuki (Noa, Fuyumi & Renka - Tổng Duyệt Quyết Đấu)",
+      "difficulty": "hard",
+      "scene": "night_court",
+      "preDialogue": [
+        { "speaker": "Noa", "emotion": "determined", "text": "Ván cuối cùng của đợt tập huấn. Chân tay ai cũng mỏi nhừ rồi, tiếng côn trùng quanh sân cũng kêu râm ran rồi, nhưng không bên nào muốn kết thúc với tỉ số hòa." },
+        { "speaker": "Renka", "emotion": "focused", "text": "Tỉ số ván hai đang cân bằng 21-21. Cố lên Noa, Fuyumi!" },
+        { "speaker": "Rin", "emotion": "panting", "text": "Kuroe... tay nặng như đeo chì rồi, nhưng vẫn nhảy nổi chứ?" },
+        { "speaker": "Kuroe", "emotion": "steady", "text": "Nhảy được. Chỉ cần chạm đúng nhịp, không cần vung sức thừa." },
+        { "speaker": "Aoi", "emotion": "determined", "text": "Phía sau em vẫn đứng vững đây. Đừng ngại bất kỳ cú đập nào của Noa!" },
+        { "speaker": "Nana", "emotion": "focused", "text": "Nếu tới lượt phát bóng của em ở loạt điểm cuối, em cũng sẵn sàng rồi!" }
+      ],
+      "choice": {
+        "choiceKey": "ch4_m11_dot_pha_tuyen_hai",
+        "prompt": "Ở điểm số cuối cùng dưới ánh đèn sân đêm khi cả Hana và Mio đều đã xuống sức, tuyến hai Hinatazaka chọn phương án bứt phá nào?",
+        "options": [
+          {
+            "optionId": "chon_nhu_chan_doi",
+            "label": "Tin vào Nhu Chắn Đôi của Rin & Kuroe: hãm lực cú đập mạnh nhất của Noa để Aoi phát động phản công.",
+            "replyLine": { "speaker": "Kuroe", "emotion": "calm", "text": "Khép tay sát vào Rin. Chỉ cần làm bóng chậm lại nửa nhịp, Aoi sẽ làm phần còn lại." },
+            "rewards": { "bondPair": "rin_kuroe", "bondExp": 70, "coins": 340 },
+            "setsFlag": "co_nhu_chan_doi"
+          },
+          {
+            "optionId": "chon_phieu_phat_nana",
+            "label": "Giao lượt phát bóng bản lề cho Nana tung cú Phiêu Phát vừa rèn suốt trại thu phá bước một Akatsuki.",
+            "replyLine": { "speaker": "Nana", "emotion": "determined", "text": "Em đã tập phát cú này hàng trăm lần trong năm ngày qua... Sẽ đưa bóng đi đúng khe giữa hai người họ!" },
+            "rewards": { "bondPair": "nana_hana", "bondExp": 70, "exp": 340 },
+            "setsFlag": "co_phieu_phat_nana"
+          }
+        ]
+      },
+      "postWinDialogue": [
+        { "speaker": "Noa", "emotion": "amazed", "text": "Bị dẫn trước khi thể lực cạn kiệt mà tuyến hai của Hinatazaka vẫn tự mình xoay chuyển cục diện ở những điểm cuối... Các bạn không còn chỉ dựa vào Hana và Mio nữa rồi." },
+        { "speaker": "Fuyumi", "emotion": "smile", "text": "Thật sự khâm phục. Nếu gặp lại ở Giải Khu Vực, Akatsuki sẽ phải dè chừng cả sáu vị trí trên sân chứ không chỉ riêng hai mũi công chính." },
+        { "speaker": "Rin", "emotion": "exhausted_happy", "text": "Kuroe... tay tớ run bần bật luôn rồi nhưng cảm giác chặn đứng được nhịp tấn công của họ đã ghê!" },
+        { "speaker": "Kuroe", "emotion": "small_smile", "text": "Làm tốt lắm, Rin. Cả Aoi và Nana hôm nay cũng đã làm rất tròn vai." },
+        { "speaker": "Aoi", "emotion": "wiping_sweat", "text": "Lần đầu tiên em thấy mình thật sự là một phần không thể thiếu trên sân..." },
+        { "speaker": "Hana", "emotion": "warm", "text": "Lâu nay luôn luôn là như vậy mà. Mọi người thu dọn đồ rồi về ngủ sớm một bữa cho đã đi!" }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Noa", "emotion": "serious", "text": "Ở thời khắc thể lực chạm đáy, chỉ cần một người hàng sau đứng lệch vị trí nửa bước là toàn bộ hệ thống bọc lót bị hở ngay. Hãy giữ liên lạc bằng giọng nói tới điểm cuối cùng." }
+      ]
+    },
+    {
+      "matchId": "ch4_m12",
+      "episodeLabel": "4-12",
+      "title": "Buổi Sáng Trở Về Trường",
+      "opponentClub": "hina_intrasquad",
+      "opponentDisplay": "Tổng Kết Nội Bộ Hinatazaka (Sáu Vị Trí Hoàn Thiện)",
+      "difficulty": "normal",
+      "scene": "gym_morning",
+      "preDialogue": [
+        { "speaker": "Hana", "emotion": "calm", "text": "Sáng đầu tuần trở lại phòng tập quen thuộc của trường mình. Mọi người đỡ mỏi cơ sau năm ngày trại thu chưa?" },
+        { "speaker": "Rin", "emotion": "energetic", "text": "Ngủ đủ một giấc là khỏe re luôn! Sáng nay kiểm tra lại tốc độ chạy khép chắn đôi với Kuroe một lượt nữa cho quen sàn gỗ nhà mình." },
+        { "speaker": "Nana", "emotion": "confident_slight", "text": "Chị Mio, hôm nay em xin đứng hẳn bên đội hình hai đối đầu thử xem đường chuyền cứu bóng của em đã mượt hơn trước chưa nhé." },
+        { "speaker": "Mio", "emotion": "warm", "text": "Được chứ. Thực ra nhìn em trưởng thành nhanh như vậy trong tuần qua, chị nhẹ lòng đi rất nhiều." },
+        { "speaker": "Aoi", "emotion": "smile", "text": "Chỉ còn năm ngày nữa là Vòng Loại Trực Tiếp Giải Khu Vực chính thức khởi tranh rồi." },
+        { "speaker": "Kuroe", "emotion": "serious", "text": "Đánh gọn một ván tổng kết sáng nay để giữ cảm giác bóng. Vòng loại sắp tới có thể gặp lại Kaze, Shirayuki và chắc chắn là Seiran — không có chỗ cho sai lầm đâu." },
+        { "speaker": "Hana", "emotion": "focused", "text": "Vào vị trí đi cả đội. Hoàn thiện mảnh ghép cuối cùng trước ngày ra quân!" }
+      ],
+      "postWinDialogue": [
+        { "speaker": "Mio", "emotion": "satisfied", "text": "Nhịp độ trơn tru hơn hẳn hồi đầu hè. Không còn cảnh dồn hết gánh nặng lên một hai người nữa." },
+        { "speaker": "Kuroe", "emotion": "nod", "text": "Từ bước một, chuyền hai, hai phụ công cho tới chuyền cứu bóng tuyến sau — cả sáu vị trí đã khớp nối với nhau thành một khối." },
+        { "speaker": "Rin", "emotion": "grin", "text": "Giờ thì dù gặp lại Kaze hay Seiran ở vòng loại Khu Vực, tụi mình cũng chẳng việc gì phải ngán!" },
+        { "speaker": "Hana", "emotion": "looking_ahead", "text": "Mục tiêu trước mắt là vượt qua vòng loại để giành vé chính thức tới Đấu trường Giải Khu Vực — nơi Sora, Yuki và Kaya đang đợi." }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Kuroe", "emotion": "calm", "text": "Buổi tập tổng kết cho thấy vẫn còn một chút chệch nhịp khi đổi từ đội hình phòng ngự sang phản công nhanh. Chỉnh lại bước chạy ngay hôm nay trước khi bước vào vòng loại." }
+      ]
+    }
+  ]
+}

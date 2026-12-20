@@ -1,0 +1,465 @@
+@import "tailwindcss";
+@custom-variant land (@media (orientation: landscape));
+@custom-variant short (@media (max-height: 480px));
+@custom-variant land-short (@media (orientation: landscape) and (max-height: 480px));
+@import "./styles/manga-theme.css";
+
+@layer base {
+  :root {
+    /* Single unified root scale: ~0.7 on phone landscape, ~1.2 on 1536x864, ~1.5 on 1920x1080, capped at 1.8 */
+    --ui: clamp(0.7, min(100vw / 1280px, 100dvh / 720px), 1.8);
+    --sat: env(safe-area-inset-top, 0px);
+    --sar: env(safe-area-inset-right, 0px);
+    --sab: env(safe-area-inset-bottom, 0px);
+    --sal: env(safe-area-inset-left, 0px);
+  }
+
+  html {
+    font-size: calc(16px * var(--ui));
+  }
+
+  *,
+  *::before,
+  *::after {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  input[type="text"],
+  input[type="password"],
+  input[type="search"],
+  input[type="email"],
+  input[type="number"],
+  textarea {
+    -webkit-user-select: text;
+    user-select: text;
+    -webkit-touch-callout: default;
+  }
+
+  img,
+  canvas,
+  svg {
+    -webkit-user-drag: none;
+    user-drag: none;
+  }
+
+  html,
+  body,
+  #root {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    width: 100svw;
+    height: 100svh;
+    width: 100dvw;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+    touch-action: none;
+    font-family: var(--font-sans);
+    background-color: var(--ui-ink);
+  }
+
+  button,
+  a,
+  input,
+  select {
+    touch-action: manipulation;
+  }
+}
+
+/* Full viewport container with svh fallback + dvh dynamic viewport */
+.sg-viewport {
+  width: 100vw;
+  height: 100vh;
+  width: 100svw;
+  height: 100svh;
+  width: 100dvw;
+  height: 100dvh;
+}
+
+/* Full-screen UI overlay respecting notch & home indicator safe areas */
+.sg-safe-overlay {
+  padding-top: max(0.375rem, env(safe-area-inset-top, 0px));
+  padding-right: max(0.625rem, env(safe-area-inset-right, 0px));
+  padding-bottom: max(0.375rem, env(safe-area-inset-bottom, 0px));
+  padding-left: max(0.625rem, env(safe-area-inset-left, 0px));
+}
+
+.sg-safe-screen {
+  padding-top: max(0.375rem, env(safe-area-inset-top, 0px));
+  padding-right: max(0.75rem, env(safe-area-inset-right, 0px));
+  padding-bottom: max(0.375rem, env(safe-area-inset-bottom, 0px));
+  padding-left: max(0.75rem, env(safe-area-inset-left, 0px));
+}
+
+/* Exact safe-area inset box for touch controls & drag-drop layout editor (% coordinates) */
+.sg-safe-stage {
+  position: fixed;
+  top: env(safe-area-inset-top, 0px);
+  right: env(safe-area-inset-right, 0px);
+  bottom: env(safe-area-inset-bottom, 0px);
+  left: env(safe-area-inset-left, 0px);
+}
+
+/* Type scale at --ui = 1: title 22px, card title 16px, body 14px, secondary 12px, micro 11px */
+.sg-title {
+  font-family: var(--font-display);
+  font-size: max(16px, 1.375rem);
+  line-height: 1.15;
+}
+
+.sg-card-title {
+  font-family: var(--font-display);
+  font-size: max(13px, 1rem);
+  line-height: 1.22;
+}
+
+.sg-body {
+  font-size: max(12px, 0.875rem);
+  line-height: 1.38;
+}
+
+.sg-sub {
+  font-size: max(10px, 0.75rem);
+  line-height: 1.32;
+}
+
+.sg-micro {
+  font-size: max(10px, 0.6875rem);
+  line-height: 1.22;
+}
+
+/* Minimum 36px touch target on phones, scales smoothly via rem on laptop/desktop */
+.sg-tap {
+  min-height: max(36px, 2.25rem);
+  min-width: max(36px, 2.25rem);
+  touch-action: manipulation;
+}
+
+/* Standard thin header row scaling with --ui */
+.sg-header {
+  height: max(40px, 2.75rem);
+}
+
+/* Auto-fill responsive card grid scaling with --ui */
+.sg-auto-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(var(--ui) * 160px), 1fr));
+  gap: 0.625rem;
+}
+
+/* Two-pane full-height layout for Chiêu mộ, Đội hình, Sưu tập, Nâng cấp, Cửa hàng */
+.sg-two-pane {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  min-height: 0;
+  flex: 1 1 0%;
+  overflow: hidden;
+}
+
+@media (orientation: landscape) {
+  .sg-two-pane {
+    grid-template-columns: minmax(190px, 34%) minmax(0, 1fr);
+  }
+}
+
+/* Main menu container centered on laptop/desktop (max-width ~1100px * --ui), full width on phone landscape */
+.sg-menu-frame {
+  width: 100%;
+  height: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (min-height: 500px) {
+  .sg-menu-frame {
+    max-width: calc(var(--ui) * 1100px);
+  }
+}
+
+/* Short denied-action shake feedback for Detailed touch mode */
+@keyframes sgDeniedShake {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  20% {
+    transform: translate3d(-4px, 0, 0);
+  }
+  45% {
+    transform: translate3d(4px, 0, 0);
+  }
+  70% {
+    transform: translate3d(-2.5px, 0, 0);
+  }
+  88% {
+    transform: translate3d(2px, 0, 0);
+  }
+}
+
+.sg-denied-shake {
+  animation: sgDeniedShake 220ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* Visual Novel portrait micro-animations (Conclusion.json specs) */
+@keyframes vnNod {
+  0% {
+    transform: translateY(0);
+  }
+  45% {
+    transform: translateY(6px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.anim_nod {
+  animation: vnNod 250ms ease-out both;
+}
+
+@keyframes vnSighDrop {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(10px);
+  }
+}
+
+.anim_sigh_drop {
+  animation: vnSighDrop 400ms ease-out both;
+}
+
+@keyframes vnShockJump {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  45% {
+    transform: translateY(-12px) scale(1.03);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+.anim_shock_jump {
+  animation: vnShockJump 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes vnTenseShake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-2px);
+  }
+  40% {
+    transform: translateX(2px);
+  }
+  60% {
+    transform: translateX(-2px);
+  }
+  80% {
+    transform: translateX(2px);
+  }
+}
+
+.anim_tense_shake {
+  animation: vnTenseShake 300ms ease-in-out both;
+}
+
+@keyframes vnStepIn {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.04);
+  }
+}
+
+.anim_step_in {
+  animation: vnStepIn 280ms ease-out both;
+}
+
+/* Game control surface: completely suppresses browser gestures */
+.sg-game-control {
+  touch-action: none;
+}
+
+/* Subtle custom scrollbar for roster/mission lists, with touch vertical pan enabled */
+.sg-scroll {
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(20, 16, 26, 0.34) transparent;
+}
+
+.sg-scroll-x {
+  touch-action: pan-x;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.sg-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.sg-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sg-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(20, 16, 26, 0.34);
+  border-radius: 0;
+}
+
+/* === SHIELD BREAK PHASE 1 / 2 / 3 HUD FEEDBACK === */
+@keyframes sgShieldImpactShake {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1.06);
+  }
+  18% {
+    transform: translate3d(-4px, 1px, 0) scale(1.04);
+  }
+  38% {
+    transform: translate3d(4px, -1px, 0) scale(1.03);
+  }
+  58% {
+    transform: translate3d(-2.5px, 0.5px, 0) scale(1.01);
+  }
+  78% {
+    transform: translate3d(2px, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes sgShieldImpactFlash {
+  0% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes sgShieldHazardScroll {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 16px 0;
+  }
+}
+
+@keyframes sgShieldP1Pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.74;
+  }
+}
+
+@keyframes sgShieldP2Pulse {
+  0%, 100% {
+    opacity: 1;
+    filter: brightness(1.08);
+  }
+  50% {
+    opacity: 0.68;
+    filter: brightness(0.92);
+  }
+}
+
+@keyframes sgShieldP3Strobe {
+  0%, 100% {
+    background-color: #ff1744;
+    color: #ffffff;
+    box-shadow: 0 0 8px rgba(255, 23, 68, 0.85);
+  }
+  50% {
+    background-color: #ffffff;
+    color: #b91c1c;
+    box-shadow: 0 0 10px rgba(255, 212, 0, 0.95);
+  }
+}
+
+@keyframes sgShieldP3Frame {
+  0%, 100% {
+    border-color: #ff1744;
+    box-shadow: inset 0 0 8px rgba(255, 23, 68, 0.55);
+  }
+  50% {
+    border-color: #ffd400;
+    box-shadow: inset 0 0 10px rgba(255, 212, 0, 0.45);
+  }
+}
+
+.sg-shield-impact {
+  animation: sgShieldImpactShake 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.sg-shield-flash {
+  animation: sgShieldImpactFlash 280ms ease-out forwards;
+}
+
+.sg-shield-stripes-p1 {
+  background-image: repeating-linear-gradient(
+    -55deg,
+    #f97316 0px,
+    #f97316 4px,
+    #fbbf24 4px,
+    #fbbf24 8px
+  );
+  background-size: 16px 16px;
+  animation: sgShieldP1Pulse 1.15s ease-in-out infinite;
+}
+
+.sg-shield-stripes-p2 {
+  background-image: repeating-linear-gradient(
+    -55deg,
+    #ff2a4b 0px,
+    #ff2a4b 4px,
+    #ff7a2f 4px,
+    #ff7a2f 8px
+  );
+  background-size: 16px 16px;
+  animation:
+    sgShieldHazardScroll 0.55s linear infinite,
+    sgShieldP2Pulse 0.65s ease-in-out infinite;
+}
+
+.sg-shield-stripes-p3 {
+  background-image: repeating-linear-gradient(
+    -55deg,
+    #e11d48 0px,
+    #e11d48 4px,
+    #ffd400 4px,
+    #ffd400 7px,
+    #ffffff 7px,
+    #ffffff 9px
+  );
+  background-size: 16px 16px;
+  animation: sgShieldHazardScroll 0.32s linear infinite;
+}
+
+.sg-shield-p3-badge {
+  animation: sgShieldP3Strobe 0.42s steps(2, end) infinite;
+}
+
+.sg-shield-p3-frame {
+  animation: sgShieldP3Frame 0.48s ease-in-out infinite;
+}
+

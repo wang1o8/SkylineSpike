@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-48 -24 96 104">
+  <defs>
+    <radialGradient id="dome" cx=".42" cy=".24" r=".66">
+      <stop stop-color="#564393"></stop>
+      <stop offset=".53" stop-color="#272055"></stop>
+      <stop offset="1" stop-color="#130f30"></stop>
+    </radialGradient>
+    <linearGradient id="lock" x1="0" y1=".4" x2=".98" y2=".6">
+      <stop stop-color="#564393"></stop>
+      <stop offset=".22" stop-color="#272055"></stop>
+      <stop offset=".6" stop-color="#130f30"></stop>
+      <stop offset="1" stop-color="#272055"></stop>
+    </linearGradient>
+  </defs>
+  <g id="back-hair">
+    <path fill="url(#lock)" d="M-10-4Q-13 7-6 10L-3 7L1 6L6-6Z"></path>
+    <g transform="translate(-10 -10)">
+      <path fill="url(#dome)" d="M-6 1C-8-8 6-9 6 0C7 7-5 9-6 1Z"></path>
+      <path fill="none" stroke="#564393" stroke-width="0.65" d="M-6 1Q-2-7 5-3M-5 4Q-5-1 4-2M-3 6Q-1-2 6 1"></path>
+      <path fill="none" stroke="#bca8ff" stroke-width="0.3" d="M-6-2Q-1-9 4-4M-3-4L-4-2"></path>
+    </g>
+    <g transform="translate(-10 -8) scale(.79)">
+      <path fill="url(#dome)" d="M-6 1C-8-8 6-9 6 0C7 7-5 9-6 1Z"></path>
+      <path fill="none" stroke="#564393" stroke-width="0.65" d="M-6 1Q-2-7 5-3M-5 4Q-5-1 4-2M-3 6Q-1-2 6 1"></path>
+      <path fill="none" stroke="#bca8ff" stroke-width="0.3" d="M-6-2Q-1-9 4-4M-3-4L-4-2"></path>
+    </g>
+    <g transform="skewX(-23) scale(1 0.96)">
+      <g transform="translate(-6 -9) scale(.71 1)">
+        <path fill="url(#lock)" d="M-9-7C-30-6-8 24-20 48Q-21 61-14 67Q-18 57-12 47Q-15 61-8 72Q-12 62-3 52Q-3 61 2 64Q-1 58 5 44Q12 24 4-5Z"></path>
+        <path fill="#272055" d="M-13-2Q-10 17-16 46Q-6 21-13-2M-6 19Q-6 39-15 58Q-4 43-6 19"></path>
+        <path fill="#564393" d="M-15 9Q-13 29-19 47Q-12 30-15 9M-13 55Q-14 64-9 68Q-12 61-13 55"></path>
+        <path fill="none" stroke="#564393" stroke-width="0.4" d="M-9-6C-24 6-8 24-21 45Q-25 56-18 62M-12 29Q-9 58-3 69M1 6Q8 24-4 51"></path>
+      </g>
+    </g>
+  </g>
+  <g id="front-hair">
+    <path fill="url(#dome)" d="M-6 8C-15-3-9-13-1-13Q9-13 9-2L9 0L7-1L6-4L6-1L3-1L2-3L2-1L0-1L-1-5Q0 4-1 11Q-4 6-4 0L-5 7Z"></path>
+    <path fill="#564393" d="M-10-4Q-7-11 2-10L0-9L4-8L-1-8L-2-6L-2-8L-6-6L-5-8Z"></path>
+    <path fill="#bca8ff" d="M-8-7Q-6-10-2-10L-6-8L-5-9ZM-2-9L0-9L-1-8ZM1-10Q6-10 8-5Q5-9 1-10"></path>
+    <path fill="none" stroke="#564393" stroke-width="0.3" d="M-11 0Q-11-12 1-13Q9-12 10-4"></path>
+    <path fill="#272055" d="M1-11Q-1-6 0 2L-1 7Q-3-7 1-11"></path>
+    <path fill="none" stroke="#564393" stroke-width="0.3" d="M3-10L4-2M-1-9Q-2-4-2 4"></path>
+    <path fill="url(#lock)" d="M-6-8Q-9 4-4 12L-4 6Q-3 9-1 10Q-5 4-3-7Z"></path>
+    <path fill="none" stroke="#564393" stroke-width="0.3" d="M-6-4Q-7 6-4 10"></path>
+  </g>
+  <g id="accessory">
+    <g transform="translate(-6 -5) rotate(-18)">
+      <path fill="#bba5ff" d="M0-4L1-1L4-1L2 1L2 4L0 2L-3 4L-2 1L-4-1L-1-1Z"></path>
+      <path fill="#fffde1" d="M0-3L.5-.5L3 0L.6.5L0 3L-.5.4L-3 0L-.5-.5Z"></path>
+    </g>
+  </g>
+  <g id="back-turn">
+    <path fill="url(#dome)" d="M-6 8C-15-3-9-13-1-13Q9-13 9-2Q10 10 1 11L-2 10L-5 13Z"></path>
+    <path fill="#564393" d="M-10-4Q-7-11 2-10L0-9L4-8L-1-8L-2-6L-2-8L-6-6L-5-8Z"></path>
+    <path fill="#bca8ff" d="M-8-7Q-6-10-2-10L-6-8L-5-9ZM-2-9L0-9L-1-8ZM1-10Q6-10 8-5Q5-9 1-10"></path>
+    <path fill="none" stroke="#564393" stroke-width="0.3" d="M-11 0Q-11-12 1-13Q9-12 10-4"></path>
+    <path fill="#272055" d="M-7-5Q-6 3-8 7Q-4 3-7-5M4-6Q7 0 4 9Q9 5 4-6"></path>
+  </g>
+</svg>

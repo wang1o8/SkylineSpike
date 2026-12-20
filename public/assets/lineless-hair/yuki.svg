@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-48 -24 96 104">
+  <defs>
+    <radialGradient id="dome" cx=".42" cy=".24" r=".66">
+      <stop stop-color="#728ab1"></stop>
+      <stop offset=".53" stop-color="#384868"></stop>
+      <stop offset="1" stop-color="#17243e"></stop>
+    </radialGradient>
+    <linearGradient id="lock" x1="0" y1=".4" x2=".98" y2=".6">
+      <stop stop-color="#728ab1"></stop>
+      <stop offset=".22" stop-color="#384868"></stop>
+      <stop offset=".6" stop-color="#17243e"></stop>
+      <stop offset="1" stop-color="#384868"></stop>
+    </linearGradient>
+  </defs>
+  <g id="back-hair">
+    <path fill="url(#lock)" d="M-10-4Q-13 7-6 10L-3 7L1 6L6-6Z"></path>
+    <g transform="translate(-26.099999999999998 45) scale(1 1)">
+      <path fill="url(#dome)" d="M-4-6Q6-5 3 6Q-7 4-4-6"></path>
+      <path fill="none" stroke="#728ab1" stroke-width="0.56" d="M-3-4Q2-3 3 4M-2-5Q2-4 3 0"></path>
+      <path fill="#c3d9fc" d="M-3-3L0-2L-2-2Z"></path>
+    </g>
+    <g transform="translate(-26.4 40) scale(-1 1)">
+      <path fill="url(#dome)" d="M-4-6Q6-5 3 6Q-7 4-4-6"></path>
+      <path fill="none" stroke="#728ab1" stroke-width="0.56" d="M-3-4Q2-3 3 4M-2-5Q2-4 3 0"></path>
+      <path fill="#c3d9fc" d="M-3-3L0-2L-2-2Z"></path>
+    </g>
+    <g transform="translate(-21.499999999999996 35) scale(1 1)">
+      <path fill="url(#dome)" d="M-4-6Q6-5 3 6Q-7 4-4-6"></path>
+      <path fill="none" stroke="#728ab1" stroke-width="0.56" d="M-3-4Q2-3 3 4M-2-5Q2-4 3 0"></path>
+      <path fill="#c3d9fc" d="M-3-3L0-2L-2-2Z"></path>
+    </g>
+    <g transform="translate(-21.8 30) scale(-1 1)">
+      <path fill="url(#dome)" d="M-4-6Q6-5 3 6Q-7 4-4-6"></path>
+      <path fill="none" stroke="#728ab1" stroke-width="0.56" d="M-3-4Q2-3 3 4M-2-5Q2-4 3 0"></path>
+      <path fill="#c3d9fc" d="M-3-3L0-2L-2-2Z"></path>
+    </g>
+    <g transform="translate(-16.9 25) scale(1 1)">
+      <path fill="url(#dome)" d="M-4-6Q6-5 3 6Q-7 4-4-6"></path>
+      <path fill="none" stroke="#728ab1" stroke-width="0.56" d="M-3-4Q2-3 3 4M-2-5Q2-4 3 0"></path>
+      <path fill="#c3d9fc" d="M-3-3L0-2L-2-2Z"></path>
+    </g>
+    <g transform="translate(-17.2 20) scale(-1 1)">
+      <path fill="url(#dome)" d="M-4-6Q6-5 3 6Q-7 4-4-6"></path>
+      <path fill="none" stroke="#728ab1" stroke-width="0.56" d="M-3-4Q2-3 3 4M-2-5Q2-4 3 0"></path>
+      <path fill="#c3d9fc" d="M-3-3L0-2L-2-2Z"></path>
+    </g>
+    <g transform="translate(-12.299999999999999 15) scale(1 1)">
+      <path fill="url(#dome)" d="M-4-6Q6-5 3 6Q-7 4-4-6"></path>
+      <path fill="none" stroke="#728ab1" stroke-width="0.56" d="M-3-4Q2-3 3 4M-2-5Q2-4 3 0"></path>
+      <path fill="#c3d9fc" d="M-3-3L0-2L-2-2Z"></path>
+    </g>
+    <g transform="translate(-12.600000000000001 10) scale(-1 1)">
+      <path fill="url(#dome)" d="M-4-6Q6-5 3 6Q-7 4-4-6"></path>
+      <path fill="none" stroke="#728ab1" stroke-width="0.56" d="M-3-4Q2-3 3 4M-2-5Q2-4 3 0"></path>
+      <path fill="#c3d9fc" d="M-3-3L0-2L-2-2Z"></path>
+    </g>
+    <g transform="translate(-7.7 5) scale(1 1)">
+      <path fill="url(#dome)" d="M-4-6Q6-5 3 6Q-7 4-4-6"></path>
+      <path fill="none" stroke="#728ab1" stroke-width="0.56" d="M-3-4Q2-3 3 4M-2-5Q2-4 3 0"></path>
+      <path fill="#c3d9fc" d="M-3-3L0-2L-2-2Z"></path>
+    </g>
+  </g>
+  <g id="front-hair">
+    <path fill="url(#dome)" d="M-6 8C-15-3-9-13-1-13Q9-13 9-2Q7-2 5-7Q5-2 0 1L1-3Q-3 2-2 10Q-5 7-4 1Z"></path>
+    <path fill="#728ab1" d="M-10-4Q-7-11 2-10L0-9L4-8L-1-8L-2-6L-2-8L-6-6L-5-8Z"></path>
+    <path fill="#c3d9fc" d="M-8-7Q-6-10-2-10L-6-8L-5-9ZM-2-9L0-9L-1-8ZM1-10Q6-10 8-5Q5-9 1-10"></path>
+    <path fill="none" stroke="#728ab1" stroke-width="0.3" d="M-11 0Q-11-12 1-13Q9-12 10-4"></path>
+    <path fill="url(#lock)" d="M4-10Q-3-9-5 2Q0-1 2-6L1-2Q5-5 4-10"></path>
+    <path fill="none" stroke="#c3d9fc" stroke-width="0.3" d="M3-9Q-1-8-4 0M4-9Q6-3 9-2"></path>
+    <path fill="url(#lock)" d="M-6-8Q-9 4-4 12L-4 6Q-3 9-1 10Q-5 4-3-7Z"></path>
+    <path fill="none" stroke="#728ab1" stroke-width="0.3" d="M-6-4Q-7 6-4 10"></path>
+  </g>
+  <g id="accessory">
+    <g transform="translate(-6 -5) rotate(-18)">
+      <path fill="#ffca60" d="M0-4L1-1L4-1L2 1L2 4L0 2L-3 4L-2 1L-4-1L-1-1Z"></path>
+      <path fill="#fffde1" d="M0-3L.5-.5L3 0L.6.5L0 3L-.5.4L-3 0L-.5-.5Z"></path>
+    </g>
+  </g>
+  <g id="back-turn">
+    <path fill="url(#dome)" d="M-6 8C-15-3-9-13-1-13Q9-13 9-2Q10 10 1 11L-2 10L-5 13Z"></path>
+    <path fill="#728ab1" d="M-10-4Q-7-11 2-10L0-9L4-8L-1-8L-2-6L-2-8L-6-6L-5-8Z"></path>
+    <path fill="#c3d9fc" d="M-8-7Q-6-10-2-10L-6-8L-5-9ZM-2-9L0-9L-1-8ZM1-10Q6-10 8-5Q5-9 1-10"></path>
+    <path fill="none" stroke="#728ab1" stroke-width="0.3" d="M-11 0Q-11-12 1-13Q9-12 10-4"></path>
+    <path fill="#384868" d="M-7-5Q-6 3-8 7Q-4 3-7-5M4-6Q7 0 4 9Q9 5 4-6"></path>
+  </g>
+</svg>

@@ -1,0 +1,256 @@
+[
+  {
+    "sideId": "ngoai_truyen_3",
+    "chapterNumber": 3,
+    "title": "Ngoại Truyện 03 — Giao Ước Sân Đèn Đêm",
+    "pair": ["Aoi", "Kaya"],
+    "featuredCast": ["Aoi", "Kaya", "Nana", "Sora", "Yuki"],
+    "unlockCondition": "Mở sau Chương 2 (Khuyến nghị đọc trước trận gặp Kurogane ở Chương 3)",
+    "estimatedReadTime": "11-14 phút",
+    "summary": "Vào một buổi tối cuối tuần tại sân bê-tông công viên gần ga tàu, Aoi tình cờ chạm mặt Kaya của Học viện Kurogane khi cả hai đang âm thầm tự rèn phản xạ hàng sau, mở ra cuộc trao đổi thẳng thắn giữa hai chốt chặn phòng thủ khác biệt.",
+    "episodes": [
+      {
+        "episodeId": "nt3_e1",
+        "episodeLabel": "NT3-1",
+        "title": "Chiếc Đèn Đường Góc Công Viên",
+        "scene": "night_court",
+        "dialogue": [
+          { "speaker": "Aoi", "emotion": "tired", "text": "Tám giờ mười lăm tối rồi... Sân bê-tông ngoài công viên này buổi tối vắng hẳn, chỉ còn mỗi cái bóng đèn cao áp góc phía bắc chớp nhẹ." },
+          { "speaker": "Aoi", "emotion": "self_critical", "text": "Cố thêm ba mươi quả nữa thôi. Hôm qua đấu tập với Akatsuki, quả đập dọc biên của Kaede sượt ngay qua mép cẳng tay mình. Rõ ràng mình đã đứng đúng hướng mà vẫn để bóng trượt đi." },
+          { "speaker": "Aoi", "emotion": "focused", "text": "(Tung bóng vào bức tường gạch cũ bên mép sân, hạ thấp trọng tâm đón quả bóng nảy ngược lại vào giữa hai cổ tay.) Một... hai... ba... Khỉ thật, quả thứ tư lại nảy lệch sang bên trái!" },
+          { "speaker": "Kaya", "emotion": "neutral", "text": "(Từ phía bên kia hàng rào lưới sắt ngăn đôi sân bóng rổ và sân bóng chuyền ngoài trời, tiếng bóng da nện xuống mặt bê-tông vang lên đều đặn.)" },
+          { "speaker": "Aoi", "emotion": "curious", "text": "Ủa, giờ này còn ai ra sân bên kia tập nữa à? Tiếng tiếp xúc bóng gọn và nặng ghê..." },
+          { "speaker": "Kaya", "emotion": "calm", "text": "Đừng đứng thẳng hai đầu gối lúc bóng bật ra từ tường như thế. Mặt bê-tông ngoài trời cứng hơn sàn gỗ nhà thi đấu, bóng nảy thấp hơn khoảng năm phân đấy." },
+          { "speaker": "Aoi", "emotion": "startled", "text": "Á! Giật cả mình... Cậu đứng sau hàng rào từ lúc nào thế?" },
+          { "speaker": "Kaya", "emotion": "casual", "text": "Tớ tập bên sân cạnh đây nãy giờ rồi. Nghe tiếng bóng cậu đập vào tường bị ngắt quãng liên tục, tớ đi vòng sang vòi nước uống sẵn tiện nhìn qua thôi." },
+          { "speaker": "Aoi", "emotion": "squinting", "text": "Đợi chút... Áo khoác thể thao màu than viền đỏ kia, với cái logo thêu ở ngực trái... Cậu là Kaya bên Học viện Kurogane đúng không?!" },
+          { "speaker": "Kaya", "emotion": "mild_surprise", "text": "Nhìn ra nhanh thế. À, còn cậu là cô bé mặc áo số sáu bên trường Hinatazaka. Hôm giải giao hữu đầu mùa tớ có ngồi trên khu vực khán đài xem trận các cậu gặp Shirayuki." },
+          { "speaker": "Aoi", "emotion": "nervous", "text": "Thật á?! Trận đó mình đỡ hỏng mất hai quả phát bóng xoáy đầu hiệp một, ngại chết đi được..." },
+          { "speaker": "Kaya", "emotion": "honest", "text": "Đoạn đầu cậu hơi cứng người thôi, nhưng nửa sau hiệp hai cậu chạy cứu được quả bóng dội chắn sát ghế trọng tài khá lỳ đấy. Cái đó không phải ai mới đánh chính thức cũng dám lao theo đâu." },
+          { "speaker": "Aoi", "emotion": "flustered", "text": "Cảm ơn... Nhưng sao người của Kurogane lại ra sân công viên bê-tông tập một mình giờ này? Trường các cậu có hẳn hai phòng tập trong nhà sáng đèn tới chín giờ tối mà." },
+          { "speaker": "Kaya", "emotion": "calm", "text": "Ở trường lúc nào cũng có tiếng còi của huấn luyện viên với tiếng đập bóng của Sora vang rền, đầu óc dễ bị cuốn theo nhịp người khác. Thỉnh thoảng tớ thích ra đây tập một mình cho yên tĩnh để nghe lại nhịp chân của chính mình." },
+          { "speaker": "Aoi", "emotion": "looking_down", "text": "Còn tớ thì vì ở trường không có nhiều thời gian tập thêm ngoài giờ. Nhà ở gần ga tàu ngay cạnh công viên này nên tối ăn cơm xong lại ôm bóng ra tập thêm một tiếng." },
+          { "speaker": "Kaya", "emotion": "observant", "text": "Tập nhiều là tốt, nhưng nãy giờ tớ nhìn cậu đập bóng vào tường hai mươi quả thì hết mười lăm quả cậu khóa cứng gót chân xuống đất. Tập sai tư thế một tiếng đồng hồ thì chỉ làm đầu gối mỏi thêm thôi." },
+          { "speaker": "Aoi", "emotion": "eager", "text": "Khóa gót chân là sao? Rõ ràng mình đã khuỵu gối hạ thấp người xuống rồi mà?" },
+          { "speaker": "Kaya", "emotion": "walking_over", "text": "Chỗ lưới sắt bên góc kia mở chốt được đấy. Nếu cậu không ngại tập chung với người trường đối thủ nửa tiếng, tớ sang chỉ cho một chút. Dù sao giờ này ở đây cũng chẳng có ai." },
+          { "speaker": "Aoi", "emotion": "hesitant_then_smile", "text": "Không ngại đâu! Nếu được một chốt chặn chính của Kurogane chỉ điểm thì tốt quá rồi còn gì!" }
+        ]
+      },
+      {
+        "episodeId": "nt3_e2",
+        "episodeLabel": "NT3-2",
+        "title": "Lắng Nghe Tiếng Giày Giậm Nhảy",
+        "scene": "night_court",
+        "dialogue": [
+          { "speaker": "Kaya", "emotion": "instructing", "text": "Cầm lấy quả bóng của cậu đi, đứng ở vạch trắng phía bên kia sợi dây lưới tạm này. Tớ đứng bên đây ném và đập nhẹ mô phỏng giống nhịp đối thủ tấn công." },
+          { "speaker": "Aoi", "emotion": "ready", "text": "Rồi, mình đứng vào vị trí phòng thủ giữa sân rồi." },
+          { "speaker": "Kaya", "emotion": "analytical", "text": "Trước khi tớ ném bóng, tự nhìn xuống hai bàn chân của cậu đi. Cậu đang dồn toàn bộ trọng lượng cơ thể lên hai gót chân hay mũi chân?" },
+          { "speaker": "Aoi", "emotion": "looking_down", "text": "À... hình như cả lòng bàn chân mình đặt bệt xuống đất, phần gót hơi nặng hơn một chút." },
+          { "speaker": "Kaya", "emotion": "matter_of_fact", "text": "Đó là lý do cậu luôn chậm nửa bước trước mấy cú đập chéo hoặc bỏ nhỏ bất ngờ. Khi gót chân dính xuống sàn, lúc cần bật sang trái hay lao lên trước, cơ thể cậu mất thêm một nhịp nhấc gót rồi mới đạp đất đi được." },
+          { "speaker": "Aoi", "emotion": "nod", "text": "Đúng thật, mấy lần thấy bóng rơi ngay trước mặt mà hai chân mình cứ như bị đóng đinh xuống sàn..." },
+          { "speaker": "Kaya", "emotion": "calm", "text": "Thử nhấc nhẹ hai gót chân lên khỏi mặt đất khoảng một đốt ngón tay thôi — vừa đủ để kẹp vừa tờ giấy mỏng dưới gót. Toàn bộ trọng tâm dồn lên phần ức bàn chân phía trước, hai đầu gối hơi hướng vào trong." },
+          { "speaker": "Aoi", "emotion": "adjusting", "text": "Như thế này hả? Ừm... hơi mỏi bắp chân một chút nhưng cảm giác người nhẹ hẳn đi." },
+          { "speaker": "Kaya", "emotion": "serious", "text": "Tiếp theo mới là phần quan trọng. Lúc chủ công đối phương chuẩn bị đập bóng, cậu thường nhìn vào đâu?" },
+          { "speaker": "Aoi", "emotion": "honest", "text": "Nhìn vào quả bóng trên không, rồi nhìn tay của người đập để đoán bóng bay sang trái hay sang phải." },
+          { "speaker": "Kaya", "emotion": "shaking_head", "text": "Nếu cậu chỉ nhìn quả bóng và cổ tay khi họ đang ở trên đỉnh lưới thì đã quá muộn rồi, nhất là khi đối đầu với những tay đập khỏe như Kaede bên Akatsuki hay Sora bên trường tớ. Bóng rời tay chưa tới nửa giây đã chạm sàn." },
+          { "speaker": "Aoi", "emotion": "curious", "text": "Vậy cậu nhìn vào đâu trước khi họ đánh?" },
+          { "speaker": "Kaya", "emotion": "explaining", "text": "Mắt cậu phải chia làm hai bước. Bước đầu là nhìn khoảng hở của chính hàng chắn đội mình: nếu hai tay chắn đội mình bịt kín đường chéo, thì xác suất bảy phần mười bóng sẽ đi dọc biên hoặc sượt mép tay chắn. Bước hai là nhìn và nghe tiếng giày giậm nhảy bước cuối của người đập." },
+          { "speaker": "Aoi", "emotion": "surprised", "text": "Nghe tiếng giày giậm nhảy á?" },
+          { "speaker": "Kaya", "emotion": "nod", "text": "Nếu bước giậm cuối cùng của họ đặt sát ngay dưới đường bóng và thân người thẳng đứng, họ sắp tung cú đập hết lực xuống sâu cuối sân. Còn nếu bước cuối của họ hơi hẫng lại, mũi chân xoay ngang, khả năng rất cao họ định đánh nhẹ qua đầu chắn hoặc bỏ nhỏ." },
+          { "speaker": "Aoi", "emotion": "impressed", "text": "Chưa từng có ai nói với mình chi tiết tới mức nghe tiếng bước chân cuối cùng như thế cả..." },
+          { "speaker": "Kaya", "emotion": "ready", "text": "Thử ngay đi. Lần này tớ sẽ vừa bước đà nhẹ vừa tung bóng đập thẳng sang hai bên. Cậu giữ gót chân nhấc nhẹ và nghe bước đặt chân của tớ trước khi vung tay." },
+          { "speaker": "Aoi", "emotion": "concentrated", "text": "(Dán mắt vào phần chân và hông của Kaya. Nghe tiếng đế giày miết gọn, mũi chân phải của Kaya hướng chéo sang bên trái.) Chéo sân rồi!" },
+          { "speaker": "Kaya", "emotion": "effort", "text": "(Đập nhẹ nhưng dứt khoát về góc trái sân Aoi.)" },
+          { "speaker": "Aoi", "emotion": "excited", "text": "(Hai gót chân đang nhấc sẵn lập tức đạp ngang sang trái hai bước, ghép hai cẳng tay đón bóng êm ru bay thẳng lên chính giữa gần lưới.) Đỡ được rồi! Bóng không hề bị văng đi chút nào!" },
+          { "speaker": "Kaya", "emotion": "slight_smile", "text": "Đường bóng bật lên thẳng và gọn đấy. Nhưng đừng vội mừng, quả vừa rồi tớ mới dùng bốn phần lực thôi. Làm lại mười quả liên tiếp với tốc độ nhanh hơn." },
+          { "speaker": "Aoi", "emotion": "determined", "text": "Bao nhiêu quả cũng được! Thêm lần nữa đi!" }
+        ]
+      },
+      {
+        "episodeId": "nt3_e3",
+        "episodeLabel": "NT3-3",
+        "title": "Áp Lực Đứng Sau Hai Ngôi Sao",
+        "scene": "night_court",
+        "dialogue": [
+          { "speaker": "Aoi", "emotion": "panting", "text": "Hộc... Ba mươi quả liên tiếp, hai cẳng tay tê rần đỏ ửng hết cả lên rồi. Nghỉ uống nước chút đã Kaya ơi." },
+          { "speaker": "Kaya", "emotion": "calm", "text": "Ừ, ngồi xuống băng ghế đá dưới tán cây kia đi. Đèn đường chiếu thẳng vào mắt nãy giờ hơi chói. Đây, chai nước khoáng dự phòng chưa khui của tớ." },
+          { "speaker": "Aoi", "emotion": "grateful", "text": "Cảm ơn cậu nhiều. Nãy giờ tập với cậu còn hiệu quả bằng cả tuần tự đập bóng vào tường luôn ấy." },
+          { "speaker": "Kaya", "emotion": "matter_of_fact", "text": "Tại cậu tiếp thu nhanh và chịu khó sửa ngay động tác chân thôi. Nhiều người nghe xong lý thuyết vẫn cứ giữ thói quen cũ vì sợ lúc vào trận không kịp nghĩ." },
+          { "speaker": "Aoi", "emotion": "quiet", "text": "Thật ra... không phải mình không sợ đâu. Càng gần tới mấy trận vòng loại quan trọng, mình càng thấy lo." },
+          { "speaker": "Kaya", "emotion": "curious", "text": "Lo gì cơ? Tớ thấy hàng công bên Hinatazaka dạo này đánh khá gắn kết mà. Hana bật tốt, chuyền hai Mio cũng bắt đầu đẩy nhịp nhanh hơn hẳn." },
+          { "speaker": "Aoi", "emotion": "confessing", "text": "Chính vì mọi người phía trên đều tiến bộ nhanh quá nên mình mới áp lực. Hồi đầu hè đội chỉ vừa đủ sáu người, mình làm chốt chặn hàng sau chủ yếu vì chẳng còn ai khác nhỏ người và chạy nhanh hơn. Giờ Kuroe mới vào chắn bóng rất sắc, Nana cũng tập thêm chuyền hai dự bị với phát bóng cực ổn..." },
+          { "speaker": "Aoi", "emotion": "looking_at_hands", "text": "Nhiều lúc nhìn bước một từ tay mình bật ra còn lảo đảo, mình cứ sợ tới một lúc nào đó khi gặp đội mạnh thật sự, chỉ vì một quả đỡ hỏng của mình mà công sức chắn bóng của Rin hay nỗ lực tấn công của Hana đổ sông đổ bể hết." },
+          { "speaker": "Kaya", "emotion": "silent", "text": "..." },
+          { "speaker": "Kaya", "emotion": "honest", "text": "Cậu nghĩ ở Kurogane thì không có áp lực đó à?" },
+          { "speaker": "Aoi", "emotion": "surprised", "text": "Hả? Kurogane là nhà vô địch khu vực mà, ai trong đội hình chính của các cậu chẳng giỏi sẵn rồi..." },
+          { "speaker": "Kaya", "emotion": "wry_smile", "text": "Đứng cạnh hai người như Sora và Yuki mới là áp lực khủng khiếp nhất đấy. Sora sở hữu cú đánh Xích Lưu Tinh gần như không thể đỡ nếu đối phương không đoán trước, còn Yuki tính toán từng milimét đường bóng như cái máy. Cả hai người đó lúc nào cũng mặc định rằng bóng sau lưng họ chắc chắn phải còn sống." },
+          { "speaker": "Aoi", "emotion": "listening", "text": "Tức là..." },
+          { "speaker": "Kaya", "emotion": "serious", "text": "Nếu tớ đỡ trượt một quả bước một, Yuki phải chạy lùi mất vị trí chuyền hai chuẩn, kéo theo Sora không đánh được nhịp sở trường. Đứng ở vị trí giữ nhịp phòng thủ hay chốt chặn thép, người ta không ghi tên mình lên bảng tỷ số khi ăn điểm, nhưng hễ mất điểm vì bóng rơi xuống sàn thì lỗi luôn hiện rõ nhất." },
+          { "speaker": "Aoi", "emotion": "empathetic", "text": "Nghe cậu nói xong tự dưng mình thấy nhẹ lòng hơn một chút... Hóa ra ai đứng ở tuyến sau cũng đều phải gánh cùng một nỗi lo như nhau." },
+          { "speaker": "Kaya", "emotion": "firm", "text": "Nhưng cũng chính vì vậy mà vị trí của tụi mình mới là thứ giữ cho cả đội không sụp đổ. Khi chủ công nản lòng vì bị chắn chết, một quả cứu bóng không tưởng từ hàng sau có thể kéo tinh thần cả năm người còn lại đứng dậy ngay lập tức." },
+          { "speaker": "Aoi", "emotion": "smile", "text": "Ừ! Giống như hôm gặp Akatsuki vậy, lúc mình lao người cứu được quả bóng sát băng ghế, tự dưng tiếng hét của cả đội vang hẳn lên." },
+          { "speaker": "Kaya", "emotion": "looking_at_watch", "text": "Chín giờ mười lăm rồi. Chắc tụi mình thu đồ dần thôi kẻo chín rưỡi đèn công viên tự ngắt. Trước khi về... Aoi, giải Khu Vực sắp tới nếu hai trường gặp nhau thật, cậu đã sẵn sàng đối đầu với hỏa lực của Kurogane chưa?" }
+        ],
+        "choice": {
+          "choiceKey": "nt3_e3_night_pact",
+          "prompt": "Dưới ánh đèn công viên sắp tắt, Aoi đáp lại câu hỏi của Kaya thế nào?",
+          "options": [
+            {
+              "optionId": "vow_dig_everything",
+              "label": "Tới ngày gặp nhau trên sân chính, mình sẽ đỡ sạch cả những cú đánh mạnh nhất của Kurogane cho cậu xem!",
+              "replyLine": { "speaker": "Kaya", "emotion": "pleased_smirk", "text": "Nói được thì nhớ làm được đấy. Nếu cậu đỡ nổi Xích Lưu Tinh của Sora, tớ cũng sẽ không để bóng của Hinatazaka chạm sàn bên tớ đâu." },
+              "rewards": { "gems": 40, "coins": 250, "bondPair": "aoi_kaya", "bondExp": 80 },
+              "setsFlag": "co_giao_uoc_san_dem"
+            },
+            {
+              "optionId": "vow_protect_team",
+              "label": "Mình sẽ không để bản thân trở thành mắt xích yếu nữa — hẹn cậu một trận sòng phẳng ở sân đấu lớn nhất!",
+              "replyLine": { "speaker": "Kaya", "emotion": "nod", "text": "Vậy mới xứng đáng là chốt chặn hàng sau chứ. Đừng để bị loại ở vòng ngoài trước khi gặp lại tớ đấy." },
+              "rewards": { "gems": 40, "exp": 250, "bondPair": "aoi_kaya", "bondExp": 80 },
+              "setsFlag": "co_giao_uoc_san_dem"
+            }
+          ]
+        }
+      },
+      {
+        "episodeId": "nt3_e4",
+        "episodeLabel": "NT3-4",
+        "title": "Chuyến Tàu Chín Giờ Rưỡi",
+        "scene": "night_court",
+        "dialogue": [
+          { "speaker": "Aoi", "emotion": "busy", "text": "Để mình giúp cậu tháo sợi dây lưới tạm bên sân cậu xuống luôn cho gọn. Cái chốt sắt này hơi rỉ sét nên kẹt cứng rồi nè." },
+          { "speaker": "Kaya", "emotion": "calm", "text": "Đưa tớ vặn cho, xoay ngược sang trái một chút là nó nhả ra ngay. Bóng của cậu là quả có vết mực đen chỗ van bơm đúng không?" },
+          { "speaker": "Aoi", "emotion": "nod", "text": "Đúng rồi, quả đó chị Hana ký hiệu riêng cho mình mượn về tập. Ủa, cậu đi lối cổng bắc về ga tàu à?" },
+          { "speaker": "Kaya", "emotion": "casual", "text": "Ừ, tớ bắt chuyến tàu chín giờ ba lăm về khu bên kia cầu. Hôm nay hướng dẫn cậu tập xong quên mất không kịp ghé tiệm sách mua quyển vở mới rồi." },
+          { "speaker": "Aoi", "emotion": "apologetic", "text": "Ôi chết thật, tại mình giữ cậu tập lâu quá..." },
+          { "speaker": "Kaya", "emotion": "reassuring", "text": "Không sao đâu, mai mua cũng được. Thật ra hôm nay tập cùng cậu vui hơn việc đứng đánh vào không khí một mình nhiều." },
+          { "speaker": "Nana", "emotion": "calling_from_afar", "text": "(Từ phía cổng công viên) Ơ, Aoi ơi! Tớ đi ngang qua từ lớp học thêm nhìn thấy dáng cậu ngoài sân đèn nên ghé vào... Ủa, bạn đi cùng cậu là ai thế?" },
+          { "speaker": "Aoi", "emotion": "slightly_flustered", "text": "À, Nana! Đây là... ừm, bạn cùng vị trí phòng thủ tớ tình cờ quen ở sân tập công viên." },
+          { "speaker": "Kaya", "emotion": "pulling_collar", "text": "(Kéo nhẹ khóa áo khoác che đi phần logo trường Kurogane trên ngực áo.) Chào em. Tớ tới giờ chạy ra ga rồi, hai người về cẩn thận nhé." },
+          { "speaker": "Nana", "emotion": "polite", "text": "Vâng, chào chị ạ! ...Này Aoi, chị ban nãy nhìn quen quen ghê, dáng người với cách vác túi bóng gọn gàng hệt như mấy vận động viên trường lớn ấy." },
+          { "speaker": "Aoi", "emotion": "smiling", "text": "Một người thầy bất đắc dĩ cực kỳ giỏi đấy Nana ạ. Thôi về nhanh đi, tối nay về tới nhà mình phải ghi hết mấy mẹo vừa học được vào sổ tay trước khi quên mất!" },
+          { "speaker": "Kaya", "emotion": "quiet_smile", "text": "(Vừa bước lên bậc thang ga tàu vừa ngoái nhìn lại ánh đèn sân công viên vừa tắt phụt.) Hẹn gặp lại ở nhà thi đấu Khu Vực, số sáu của Hinatazaka." }
+        ]
+      }
+    ]
+  },
+  {
+    "sideId": "ngoai_truyen_4",
+    "chapterNumber": 4,
+    "title": "Ngoại Truyện 04 — Khoảng Trống Dưới Mái Vòm",
+    "pair": ["Sora", "Yuki"],
+    "featuredCast": ["Sora", "Yuki", "Kaya", "Hana", "Mio"],
+    "unlockCondition": "Mở sau khi hoàn thành trận 3-11 (Khép lại Chương 3)",
+    "estimatedReadTime": "11-15 phút",
+    "summary": "Sau thất bại bất ngờ trước Hinatazaka ở trận giao hữu xếp hạt giống, Sora và Yuki đối mặt với áp lực nặng nề tại Học viện Kurogane và tự phá bỏ lối đánh rập khuôn để nâng điểm chuyền cao thêm mười lăm phân.",
+    "episodes": [
+      {
+        "episodeId": "nt4_e1",
+        "episodeLabel": "NT4-1",
+        "title": "Khán Đài Trống Sau Tiếng Còi",
+        "scene": "regional_arena",
+        "dialogue": [
+          { "speaker": "Sora", "emotion": "quiet", "text": "Nhà thi đấu rộng như thế này mà lúc mọi người về hết chỉ còn tiếng quạt thông gió kêu vo vo trên trần, nghe trống trải ghê." },
+          { "speaker": "Yuki", "emotion": "calm", "text": "Từ lúc tiếng còi hết trận vang lên tới giờ đã bốn mươi phút rồi đấy. Cậu còn định ngồi trên hàng ghế khán đài này tới lúc bảo vệ khóa cửa à?" },
+          { "speaker": "Sora", "emotion": "leaning_back", "text": "Chân vẫn còn hơi căng cơ nên lười đứng dậy thôi. Với lại... nhìn xuống khoảng sân số một bên dưới kia, tớ vẫn chưa thấy quen mắt khi điểm số cuối cùng trên bảng điện tử nghiêng về phía Hinatazaka." },
+          { "speaker": "Kaya", "emotion": "walking_up", "text": "Hai người vẫn còn ở đây thật này. Đội dự bị thu dọn đồ ra xe buýt hết rồi, huấn luyện viên bảo tôi lên gọi hai người xuống kẻo trễ giờ họp rút kinh nghiệm." },
+          { "speaker": "Yuki", "emotion": "taking_towel", "text": "Cảm ơn Kaya. Hôm nay cậu ngồi ngoài nghỉ dưỡng sức cổ tay, nhìn từ góc khán đài thấy trận vừa rồi bọn tớ hỏng ở chỗ nào?" },
+          { "speaker": "Kaya", "emotion": "honest", "text": "Nếu nói thẳng không né tránh thì hiệp một mọi người hơi xem nhẹ họ. Tới lúc chuyền hai bên đó đẩy nhịp Lam Tốc và tung cú Xích Kích xuyên qua khe chắn giữa, hàng sau không có người chỉ huy nên bị rối nhịp bọc lót." },
+          { "speaker": "Sora", "emotion": "frown", "text": "Không chỉ có thế đâu. Ở nửa cuối hiệp quyết định, tớ đánh hết sức rồi mà vẫn không dứt điểm dứt khoát được. Có hai quả cú Xích Lưu Tinh của tớ bị chạm mép tay chắn làm giảm lực, để hàng sau bên họ cứu lên phản công ngược." },
+          { "speaker": "Yuki", "emotion": "analytical", "text": "Tôi cũng có phần sai sót. Khi thấy bên đó bắt đầu đọc được nhịp chạy của cậu, tôi lại giữ nguyên độ cao đường chuyền cũ vì sợ đẩy cao hơn sẽ làm giảm tốc độ. Kết quả là điểm tiếp xúc bóng của cậu rơi đúng vào vùng tầm với tối đa của hai tay chắn Hinatazaka." },
+          { "speaker": "Kaya", "emotion": "serious", "text": "Cả hai người suốt một năm qua hiếm khi nào bị ép tới mức phải thay đổi bài đánh giữa trận như hôm nay. Toàn bộ chuỗi trận thắng ở khu vực trước đây đều giải quyết gọn trong hai hiệp bằng đúng công thức quen thuộc." },
+          { "speaker": "Sora", "emotion": "exhaling", "text": "Công thức quen thuộc... Nghe như bọn mình biến thành cái máy lặp đi lặp lại mỗi một bài tập vậy." },
+          { "speaker": "Yuki", "emotion": "looking_down", "text": "Thật ra điều khiến tôi suy nghĩ không phải là trận thua giao hữu này. Mà là vẻ mặt của các em dự bị trong phòng thay đồ lúc nãy. Tất cả đều im phăng phắc như thể bầu trời vừa sụp xuống chỉ vì thua một trận chưa tính vào bảng xếp hạng." },
+          { "speaker": "Sora", "emotion": "wry_smile", "text": "Tại người ta quen nhìn Kurogane lúc nào cũng thắng hai không trắng rồi mà. Tự nhiên thua một trận trước cái trường mùa xuân năm ngoái còn chưa đủ sáu người ra sân, ai mà chẳng sốc." },
+          { "speaker": "Kaya", "emotion": "standing_up", "text": "Nhưng thua lúc này còn may hơn thua ở vòng loại trực tiếp Khu Vực. Xuống xe đi, mọi người đang đợi ngoài bãi đỗ đấy." }
+        ]
+      },
+      {
+        "episodeId": "nt4_e2",
+        "episodeLabel": "NT4-2",
+        "title": "Thói Quen Của Kẻ Đứng Đầu",
+        "scene": "clubroom",
+        "dialogue": [
+          { "speaker": "Yuki", "emotion": "focused", "text": "Buổi tập chiều nay kết thúc sớm mười lăm phút để sửa lại giáo án tuần tới. Sora, cậu ở lại phòng chiến thuật một lát được không?" },
+          { "speaker": "Sora", "emotion": "curious", "text": "Có chuyện gì mà mặt nghiêm trọng thế? Lúc nãy trên sân tập thấy cậu cứ nhìn chằm chằm vào bảng thống kê mãi." },
+          { "speaker": "Yuki", "emotion": "pointing_board", "text": "Cậu nhìn cột tỷ lệ ghi điểm của cậu trong ba tháng gần đây đi. Tám mươi hai phần trăm các pha dứt điểm của Kurogane đều kết thúc ở cùng một độ cao và cùng một góc mở vai của cậu." },
+          { "speaker": "Sora", "emotion": "casual", "text": "Thì đó là tầm đánh hiệu quả nhất của tớ mà. Ghi điểm ổn định vậy chẳng phải rất tốt sao?" },
+          { "speaker": "Yuki", "emotion": "calm", "text": "Tốt khi đối thủ của chúng ta là những đội yếu hơn hoặc có tâm lý e dè trước danh tiếng của Kurogane. Nhưng hôm qua Hinatazaka không hề sợ cậu. Cô chủ công tên Hana với cặp phụ công bên đó nhìn thẳng vào mặt cậu mà bám theo từng bước chạy." },
+          { "speaker": "Sora", "emotion": "quiet", "text": "...Ừ. Lúc tớ nhảy lên nhìn qua mép lưới thấy ánh mắt của Hana bên kia, tự dưng tớ thấy nóng bừng cả người. Cảm giác đó khác hẳn những trận thắng dễ dãi mấy tháng nay." },
+          { "speaker": "Yuki", "emotion": "honest", "text": "Thú thật đi Sora, nửa năm gần đây khi bước vào sân đấu với các đội trong khu vực, cậu có còn thấy hồi hộp trước tiếng còi khai cuộc không?" },
+          { "speaker": "Sora", "emotion": "silent", "text": "..." },
+          { "speaker": "Sora", "emotion": "confessing", "text": "Không. Nhiều trận tớ chỉ mong đánh nhanh thắng gọn trong hai mươi phút rồi ra ngoài tháo băng cổ tay cho đỡ nóng. Thắng nhiều tới mức việc ra sân giống như đi làm thủ tục nộp bài tập vậy." },
+          { "speaker": "Yuki", "emotion": "soft_smile", "text": "Tôi cũng vậy. Tôi cứ chuyền đi chuyền lại những đường bóng chuẩn xác tới mức nhàm chán, chỉ để giữ sai số bằng không và bảo toàn chuỗi bất bại cho đội." },
+          { "speaker": "Sora", "emotion": "looking_up", "text": "Nhưng hôm qua lúc thấy cô chuyền hai Mio của họ liều lĩnh đẩy quả bóng sát lưới cho Hana lao vào đánh Xích Kích... tự nhiên tớ lại thấy ghen tị." },
+          { "speaker": "Yuki", "emotion": "surprised", "text": "Ghen tị với một đội vừa mới ghép đội hình á?" },
+          { "speaker": "Sora", "emotion": "grin", "text": "Chứ sao nữa! Họ đánh như thể mỗi quả bóng đều là cơ hội duy nhất để chứng minh mình có mặt trên sân. Còn bọn mình thì đánh như sợ làm rơi chiếc vương miện vô hình trên đầu." },
+          { "speaker": "Yuki", "emotion": "nod", "text": "Vậy thì vứt cái áp lực giữ chuỗi bất bại đó qua một bên đi. Trận thua hôm qua coi như xóa sạch số không ở cột thất bại rồi, từ hôm nay Kurogane bắt đầu lại từ vạch xuất phát giống hệt họ." },
+          { "speaker": "Sora", "emotion": "excited", "text": "Nói là làm đấy nhé! Tớ có một ý tưởng muốn thử ngay chiều nay: cậu có dám bỏ công thức chuyền an toàn để nâng điểm đặt bóng của Xích Lưu Tinh lên thêm mười lăm phân không?" }
+        ]
+      },
+      {
+        "episodeId": "nt4_e3",
+        "episodeLabel": "NT4-3",
+        "title": "Thêm Mười Lăm Phân Trên Bầu Trời Đỏ",
+        "scene": "gym_sunset",
+        "dialogue": [
+          { "speaker": "Kaya", "emotion": "astonished", "text": "Này hai người điên thật rồi à?! Nâng điểm đặt bóng cao thêm mười lăm phân mà lại đòi tốc độ chạy đà nhanh hơn một phần mười?!" },
+          { "speaker": "Yuki", "emotion": "focused", "text": "Muốn đánh xuyên qua hàng chắn đôi biết dùng Nhu Chắn thì không thể giữ mãi tầm bóng cũ. Nếu bóng cao hơn mười lăm phân và đẩy sát thời gian tiếp xúc, Sora sẽ đánh từ trên đỉnh bàn tay của họ dội thẳng xuống." },
+          { "speaker": "Sora", "emotion": "stretching", "text": "Đứng ngoài hỗ trợ tung bóng bước một cho tụi tớ đi Kaya. Mới nghe thì hơi liều nhưng tớ muốn biết trần giới hạn của bản thân nằm ở đâu!" },
+          { "speaker": "Kaya", "emotion": "sigh", "text": "Được rồi, hai người đã quyết thì tôi chiều. Đón bước một chuẩn đây!" },
+          { "speaker": "Yuki", "emotion": "alert", "text": "Chú ý nhịp chạy đà... Quả đầu tiên, nâng cao mười lăm phân!" },
+          { "speaker": "Sora", "emotion": "effort", "text": "(Chạy đà nhanh hơn thường lệ, bật hết sức vươn vai phải lên cao — nhưng quả bóng đi nhanh hơn dự tính một nhịp, chỉ sượt qua đầu ngón tay rơi thẳng vào lưới.) Khỉ thật, chậm mất nửa tích tắc!" },
+          { "speaker": "Yuki", "emotion": "analyzing", "text": "Không, lỗi ở lực đẩy cổ tay của tôi. Để đưa bóng lên cao thêm mười lăm phân trong cùng một khoảng thời gian bay, quỹ đạo bóng phải dốc hơn, tôi lại đẩy hơi ngang." },
+          { "speaker": "Kaya", "emotion": "tossing", "text": "Quả thứ hai! Đừng vội vặn cổ tay quá sớm Sora, nhảy lên tới đỉnh rồi hẵng mở vai!" },
+          { "speaker": "Sora", "emotion": "effort", "text": "(Quả thứ hai trúng vào phần gốc lòng bàn tay, bóng bay vọt ra tận ngoài đường biên cuối sân bên kia.) Lại dư lực quá rồi!" },
+          { "speaker": "Yuki", "emotion": "panting", "text": "Quả thứ ba... Quả thứ tư... Quả thứ năm..." },
+          { "speaker": "Kaya", "emotion": "concerned", "text": "Hai người tập hỏng bảy quả liên tiếp rồi đấy, mồ hôi ướt sũng cả sàn rồi. Hít thở chậm lại một phút đi kẻo chuột rút bây giờ." },
+          { "speaker": "Sora", "emotion": "laughing_breathless", "text": "Haha... Lâu lắm rồi mới thấy bắp đùi căng cứng như sắp nổ tung thế này! Khó thật sự luôn ấy Yuki, chỉ thêm một gang tay thôi mà cảm giác không gian trên lưới khác hoàn toàn." },
+          { "speaker": "Yuki", "emotion": "sweat_smile", "text": "Tay tôi cũng bắt đầu tê vì phải búng cổ tay mạnh hơn hẳn bình thường. Nhưng... quả thứ bảy lúc nãy, chỉ còn thiếu khoảng hai phân nữa là trùng khớp hoàn hảo." },
+          { "speaker": "Sora", "emotion": "determined", "text": "Làm lại lần nữa! Lần này tớ sẽ dùng bước giậm chân thứ hai dồn lực nhiều hơn để vươn thêm nửa đốt tay nữa." },
+          { "speaker": "Kaya", "emotion": "ready", "text": "Cẩn thận tiếp đất đấy! Bước một tới đây!" },
+          { "speaker": "Yuki", "emotion": "concentrated", "text": "(Hai đầu gối khuỵu sâu, ngón tay búng dứt khoát đẩy bóng bay vút lên như mũi tên hướng tới đỉnh cột ăng-ten.)" },
+          { "speaker": "Sora", "emotion": "focus", "text": "(Giậm chân bật nhảy. Ở độ cao cao hơn bình thường cả nửa gang tay, cánh tay phải vung xuống dứt khoát — tiếng bóng nổ chát chúa nện thẳng xuống sát vạch ba mét bên kia sân, nảy vọt lên gần chạm trần.)" },
+          { "speaker": "Kaya", "emotion": "wide_eyed", "text": "Độ dốc của quả vừa rồi... đứng từ góc hàng sau nhìn mà không kịp nhấc chân bước tới luôn!" },
+          { "speaker": "Sora", "emotion": "exhilarated", "text": "Vào tay rồi! Yuki! Bầu trời ở độ cao này thoáng đãng kinh khủng! Không thấy mép lưới vướng mắt chút nào luôn!" },
+          { "speaker": "Yuki", "emotion": "relieved_smile", "text": "Cuối cùng cũng căn được đúng nhịp. Nhưng duy trì được đường chuyền này suốt cả một trận đấu căng thẳng thì phải đòi hỏi sự ăn ý tuyệt đối của cả hai chúng ta." }
+        ],
+        "choice": {
+          "choiceKey": "nt4_e3_kurogane_vow",
+          "prompt": "Sau khi chạm tới độ cao mới của Xích Lưu Tinh, Yuki hỏi Sora về tâm thế của Kurogane khi tái đấu Hinatazaka:",
+          "options": [
+            {
+              "optionId": "enjoy_full_battle",
+              "label": "Không đánh vì cái mác bất bại nữa — hãy vào sân với tất cả sự phấn khích khi gặp một đối thủ ngang tài!",
+              "replyLine": { "speaker": "Yuki", "emotion": "warm_smile", "text": "Đồng ý. Lần đầu tiên sau rất lâu, tôi thật sự mong chờ ngày bốc thăm bảng đấu Giải Khu Vực." },
+              "rewards": { "gems": 45, "coins": 300, "bondPair": "sora_yuki", "bondExp": 85 },
+              "setsFlag": "co_duyen_no_kurogane"
+            },
+            {
+              "optionId": "reclaim_summit",
+              "label": "Chúng ta sẽ dùng đường bóng mới này đòi lại vị thế đỉnh cao bằng thực lực tuyệt đối của bộ ba!",
+              "replyLine": { "speaker": "Yuki", "emotion": "determined", "text": "Khi có thêm Kaya bọc lót phía sau, phiên bản Xích Lưu Tinh này sẽ không còn kẽ hở nào nữa." },
+              "rewards": { "gems": 45, "exp": 300, "bondPair": "sora_yuki", "bondExp": 85 },
+              "setsFlag": "co_duyen_no_kurogane"
+            }
+          ]
+        }
+      },
+      {
+        "episodeId": "nt4_e4",
+        "episodeLabel": "NT4-4",
+        "title": "Ánh Nắng Trước Ngày Khai Mạc",
+        "scene": "gym_morning",
+        "dialogue": [
+          { "speaker": "Kaya", "emotion": "energetic", "text": "Sáng nay cả đội tập hợp đủ trước giờ quy định mười phút luôn. Không khí trong phòng tập khác hẳn mấy hôm trước rồi nhỉ." },
+          { "speaker": "Yuki", "emotion": "calm", "text": "Sáng sớm nay liên đoàn vừa công bố sơ đồ phân nhánh Giải Vô Địch Khu Vực. Nếu không có biến cố lớn, hai nhánh đấu của chúng ta và Hinatazaka nằm hoàn toàn đối xứng nhau." },
+          { "speaker": "Sora", "emotion": "grin", "text": "Nghĩa là muốn gặp lại nhau thì cả hai đội đều phải vượt qua vòng bảng, tứ kết lẫn bán kết để đứng đối diện ở trận Chung kết đúng không?" },
+          { "speaker": "Kaya", "emotion": "thoughtful", "text": "Nhánh bên kia của Hinatazaka còn có Hoshizora đang chờ sẵn ở bán kết nữa đấy. Bộ ba năm nay của Hoshizora bật cao không kém gì chúng ta đâu." },
+          { "speaker": "Sora", "emotion": "confident", "text": "Kệ Hoshizora đi, tớ tin đám nhóc bên Hinatazaka sẽ không chịu gục trước khi kịp đấu lại với tụi mình một trận đủ người đâu. Nhất là cô chủ công nhỏ con nhưng nhảy như lò xo tên Hana ấy." },
+          { "speaker": "Yuki", "emotion": "looking_at_clipboard", "text": "Thôi, không ngồi đoán nhánh đối thủ nữa. Hôm nay cả đội tập ráp đội hình sáu người hoàn chỉnh với độ cao chuyền mới và bài phối hợp hàng sau của Kaya." },
+          { "speaker": "Sora", "emotion": "fired_up", "text": "Rõ! Nào các em dự bị bên sân đối diện, chuẩn bị tinh thần đỡ cú Xích Lưu Tinh phiên bản mới đi nhé, hôm nay chị không đánh nhẹ tay đâu!" }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,408 @@
+{
+  "chapterId": "ch2",
+  "chapterNumber": 2,
+  "title": "CH.02 — Bức Tường Và Ngọn Lửa",
+  "theme": "Hinatazaka bước vào giải liên trường mùa hè: vượt qua nỗi sợ hàng chắn cao ngất của Shirayuki bằng Bỏ Nhỏ và Tá Thủ Xuất Biên, rồi đối mặt ý chí năm cuối của Akatsuki.",
+  "unlockCondition": "Mở sẵn từ đầu (Khuyến nghị hoàn thành Chương 1 để kích hoạt nhánh thoại từ Lam Tốc hoặc Nhịp An Toàn)",
+  "episodes": [
+    {
+      "matchId": "ch2_m1",
+      "episodeLabel": "2-1",
+      "title": "Sân Tập Trường Shirayuki",
+      "opponentClub": "shirayuki",
+      "opponentDisplay": "CLB Nữ Sinh Shirayuki (Reika & Đội hình B)",
+      "difficulty": "normal",
+      "scene": "gym_morning",
+      "preDialogue": [
+        { "speaker": "Aoi", "emotion": "awed", "text": "Từ cổng trường đi vào đã thấy hai dãy hành lang sạch bóng rồi... Nhà thi đấu của trường nữ sinh Shirayuki còn có cả ban công quan sát trên tầng hai nữa kìa." },
+        { "speaker": "Nana", "emotion": "nervous", "text": "Chị Hana ơi, mấy bạn đang khởi động bên phần sân kia đều cao hơn tụi mình ít nhất nửa cái đầu..." },
+        { "speaker": "Rin", "emotion": "whisper", "text": "Nhìn số 7 bên đó đi, chưa cần nhảy mà giơ tay thẳng lên thôi đầu ngón tay đã thò qua mép trắng trên cùng của lưới rồi." },
+        { "speaker": "Reika", "emotion": "polite", "text": "Chào mừng các bạn Hinatazaka tới giao hữu trước thềm giải liên trường. Mình là Reika, phụ công của Shirayuki." },
+        { "speaker": "Hana", "emotion": "polite", "text": "Cảm ơn bạn đã thu xếp lịch tập cùng tụi mình. Hôm nay đội trưởng Sayaka chưa ra sân ạ?" },
+        { "speaker": "Reika", "emotion": "calm", "text": "Sayaka và Sena đang kiểm tra chỉ số thể lực định kỳ cùng huấn luyện viên. Sáng nay mình dẫn đội hình hai ra làm nóng cùng các bạn trước." },
+        { "speaker": "Mio", "emotion": "observant", "text": "Đội hình hai mà chiều cao trung bình đã xấp xỉ mét bảy mươi lăm... Nếu vào trận chính thức thì áp lực trên lưới sẽ lớn cỡ nào nữa." },
+        { "speaker": "Kuroe", "emotion": "steady", "text": "Đừng nhìn chiều cao của họ mãi. Người càng cao thì tốc độ xoay hông đổi hướng khi chạy chắn biên càng chậm. Cứ thử đánh vài pha để đo phản xạ của họ trước." },
+        {
+          "speaker": "Hana",
+          "emotion": "focused",
+          "ifFlag": "co_lam_toc",
+          "text": "Mio, tụi mình vẫn dùng nhịp Lam Tốc đã chốt ở trận Aoba nhé. Chắn cao thì càng phải đánh trước khi họ kịp đứng trụ giậm nhảy."
+        },
+        {
+          "speaker": "Hana",
+          "emotion": "focused",
+          "ifFlag": "co_giu_an_toan",
+          "text": "Mio, cứ giữ đường chuyền cao ổn định như ở trận Aoba để tớ kịp nhìn xem bàn tay họ khép hướng nào rồi hãy xử lý."
+        },
+        { "speaker": "Reika", "emotion": "smile", "text": "Nếu chuẩn bị xong rồi thì mời hai bên vào sân. Đội hình B nhưng bọn mình cũng giữ đúng kỷ luật chắn của Shirayuki đấy." },
+        { "speaker": "Aoi", "emotion": "ready", "text": "Tất cả đứng sâu một chút đề phòng bóng dội chắn bay ngược về vạch ba mét nhé!" }
+      ],
+      "postWinDialogue": [
+        { "speaker": "Reika", "emotion": "impressed", "text": "Tốc độ chuyển từ phòng thủ sang tấn công của các bạn nhanh hơn nhiều đội bóng cùng khu vực đấy. Hai pha phản công cuối hiệp bọn mình hoàn toàn không kịp khép hai người." },
+        { "speaker": "Rin", "emotion": "relieved", "text": "Thắng ván đầu tiên rồi, nhưng nãy giờ đánh trúng tay chắn của họ cũng muốn tê rần cổ tay luôn." },
+        { "speaker": "Aoi", "emotion": "panting", "text": "Có một quả bóng dội từ tay Reika bay thẳng về phía em nhanh kinh khủng, may mà kịp thu tay hất lên." },
+        { "speaker": "Mio", "emotion": "thoughtful", "text": "Mọi người đừng chủ quan. Chuyền hai bên này nãy giờ chỉ chuyền bóng biên rất đơn giản, họ chưa dùng tới bài đánh của đội hình chính đâu." },
+        { "speaker": "Reika", "emotion": "nod", "text": "Đúng như bạn nói. Chiều nay khi Sena hoàn thành bài kiểm tra và ra đứng lưới, các bạn sẽ thấy rõ thế nào là hàng chắn thực thụ của Shirayuki." },
+        { "speaker": "Kuroe", "emotion": "calm", "text": "Nghỉ trưa ăn nhẹ đi. Buổi chiều mới là bài kiểm tra khó chịu nhất từ đầu hè tới giờ." }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Reika", "emotion": "helpful", "text": "Khi đứng đối diện với tay chắn cao hơn mình một gang tay, đừng cố vung vai hết sức đập cắm xuống sân — bóng sẽ cắm thẳng vào lòng bàn tay chắn và dội ngược lại ngay." },
+        { "speaker": "Hana", "emotion": "biting_lip", "text": "Hai quả cuối tớ lại ham đập mạnh vào giữa lưới nên bị chặn đứng tại chỗ..." },
+        { "speaker": "Kuroe", "emotion": "analytical", "text": "Chỉnh lại điểm nhắm cao hơn một chút. Thay vì đập xuống sàn, hãy đánh hướng ra nửa cuối sân hoặc vào mép ngoài tay chắn." }
+      ]
+    },
+    {
+      "matchId": "ch2_m2",
+      "episodeLabel": "2-2",
+      "title": "Cánh Cửa Khép Kín",
+      "opponentClub": "shirayuki",
+      "opponentDisplay": "CLB Shirayuki (Sena & Reika)",
+      "difficulty": "normal",
+      "scene": "gym_morning",
+      "preDialogue": [
+        { "speaker": "Sena", "emotion": "calm", "text": "Xin lỗi để các bạn đợi. Mình là Sena, phụ công chính của Shirayuki. Ván này mình sẽ trực tiếp kèm mũi tấn công biên trái của các bạn." },
+        { "speaker": "Hana", "emotion": "observant", "text": "Cô ấy bước chân rộng mà nhẹ tênh... Không ồn ào chút nào nhưng khoảng cách từ giữa sân ra cột biên chỉ mất đúng hai bước sải." },
+        { "speaker": "Rin", "emotion": "tense", "text": "Này Hana, cẩn thận đấy. Lúc Sena giơ hai tay qua lưới trong lúc khởi động, khoảng trống để lọt bóng gần như bằng không." },
+        { "speaker": "Mio", "emotion": "nervous", "text": "Nếu Sena bám sát biên trái ngay từ đầu, mình thử đẩy bóng vào giữa cho Rin hoặc sang biên phải cho Kuroe trước nhé?" },
+        { "speaker": "Sena", "emotion": "flat", "text": "Dù các bạn có đẩy sang đâu, nhiệm vụ của mình và Reika là khép kín toàn bộ nửa trên mặt lưới. Mời giao bóng." },
+        { "speaker": "Hana", "emotion": "steady", "text": "Cứ chuyền cho tớ vài quả đầu đi Mio. Không tự mình chạm vào bức tường đó một lần thì không biết nó dày tới đâu." },
+        { "speaker": "Aoi", "emotion": "alert", "text": "Em đứng chếch ngay sau lưng chị Hana để sẵn sàng bọc lót nếu bóng bị chắn dội về!" },
+        { "speaker": "Nana", "emotion": "worried", "text": "Cố lên chị Hana... Nhưng đừng cố quá sức mà đau cổ tay nhé." },
+        { "speaker": "Sena", "emotion": "focused", "text": "Reika, giữ vị trí trung tâm. Chỉ cần thấy số 4 lấy đà, lập tức khép sang bên trái cùng mình." }
+      ],
+      "postWinDialogue": [
+        { "speaker": "Sena", "emotion": "surprised", "text": "Không ngờ các bạn chịu được áp lực bị chắn hai lần liên tiếp đầu ván mà vẫn bình tĩnh đổi hướng bóng sang biên phải." },
+        { "speaker": "Hana", "emotion": "shaking_hand", "text": "Trời ơi, nhìn bề ngoài điềm tĩnh thế mà lực chắn của Sena nặng kinh khủng... Ba quả đầu tớ cảm giác như đập trúng cửa sắt đóng sập trước mặt." },
+        { "speaker": "Mio", "emotion": "exhaling", "text": "May mà lúc đó Kuroe hô bảo chuyển bóng ra biên phải chứ nếu tớ cố chuyền thêm cho Hana chắc cậu mất bình tĩnh luôn rồi." },
+        { "speaker": "Kuroe", "emotion": "calm", "text": "Đó là giải pháp tình thế khi Sena dồn sang trái. Nhưng nếu gặp Sayaka — đội trưởng của họ — đứng sẵn ở biên còn lại thì bài chuyển cánh sẽ bị bít nốt." },
+        { "speaker": "Sena", "emotion": "nod", "text": "Nhận xét chuẩn xác. Khi Sayaka vào sân, chiều cao ở cả hai biên của Shirayuki đều tương đương nhau. Để xem các bạn tính sao." }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Sena", "emotion": "flat", "text": "Mỗi lần bị mình chắn trúng một quả, ở pha sau cậu lại cố nhảy sớm hơn và vung tay mạnh hơn nữa. Điều đó chỉ làm quỹ đạo bóng dễ đoán hơn thôi." },
+        { "speaker": "Hana", "emotion": "frustrated", "text": "Chết tiệt... Bị khóa cứng ở biên trái nên tớ cứ đâm đầu muốn phá thẳng xuyên qua tay họ bằng sức." },
+        { "speaker": "Kuroe", "emotion": "serious", "text": "Ngồi xuống nghỉ đi. Cố dùng sức đọ với người cao hơn mình mười phân là tự đẩy mình vào thế thua. Vào phòng chiến thuật bàn cách khác." }
+      ]
+    },
+    {
+      "matchId": "ch2_m3",
+      "episodeLabel": "2-3",
+      "title": "Khoảng Trống Sau Lưng Chắn",
+      "opponentClub": "shirayuki",
+      "opponentDisplay": "CLB Shirayuki (Sayaka & Sena - Đấu Thử Nghiệm)",
+      "difficulty": "normal",
+      "scene": "clubroom",
+      "preDialogue": [
+        { "speaker": "Kuroe", "emotion": "analytical", "text": "Nhìn lên sơ đồ sân này đi. Trong hai ván vừa rồi, mỗi khi Sena và Reika nhảy chắn đôi ở biên, vị trí đứng của ba người hàng sau Shirayuki như thế nào?" },
+        { "speaker": "Nana", "emotion": "observant", "text": "Em có ghi lại ở đây ạ! Hai người hai bên lùi sát gần vạch cuối sân để đón bóng đập chéo, còn người giữa cũng lùi khá sâu." },
+        { "speaker": "Aoi", "emotion": "realizing", "text": "Khoan đã... Nếu ba người hàng sau đều lùi sâu chờ bóng mạnh, còn hai tay chắn nhảy cao hết tầm ngay sát lưới..." },
+        { "speaker": "Hana", "emotion": "thinking", "text": "Thì ngay phía sau lưng Sena, từ mép lưới ra tới vạch ba mét, hoàn toàn không có ai đứng che!" },
+        { "speaker": "Rin", "emotion": "excited", "text": "À! Là Bỏ Nhỏ! Nhưng mà bên Shirayuki không ngu đâu, hễ thấy mình khựng lại định đẩy bóng nhẹ là hàng sau họ lao lên đón ngay." },
+        { "speaker": "Mio", "emotion": "focused", "text": "Vậy điều kiện bắt buộc là động tác chạy đà và vung vai của Hana phải giống hệt như sắp đập hết lực, chỉ giảm lực ở đầu ngón tay ngay khoảnh khắc chạm bóng." },
+        { "speaker": "Hana", "emotion": "determined", "text": "Động tác giả toàn thân... Tức là ép Sena nhảy cao hết cỡ trước đã, rồi mới đẩy nhẹ bóng qua đầu ngón tay của cô ấy." },
+        { "speaker": "Sayaka", "emotion": "polite", "text": "(Gõ cửa bước vào hành lang phòng họp) Xin chào, mình là Sayaka, đội trưởng Shirayuki. Mình đã xong bài kiểm tra và sẵn sàng vào sân cùng Sena cho ván chiều." },
+        { "speaker": "Hana", "emotion": "polite", "text": "Vâng, tụi mình cũng vừa bàn xong phương án. Rất mong được học hỏi từ đội trưởng Shirayuki." },
+        { "speaker": "Sayaka", "emotion": "warm", "text": "Nghe Sena bảo các bạn rất biết cách xoay chuyển thế trận. Chiều nay bọn mình sẽ giữ nguyên hàng chắn đôi cao nhất để kiểm tra nhé." },
+        { "speaker": "Rin", "emotion": "grin", "text": "Chuẩn bị tinh thần đi Hana, ván này thử dùng chiêu Bỏ Nhỏ vừa bàn xem tường tuyết có lung lay không!" }
+      ],
+      "postWinDialogue": [
+        { "speaker": "Sayaka", "emotion": "impressed", "text": "Quả Bỏ Nhỏ ở điểm hai mươi đó rất kín. Lúc thấy vai của bạn số 4 xoay ra sau hết cỡ, mình và Sena đều giậm nhảy hết lực nên hoàn toàn mất đà quay lại." },
+        { "speaker": "Sena", "emotion": "quiet", "text": "Từ lúc bóng vượt qua đầu ngón tay mình cho tới khi rơi xuống ngay sau vạch hai mét, không ai kịp chạy lên." },
+        { "speaker": "Hana", "emotion": "exhaling", "text": "Hồi hộp muốn chết... Sợ nhất là gõ nhẹ quá bóng không qua nổi lưới, hoặc mạnh quá bay thẳng vào tay hàng sau của họ." },
+        { "speaker": "Nana", "emotion": "happy", "text": "Nhưng nhìn vẻ mặt bất ngờ của cả hàng chắn Shirayuki lúc đó thích thật đấy chị Hana!" },
+        { "speaker": "Sayaka", "emotion": "calm", "text": "Tuy nhiên, các bạn nghĩ Shirayuki sẽ đứng yên nhìn các bạn Bỏ Nhỏ mãi sao? Ván tới bọn mình sẽ điều chỉnh vị trí hàng sau ngay." }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Sayaka", "emotion": "calm", "text": "Khi cậu định Bỏ Nhỏ, tốc độ bước chạy cuối cùng của cậu bị chậm lại rõ rệt để giữ thăng bằng. Chỉ cần nhìn nhịp chân đó là hàng sau bên mình đã đoán trước và bước lên đón rồi." },
+        { "speaker": "Hana", "emotion": "sigh", "text": "Lộ ngay từ bước giậm nhảy cuối cùng luôn sao... Khó giữ cùng một nhịp chạy thật đấy." }
+      ]
+    },
+    {
+      "matchId": "ch2_m4",
+      "episodeLabel": "2-4",
+      "title": "Bỏ Nhỏ Và Tá Thủ Xuất Biên",
+      "opponentClub": "shirayuki",
+      "opponentDisplay": "CLB Shirayuki (Yumi & Reika - Đội Hình Bọc Lót)",
+      "difficulty": "normal",
+      "scene": "gym_sunset",
+      "preDialogue": [
+        { "speaker": "Yumi", "emotion": "warm", "text": "Ván thứ tư trong ngày rồi, mình là Yumi phụ trách cánh phải và bọc lót gần lưới. Ván này mình sẽ đứng sát vạch ba mét ngay sau lưng Sena." },
+        { "speaker": "Mio", "emotion": "tense", "text": "Họ kéo một người đứng chết ngay sau tay chắn rồi... Như vậy Bỏ Nhỏ vào khu vực trung tâm không còn tác dụng nữa." },
+        { "speaker": "Rin", "emotion": "annoyed", "text": "Đứng trước thì chắn kín mít, đứng sau thì chặn hết Bỏ Nhỏ. Đánh với đội vừa cao vừa kỷ luật thế này bực mình thật!" },
+        { "speaker": "Kuroe", "emotion": "analytical", "text": "Không hẳn là hết đường. Khi Yumi dâng lên bịt khoảng trống Bỏ Nhỏ, nửa sân phía sau bên cánh phải của họ bị mỏng đi một người." },
+        { "speaker": "Hana", "emotion": "thinking", "text": "Nhưng muốn đưa bóng ra nửa sân sau thì vẫn phải vượt qua bốn bàn tay chắn của Sayaka và Sena trước mặt..." },
+        { "speaker": "Kuroe", "emotion": "calm", "text": "Không cần vượt qua trên đầu. Hãy đánh thẳng vào mép ngoài bàn tay chắn — kỹ thuật Tá Thủ Xuất Biên." },
+        { "speaker": "Hana", "emotion": "curious", "text": "Cố ý đánh cho bóng chạm vào ngón tay út của Sena để bóng đổi hướng bay vọt ra ngoài vạch biên dọc hả?" },
+        { "speaker": "Mio", "emotion": "realizing", "text": "Nếu tay chắn đứng cao hơn lưới nhiều, diện tích bàn tay họ lại chính là mục tiêu lớn nhất để mình tận dụng!" },
+        { "speaker": "Yumi", "emotion": "smile", "text": "Nghe có vẻ hai bạn bên đó lại nghĩ ra phương án mới rồi. Vào sân thử luôn đi nào." },
+        { "speaker": "Aoi", "emotion": "ready", "text": "Nếu bóng có lỡ bật ngược lại thay vì ra ngoài biên, tụi em ở dưới sẽ đón đỡ lại để chị Hana đánh quả thứ hai!" }
+      ],
+      "postWinDialogue": [
+        { "speaker": "Yumi", "emotion": "applaud", "text": "Biết lợi dụng chính chiều cao của tay chắn để đánh bật ra ngoài biên... Ở điểm mười tám, pha Tá Thủ Xuất Biên đó trúng mép tay mình bay thẳng ra khán đài luôn." },
+        { "speaker": "Reika", "emotion": "smile", "text": "Làm mình với Yumi lúc chắn phải rụt tay lại vào giây cuối vì sợ bị lợi dụng nữa chứ." },
+        { "speaker": "Hana", "emotion": "grin", "text": "Càng sợ bị chạm tay mà rụt lại thì khe giữa hai người lại càng hở rộng cho tớ đánh thẳng xuống!" },
+        { "speaker": "Rin", "emotion": "impressed", "text": "Từ Bỏ Nhỏ chuyển sang đánh chạm tay chắn ra ngoài, đúng là biến điểm mạnh của Shirayuki thành cái bẫy ngược lại họ." },
+        { "speaker": "Mio", "emotion": "steady", "text": "Cả hai bên đều đang thăm dò giới hạn của nhau. Ván cuối cùng chắc chắn Sayaka sẽ tung toàn bộ đội hình chính." }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Yumi", "emotion": "helpful", "text": "Để đánh Tá Thủ Xuất Biên thành công, phải hướng bóng chếch ra ngoài vạch biên ngang tầm ngón tay ngoài cùng. Nếu đánh hơi thấp hoặc vào giữa lòng bàn tay, bóng sẽ dội thẳng xuống sân các bạn." },
+        { "speaker": "Hana", "emotion": "nod", "text": "Tớ đánh thấp quá nên hai lần bóng đập thẳng vào cổ tay Sena bật ngược về." }
+      ]
+    },
+    {
+      "matchId": "ch2_m5",
+      "episodeLabel": "2-5",
+      "title": "Phá Vỡ Hàng Chắn Tuyết Trắng",
+      "opponentClub": "shirayuki",
+      "opponentDisplay": "CLB Shirayuki Toàn Đội (Sayaka, Sena, Reika & Yumi)",
+      "difficulty": "normal",
+      "scene": "gym_sunset",
+      "preDialogue": [
+        { "speaker": "Sayaka", "emotion": "serious", "text": "Ván cuối cùng khép lại buổi tập huấn cùng Hinatazaka. Đội hình chính thức của Shirayuki — mình, Sena, Reika và Yumi — sẽ chơi hết khả năng." },
+        { "speaker": "Sena", "emotion": "focused", "text": "Từ lúc bước vào hè tới giờ chưa có đội nào khiến tụi mình phải thay đổi vị trí bọc lót nhiều như hôm nay. Cứ giữ đúng nhịp của các bạn đi." },
+        { "speaker": "Hana", "emotion": "calm", "text": "Vai hơi mỏi nhưng cảm giác bóng trên đầu ngón tay rất rõ. Mio, ván này sẽ là bài kiểm tra xem tụi mình có thể đánh thắng một đội mạnh hơn hẳn về thể hình không." },
+        { "speaker": "Mio", "emotion": "determined", "text": "Không chỉ có biên trái. Rin và Kuroe hôm nay phối hợp đánh giữa cũng đã giữ chân Reika khá tốt rồi." },
+        { "speaker": "Rin", "emotion": "eager", "text": "Nếu Sena cứ chăm chăm chạy ra biên kèm Hana, tớ sẽ lao thẳng vào giữa đánh nhanh cho họ biết tay!" },
+        { "speaker": "Aoi", "emotion": "focused", "text": "Hàng sau bên mình cũng lùi sâu thêm chút nữa, mọi quả bóng dội từ tay chắn Shirayuki em sẽ cố cứu hết." },
+        { "speaker": "Nana", "emotion": "supportive", "text": "Em cũng sẵn sàng vào sân thay phát bóng hoặc bọc lót bất cứ lúc nào ạ!" }
+      ],
+      "choice": {
+        "choiceKey": "ch2_m5_pha_chan_shirayuki",
+        "prompt": "Ở nửa sau ván đấu khi điểm số bám đuổi sát nút, Hinatazaka cần chốt một đòn chủ đạo để phá vỡ hàng chắn đôi của Sayaka và Sena:",
+        "options": [
+          {
+            "optionId": "chon_bo_nho_lien_hoan",
+            "label": "Giả vờ lấy đà đập mạnh rồi liên tục Bỏ Nhỏ sau tay chắn, kéo hàng sau Shirayuki dâng lên trước khi đánh sâu.",
+            "replyLine": { "speaker": "Hana", "emotion": "focused", "text": "Hiểu rồi! Chỉ cần làm hàng sau họ do dự giữa bước lên và lùi lại, cả mặt sân sẽ mở ra." },
+            "rewards": { "bondPair": "hana_rin", "bondExp": 55, "coins": 240 },
+            "setsFlag": "co_doc_vai_bo_nho"
+          },
+          {
+            "optionId": "chon_hu_cong_giua_luoi",
+            "label": "Cho Rin đánh Hư Công liên tục ngay trước mặt chuyền hai, kéo Sena kẹt ở giữa để Hana đối đầu chắn đơn.",
+            "replyLine": { "speaker": "Rin", "emotion": "determined", "text": "Cứ giao việc làm mồi nhử cho tớ! Tớ sẽ nhảy thật hết cỡ để Sena không dám rời mắt khỏi giữa lưới!" },
+            "rewards": { "bondPair": "mio_rin", "bondExp": 55, "exp": 240 },
+            "setsFlag": "co_hu_cong_thanh_thao"
+          }
+        ]
+      },
+      "postWinDialogue": [
+        { "speaker": "Sayaka", "emotion": "warm", "text": "25-23. Chiến thắng rất đẹp, Hinatazaka. Các bạn chứng minh rằng chiều cao có thể gây khó dễ, nhưng không thể định đoạt kết quả nếu thiếu sự linh hoạt." },
+        { "speaker": "Sena", "emotion": "nod", "text": "Cuối trận mình bị kéo giữa hai phương án đánh biên và giữa lưới tới mức chậm nửa nhịp. Đó là bài học rất tốt cho hàng chắn Shirayuki." },
+        { "speaker": "Yumi", "emotion": "smile", "text": "Tuần tới khai mạc vòng bảng giải liên trường rồi. Nhánh của các bạn gặp Akatsuki phải không?" },
+        { "speaker": "Hana", "emotion": "curious", "text": "Vâng, đội Akatsuki của chị Kaede. Nghe nói họ đánh tốc độ và phòng thủ rất lì." },
+        { "speaker": "Sayaka", "emotion": "serious", "text": "Không chỉ lì đâu. Thế hệ năm ba của Akatsuki đặt toàn bộ tâm huyết vào mùa hè cuối cùng này. Chuẩn bị tinh thần đối mặt áp lực tâm lý thật kỹ nhé." },
+        { "speaker": "Mio", "emotion": "grateful", "text": "Cảm ơn lời khuyên của đội trưởng Sayaka. Hẹn gặp lại Shirayuki ở giải đấu chính thức." }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Sayaka", "emotion": "calm", "text": "Các bạn đã tìm ra cách làm rối đội hình của Shirayuki, nhưng lại thiếu kiên nhẫn khi điểm số lên tới hai mươi. Đừng vội dứt điểm khi bước một còn lệch." },
+        { "speaker": "Kuroe", "emotion": "reflective", "text": "Đúng là ở hai điểm cuối tụi mình hơi nóng vội dứt điểm thay vì đẩy bóng sâu kéo lại thế trận." }
+      ]
+    },
+    {
+      "matchId": "ch2_m6",
+      "episodeLabel": "2-6",
+      "title": "Ngọn Gió Lắc Từ Akatsuki",
+      "opponentClub": "akatsuki",
+      "opponentDisplay": "CLB Akatsuki (Fuyumi & Hinata)",
+      "difficulty": "normal",
+      "scene": "gym_morning",
+      "preDialogue": [
+        { "speaker": "Hinata_Aka", "emotion": "energetic", "text": "Chào Hinatazaka! Nghe tin các bạn mới thắng giao hữu với tụi cao kều bên Shirayuki xong hả? Hôm nay tụi mình xin phép qua sân các bạn làm một trận làm quen trước ngày khai mạc!" },
+        { "speaker": "Hana", "emotion": "smile", "text": "Ồ, bạn cũng tên giống mình à? Hai đứa trùng tên mà lại đều đánh chủ công nữa chứ." },
+        { "speaker": "Hinata_Aka", "emotion": "grin", "text": "Đúng rồi! Bên trường tớ mọi người hay gọi tên đầy đủ hoặc gọi luôn là Hinata của Akatsuki cho khỏi nhầm. Nhưng trên sân thì tớ không nhường bản sao của mình đâu nha!" },
+        { "speaker": "Fuyumi", "emotion": "calm", "text": "Xin lỗi vì bạn ấy nói hơi nhiều. Mình là Fuyumi. Hôm nay đội trưởng Kaede bận họp ban tổ chức giải nên tụi mình đi trước với nhóm trẻ." },
+        { "speaker": "Aoi", "emotion": "observant", "text": "Nana, nhìn cách Fuyumi khởi động phát bóng kìa... Cô ấy không lấy đà nhảy cao để đập mạnh như Toma bên Aoba." },
+        { "speaker": "Nana", "emotion": "curious", "text": "Cô ấy chỉ bước ba bước ngắn rồi vỗ gọn vào tâm bóng, cổ tay giữ cứng đơ không hề gập xuống..." },
+        { "speaker": "Kuroe", "emotion": "alert", "text": "Đó là phát bóng Phiêu Phát — phát bóng không xoáy. Vì bóng không quay quanh trục nên khi gặp luồng không khí nó sẽ lắc sang trái phải rất đột ngột." },
+        { "speaker": "Fuyumi", "emotion": "focused", "text": "Nhận ra sớm đấy. Nhưng biết lý thuyết với đón được bóng ngoài sân là hai chuyện khác nhau. Mời vào vị trí!" },
+        { "speaker": "Aoi", "emotion": "determined", "text": "Tất cả đứng tách nhau đều ra, mắt nhìn thẳng vào bóng chứ đừng đoán trước điểm rơi!" }
+      ],
+      "postWinDialogue": [
+        { "speaker": "Fuyumi", "emotion": "nod", "text": "Mấy quả đầu các bạn hơi lúng túng khi bóng chệch hướng ngay trước mặt, nhưng từ giữa ván libero bên bạn đã bước chân theo bóng rất dứt khoát." },
+        { "speaker": "Aoi", "emotion": "panting", "text": "Đúng là đáng sợ thật... có một quả chỉ còn cách tay em một gang tay mà tự nhiên nó rớt hẫng xuống một đoạn!" },
+        { "speaker": "Hinata_Aka", "emotion": "pouting", "text": "Mà công nhận cậu bật nhảy cũng cao ghê đấy Hana! Cú đập chéo của cậu đọ lực với tớ không kém chút nào." },
+        { "speaker": "Hana", "emotion": "casual", "text": "Cậu cũng vung tay nhanh lắm. Nhưng hình như Akatsuki vẫn còn một chủ công nữa chưa ra sân đúng không?" },
+        { "speaker": "Fuyumi", "emotion": "calm", "text": "Ừ, cả đội trưởng Kaede lẫn Noa — hậu bối năm nhất rất triển vọng của bọn mình — đều chưa đánh." }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Fuyumi", "emotion": "helpful", "text": "Với bóng Phiêu Phát không xoáy, nhiều người bị đánh lừa vì thấy bóng bay nhẹ nên đứng im chờ bóng tới ngực. Đúng ra phải bước chân theo sát bóng và dùng phần thân trên ổn định đỡ." },
+        { "speaker": "Nana", "emotion": "regret", "text": "Em đứng chôn chân tới giây cuối mới giơ tay ra nên bóng đập vào mép ngoài cẳng tay văng mất..." }
+      ]
+    },
+    {
+      "matchId": "ch2_m7",
+      "episodeLabel": "2-7",
+      "title": "Chủ Công Năm Nhất",
+      "opponentClub": "akatsuki",
+      "opponentDisplay": "CLB Akatsuki (Noa & Renka)",
+      "difficulty": "normal",
+      "scene": "gym_sunset",
+      "preDialogue": [
+        { "speaker": "Noa", "emotion": "serious", "text": "Tôi là Noa, năm nhất của Akatsuki. Chị Kaede bảo tôi cần va chạm trực tiếp với những đội vừa thắng Shirayuki để chuẩn bị cho đội hình mùa sau." },
+        { "speaker": "Renka", "emotion": "polite", "text": "Còn mình là Renka, phụ trách hàng sau và chuyền hai phụ khi đội hình xáo trộn. Rất mong các bạn đánh thật nghiêm túc." },
+        { "speaker": "Rin", "emotion": "surprised", "text": "Năm nhất mà đứng giữa lưới nhìn điềm tĩnh thế... Cánh tay của Noa cũng săn chắc ghê." },
+        { "speaker": "Kuroe", "emotion": "observant", "text": "Noa có góc chạy đà rất rộng ở cả hai biên, giống với phong cách đánh toàn sân. Đừng để cô ấy có không gian chạy ba bước thoải mái." },
+        { "speaker": "Mio", "emotion": "focused", "text": "Ván này Nana cũng tập đứng sau nhiều hơn để hỗ trợ bước hai nếu bóng nảy từ cú đập của Noa văng ra biên nhé." },
+        { "speaker": "Nana", "emotion": "nod", "text": "Vâng, em đã nhớ khẩu hiệu gọi bóng rồi, sẽ không để chị bị thiếu người bọc lót đâu." },
+        { "speaker": "Noa", "emotion": "focused", "text": "Nào, tôi bắt đầu đây. Để xem hàng chắn đã từng cản được Shirayuki có theo kịp nhịp đánh của tôi không!" },
+        { "speaker": "Hana", "emotion": "steady", "text": "Rin, Kuroe, giữ chắc hàng chắn giữa trước đã!" }
+      ],
+      "postWinDialogue": [
+        { "speaker": "Noa", "emotion": "frustrated", "text": "Hai lần liên tiếp mình định đánh chéo sâu đều bị phụ công số 5 bên đó khép tay đúng góc... Họ đọc hướng vai của mình nhanh hơn mình tưởng." },
+        { "speaker": "Renka", "emotion": "calm", "text": "Tại vì vai trái của em mở hơi sớm khi muốn đánh chéo đấy Noa. Hinatazaka đã tập nhìn vai rất kỹ từ trận Kaze và Shirayuki rồi." },
+        { "speaker": "Rin", "emotion": "grin", "text": "Ồ, vậy ra Noa mới năm nhất mà đã đánh nặng tay cỡ đó rồi. Mùa sau gặp lại chắc phiền phức to." },
+        { "speaker": "Noa", "emotion": "respect", "text": "Hôm nay cảm ơn hai phụ công của các bạn. Tôi đã biết mình cần sửa gì rồi." }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Noa", "emotion": "calm", "text": "Các bạn dồn hai người khóa đường chéo của tôi nhưng lại để hở hoàn toàn đường dọc biên. Chỉ cần xoay nhẹ cổ tay là tôi ghi điểm thẳng xuống vạch biên ngay." },
+        { "speaker": "Rin", "emotion": "biting_lip", "text": "Mình khép vào giữa hơi sâu quá, không che nổi sát cột ăng-ten..." }
+      ]
+    },
+    {
+      "matchId": "ch2_m8",
+      "episodeLabel": "2-8",
+      "title": "Bản Lĩnh Năm Cuối Cấp",
+      "opponentClub": "akatsuki",
+      "opponentDisplay": "CLB Akatsuki (Kaede & Renka)",
+      "difficulty": "normal",
+      "scene": "gym_sunset",
+      "preDialogue": [
+        { "speaker": "Kaede", "emotion": "calm", "text": "Chào Hinatazaka. Hôm nay mình mới kịp sắp xếp sang xem các bạn đấu tập. Chỉ còn hai ngày nữa là bước vào giải liên trường rồi." },
+        { "speaker": "Hana", "emotion": "respectful", "text": "Chị là đội trưởng Kaede đúng không ạ? Nghe mọi người kể rất nhiều về chị." },
+        { "speaker": "Kaede", "emotion": "gentle_smile", "text": "Đừng gọi nghe trang trọng quá. Tôi cũng chỉ là một học sinh năm ba muốn đánh hết mình trong mùa hè cuối cùng trước khi ôn thi đại học thôi." },
+        { "speaker": "Mio", "emotion": "whisper", "text": "Nhìn băng quấn cổ chân và ngón tay của chị Kaede kìa... Chắc chị ấy tập luyện cường độ cao lắm." },
+        { "speaker": "Kaede", "emotion": "steady", "text": "Ván tập cuối trước khi vào giải chính thức, để tôi đứng sân cùng các em nhỏ bên Akatsuki một ván nhé. Coi như làm quen trước khi có thể gặp nhau ở vòng loại trực tiếp." },
+        { "speaker": "Renka", "emotion": "determined", "text": "Chị Kaede vào sân là nhịp độ hàng sau bọn mình ổn định hẳn lên. Hinatazaka chuẩn bị đón trận đánh căng nhất từ đầu tuần đi!" },
+        { "speaker": "Aoi", "emotion": "tense", "text": "Chị Kaede đứng nhận bước một cực kỳ gọn... Cảm giác như bóng cứ hướng về nửa sân của chị ấy là lập tức biến thành đường chuyền hoàn hảo cho chuyền hai." },
+        { "speaker": "Hana", "emotion": "focused", "text": "Đừng để bị áp lực bởi danh tiếng của đàn chị. Tụi mình cứ đánh đúng những gì đã rèn suốt hai tuần qua!" }
+      ],
+      "postWinDialogue": [
+        { "speaker": "Kaede", "emotion": "panting_smile", "text": "Khá lắm. Không hề chùn tay khi đối diện với người nhiều kinh nghiệm hơn. Thậm chí những pha xử lý bóng xấu cuối ván của các bạn cũng rất tỉnh táo." },
+        { "speaker": "Hana", "emotion": "exhaling", "text": "Nhưng chị Kaede ơi... lúc tụi em dẫn hai điểm cuối mà chị vẫn bình thản gỡ từng điểm một, thật sự rất đáng sợ." },
+        { "speaker": "Kaede", "emotion": "calm", "text": "Năm cuối rồi, thắng thua không còn làm tay mình run nữa, chỉ sợ mình đánh thiếu trách nhiệm với đồng đội thôi. Hai ngày nữa gặp nhau ở nhà thi đấu nhé." },
+        { "speaker": "Mio", "emotion": "serious", "text": "Chị Kaede hoàn toàn khác những đối thủ trước. Khi trận đấu chính thức có áp lực loại trực tiếp, Akatsuki sẽ còn đáng gờm hơn nhiều." }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Kaede", "emotion": "serious", "text": "Khi tỉ số đang bám đuổi, các em mắc lỗi phát bóng hỏng rồi mất luôn tinh thần ở hai pha tiếp theo. Người năm cuối khác người mới ở chỗ: lỗi xong một quả là bỏ qua ngay, tuyệt đối không mang tâm lý tội lỗi sang điểm sau." },
+        { "speaker": "Mio", "emotion": "quiet", "text": "...Em hiểu rồi ạ. Quả phát bóng lỗi đó cứ lởn vởn trong đầu khiến em chuyền vội ở pha sau." }
+      ]
+    },
+    {
+      "matchId": "ch2_m9",
+      "episodeLabel": "2-9",
+      "title": "Chuỗi Mất Điểm Tâm Lý",
+      "opponentClub": "akatsuki",
+      "opponentDisplay": "CLB Akatsuki (Kaede & Fuyumi - Vòng Liên Trường Ván 1)",
+      "difficulty": "hard",
+      "scene": "regional_arena",
+      "preDialogue": [
+        { "speaker": "Nana", "emotion": "tense", "text": "Trận Tứ kết Giải Liên Trường Mùa Hè chính thức bắt đầu rồi... Bên kia lưới, Akatsuki đang khởi động với tinh thần cao ngút." },
+        { "speaker": "Fuyumi", "emotion": "focused", "text": "Lần này không còn là đấu tập nữa, Hinatazaka. Mục tiêu của mình là cắt đứt bước một của các bạn ngay từ lượt phát bóng đầu tiên." },
+        { "speaker": "Kaede", "emotion": "steady", "text": "Đánh đúng bài bản của Akatsuki thôi cả đội. Không để sót bất kỳ quả bóng nào ở hàng sau." },
+        { "speaker": "Hana", "emotion": "sweat", "text": "Sao đầu ván mà tay chân mọi người có vẻ nặng hơn hôm gặp Shirayuki nhỉ..." },
+        { "speaker": "Aoi", "emotion": "anxious", "text": "Em hơi căng thẳng khi nghe tiếng cổ vũ của cả trường Akatsuki trên khán đài..." },
+        { "speaker": "Rin", "emotion": "tense", "text": "Đừng nhìn lên khán đài nữa, tập trung vào vạch phát bóng kìa! Fuyumi sắp tung Phiêu Phát rồi!" },
+        { "speaker": "Mio", "emotion": "biting_lip", "text": "Bị dẫn liền bốn điểm rồi... Tớ phải bình tĩnh lại mới chuyền cho mọi người được." },
+        { "speaker": "Kuroe", "emotion": "calm", "text": "Xin hội ý hay tự kéo lại nhịp trên sân ngay từ điểm này đây. Tuyệt đối không để chuỗi mất điểm kéo dài thêm." }
+      ],
+      "postWinDialogue": [
+        { "speaker": "Hana", "emotion": "panting", "text": "Cuối cùng cũng cắt được mạch lên điểm của Fuyumi và lật ngược lại cuối ván một... Nãy bị dẫn tới 6 điểm mà tim muốn rớt ra ngoài." },
+        { "speaker": "Aoi", "emotion": "relieved", "text": "Em xin lỗi mọi người... đầu ván em đỡ hỏng liền hai quả làm cả đội cuống theo." },
+        { "speaker": "Kuroe", "emotion": "steady", "text": "Sửa được ngay giữa ván là tốt rồi. Nhưng ván hai Akatsuki chắc chắn sẽ đẩy cường độ lên gấp đôi vì đây có thể là trận cuối cùng của năm ba." }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Kaede", "emotion": "serious", "text": "Ba pha hỏng bước một liên tiếp kéo theo sự im lặng trên sân — đó là dấu hiệu của đội bóng sụp đổ tâm lý. Khi đồng đội đánh hỏng, người còn lại phải hét lên kéo tinh thần lại ngay." },
+        { "speaker": "Hana", "emotion": "clenched_fist", "text": "Đừng im lặng nữa cả đội! Thua ván đầu rồi nhưng trận đấu đánh ba thắng hai vẫn còn cơ hội." }
+      ]
+    },
+    {
+      "matchId": "ch2_m10",
+      "episodeLabel": "2-10",
+      "title": "Giằng Co Điểm Hai Tư",
+      "opponentClub": "akatsuki",
+      "opponentDisplay": "CLB Akatsuki (Kaede, Hinata & Renka - Ván 2)",
+      "difficulty": "hard",
+      "scene": "regional_arena",
+      "preDialogue": [
+        { "speaker": "Hinata_Aka", "emotion": "panting", "text": "Hinatazaka dai thật đấy! Chị Kaede ơi, bên đó đỡ được cả ba quả đập dọc biên của em rồi!" },
+        { "speaker": "Kaede", "emotion": "focused", "text": "Không sao, cứ đánh sâu vào góc chữ A tiếp đi. Đến một lúc nào đó chân của libero bên kia cũng sẽ mỏi." },
+        { "speaker": "Aoi", "emotion": "breathless", "text": "Đầu gối bên trái xước nhẹ rồi nhưng không đau đâu... Miễn là bóng chưa chạm sàn thì em vẫn lao theo được!" },
+        { "speaker": "Rin", "emotion": "fierce", "text": "Aoi cứu bóng bằng cả thân mình như thế rồi, tụi mình ở trên lưới không được phép đánh hời hợt!" },
+        { "speaker": "Mio", "emotion": "determined", "text": "Tỉ số đang 23-23. Lần này bóng tới tay, mình sẽ không chọn đường chuyền an toàn chỉ để cầu hòa nữa." },
+        { "speaker": "Renka", "emotion": "tense", "text": "Họ bắt đầu đẩy nhịp lên cao ở điểm 24! Chị Kaede, cẩn thận cánh phải!" },
+        {
+          "speaker": "Hana",
+          "emotion": "steady",
+          "ifFlag": "co_doc_vai_bo_nho",
+          "text": "Hàng thủ Akatsuki đang lùi sát vạch để phòng đập mạnh — Mio, nhớ bài Bỏ Nhỏ vừa học từ trận Shirayuki không?"
+        },
+        {
+          "speaker": "Rin",
+          "emotion": "steady",
+          "ifFlag": "co_hu_cong_thanh_thao",
+          "text": "Họ đang dồn người sang kèm Hana! Mio, đẩy bóng cho tớ hoặc dùng tớ làm Hư Công để mở toang cánh cho Hana!"
+        }
+      ],
+      "postWinDialogue": [
+        { "speaker": "Kaede", "emotion": "amazed", "text": "Pha cứu bóng bằng mu bàn tay của Aoi ở điểm 24-24 đã xoay chuyển hoàn toàn tinh thần hai đội... Bóng chuyền đúng là môn thể thao của những quả bóng không chịu rơi." },
+        { "speaker": "Aoi", "emotion": "crying_happy_slight", "text": "Bàn tay hơi sưng rồi nhưng mà... cứu được rồi chị Hana ơi!" },
+        { "speaker": "Hana", "emotion": "hugging_shoulder", "text": "Làm tốt lắm Aoi. Chỉ còn một ván quyết định cuối cùng nữa thôi. Mọi người uống nước lau mồ hôi nhanh lên!" }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Kaede", "emotion": "calm", "text": "Ở điểm số 24-24, sự do dự của chuyền hai khiến bóng bay cao nhưng thiếu lực, tạo điều kiện cho chắn đôi của Akatsuki khép kín hoàn toàn." },
+        { "speaker": "Mio", "emotion": "reflective", "text": "Mình đã sợ bị lỗi ở điểm quyết định nên không dám đẩy bóng nhanh... Lần tới ở thời khắc cuối phải tin tưởng đồng đội tuyệt đối." }
+      ]
+    },
+    {
+      "matchId": "ch2_m11",
+      "episodeLabel": "2-11",
+      "title": "Ngọn Đuốc Để Lại",
+      "opponentClub": "akatsuki",
+      "opponentDisplay": "CLB Akatsuki Toàn Lực (Ván 3 Quyết Định)",
+      "difficulty": "hard",
+      "scene": "regional_arena",
+      "preDialogue": [
+        { "speaker": "Kaede", "emotion": "serious", "text": "Ván ba quyết định. Đối với tôi và mấy đứa năm ba bên Akatsuki, nếu thua ván này thì mùa giải cấp ba chính thức khép lại ở đây." },
+        { "speaker": "Hinata_Aka", "emotion": "determined", "text": "Bọn em không muốn thấy chị Kaede phải rời giải sớm thế này đâu! Lên thôi cả đội!" },
+        { "speaker": "Renka", "emotion": "focused", "text": "Fuyumi giữ phát bóng, còn mình và Noa sẽ theo kèm chặt mọi pha chạy đà của Hinatazaka!" },
+        { "speaker": "Hana", "emotion": "calm", "text": "Nghe lời chị Kaede nói mà tự nhiên mình hiểu sức nặng của mỗi điểm số lúc này. Không thể đánh hời hợt hay thương hại được — tôn trọng họ nhất chính là đánh hết sức." },
+        { "speaker": "Mio", "emotion": "steady", "text": "Đúng vậy. Mọi bài tập suốt mùa hè tới giờ, từ bước một trước Aoba tới Tá Thủ Xuất Biên trước Shirayuki, tất cả dồn hết vào ván mười lăm điểm này." },
+        { "speaker": "Kuroe", "emotion": "focused", "text": "Cẩn thận quả phát bóng đầu tiên của Fuyumi. Aoi và Hana đứng sát nhau một chút hỗ trợ bước một." },
+        { "speaker": "Rin", "emotion": "ready", "text": "Sẵn sàng rồi. Vào sân giải quyết sòng phẳng với Akatsuki thôi!" }
+      ],
+      "choice": {
+        "choiceKey": "ch2_m11_loi_hen_akatsuki",
+        "prompt": "Trận đấu khép lại với cái bắt tay đầy trân trọng bên lưới. Kaede nhìn thẳng vào mắt các thành viên Hinatazaka trước khi rời sân:",
+        "options": [
+          {
+            "optionId": "nhan_loi_gui_gam",
+            "label": "Chúng em sẽ mang theo quyết tâm của Akatsuki để thách đấu cả Học viện Kurogane!",
+            "replyLine": { "speaker": "Kaede", "emotion": "moved_smile", "text": "Vậy thì tôi giao phần còn lại của mùa hè này cho Hinatazaka đấy. Khi nào các em đấu ở Giải Khu Vực, cả đội Akatsuki sẽ ngồi hàng ghế đầu cổ vũ." },
+            "rewards": { "bondPair": "hana_aoi", "bondExp": 65, "coins": 300 },
+            "setsFlag": "co_loi_hen_akatsuki"
+          },
+          {
+            "optionId": "tri_an_bai_hoc",
+            "label": "Chính Akatsuki đã dạy tụi em cách giữ bình tĩnh và không bỏ cuộc ở những điểm số cuối!",
+            "replyLine": { "speaker": "Kaede", "emotion": "warm", "text": "Các em còn tiến xa hơn tụi tôi nhiều. Hãy giữ lấy ngọn lửa gắn kết này cho tới cuối giải đấu nhé." },
+            "rewards": { "bondPair": "hana_aoi", "bondExp": 55, "exp": 300 },
+            "setsFlag": "co_ton_trong_akatsuki"
+          }
+        ]
+      },
+      "postWinDialogue": [
+        { "speaker": "Kaede", "emotion": "peaceful", "text": "16-14... Hết thật rồi. Cảm ơn các em vì một trận đấu không có lấy một giây phút hời hợt." },
+        { "speaker": "Hinata_Aka", "emotion": "wiping_tears", "text": "Chết tiệt... thua sát nút hai điểm thế này tức phát khóc luôn rồi. Nhưng mà năm sau Noa với tớ sẽ tập mạnh hơn nữa để đòi lại món nợ này!" },
+        { "speaker": "Noa", "emotion": "bow", "text": "Hẹn gặp lại vào mùa giải mới, Hinatazaka. Còn bây giờ, các bạn nhớ đánh bại luôn cả Seiran và Kurogane đấy." },
+        { "speaker": "Hana", "emotion": "serious", "text": "Cảm ơn Akatsuki rất nhiều. Tụi em sẽ không dừng lại ở đây." },
+        { "speaker": "Nana", "emotion": "quiet_sad", "text": "Nhìn các chị năm ba bên Akatsuki thu dọn túi đồ mà tự nhiên em thấy thương quá... Bóng chuyền học đường khốc liệt thật." },
+        { "speaker": "Kuroe", "emotion": "calm", "text": "Vì mỗi năm chỉ có một mùa hè nên ai cũng đánh như lần cuối cùng. Và ở vòng tới, đối thủ của tụi mình sẽ là Seiran — đội bóng nổi tiếng lạnh lùng nhất khu vực." },
+        { "speaker": "Mio", "emotion": "determined", "text": "Nghỉ ngơi hồi phục chân tay đi mọi người. Từ ngày mai, mình phải chuẩn bị cách đối phó với lối chơi phân tích dữ liệu của Seiran rồi." }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Kaede", "emotion": "gentle", "text": "Trong ván mười lăm điểm ngắn ngủi, bất kỳ một lỗi phát bóng hay chuyền hỏng nào cũng rất khó gỡ lại. Hãy tập trung cao độ ngay từ ba điểm đầu tiên và đừng để Akatsuki dẫn trước." },
+        { "speaker": "Aoi", "emotion": "clenched_fist", "text": "Thua ở điểm 13-15... Lần sau tuyệt đối không để mất điểm sớm ở đầu ván ba nữa." }
+      ]
+    }
+  ]
+}

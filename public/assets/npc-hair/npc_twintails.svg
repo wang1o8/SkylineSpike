@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 -24 48 64">
+  <g id="back-hair">
+    <path fill="#__HAIR_SHADE__" stroke="#__OUTLINE__" stroke-width="1.15" stroke-linejoin="round" d="M-9 -6 C-17 -5 -21 4 -17 14 C-14 11 -13 14 -11 11 C-10 6 -8 2 -7 -4 Z"/>
+    <path fill="#__HAIR_DEEP__" stroke="#__OUTLINE__" stroke-width="1.05" d="M2 -7 C7 -5 10 3 8 11 C6 9 4 5 2 -3 Z"/>
+  </g>
+  <g id="front-hair">
+    <path fill="#__HAIR_BASE__" stroke="#__OUTLINE__" stroke-width="1.15" stroke-linejoin="round" d="M-9 0 C-11 -9 -5 -14 1 -13 C7 -13 10 -7 9 -1 L6 -4 L4 0 L1 -5 L-1 0 L-4 -4 L-6 6 C-8 4 -9 2 -9 0 Z"/>
+    <path fill="#__HAIR_LIGHT__" opacity="0.46" d="M-6 -9 Q0 -12 6 -8 Q0 -10 -6 -7 Z"/>
+  </g>
+  <g id="accessory">
+    <circle cx="-9.5" cy="-5.2" r="2.3" fill="#__ACC_MAIN__" stroke="#__OUTLINE__" stroke-width="1.0"/>
+  </g>
+  <g id="back-turn">
+    <path fill="#__HAIR_SHADE__" stroke="#__OUTLINE__" stroke-width="1.15" stroke-linejoin="round" d="M-9 -6 C-17 -5 -21 4 -17 14 C-14 11 -13 14 -11 11 C-10 6 -8 2 -7 -4 Z"/>
+    <path fill="#__HAIR_DEEP__" stroke="#__OUTLINE__" stroke-width="1.05" d="M2 -7 C7 -5 10 3 8 11 C6 9 4 5 2 -3 Z"/>
+  </g>
+</svg>

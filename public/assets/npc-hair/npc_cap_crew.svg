@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 -24 48 64">
+  <g id="back-hair">
+    <path fill="#__HAIR_DEEP__" stroke="#__OUTLINE__" stroke-width="1.1" d="M-9 -3 C-10 2 -8 6 -4 7 L1 6 L2 -3 Z"/>
+  </g>
+  <g id="front-hair">
+    <path fill="#__HAIR_BASE__" stroke="#__OUTLINE__" stroke-width="1.1" d="M-8 -2 L-7 3 L-4 4 L-3 -1 L3 -2 L6 -2 L5 -5 L-7 -5 Z"/>
+  </g>
+  <g id="accessory">
+    <path fill="#__ACC_MAIN__" stroke="#__OUTLINE__" stroke-width="1.15" stroke-linejoin="round" d="M-9 -4 C-10 -12 -3 -15 3 -14 C8 -13 10 -8 9 -4 Z"/>
+    <path fill="#__ACC_SHADE__" stroke="#__OUTLINE__" stroke-width="1.1" stroke-linejoin="round" d="M-9 -4 L15 -3.6 Q11 -1.5 3 -2.2 L-9 -2.5 Z"/>
+  </g>
+  <g id="back-turn">
+    <path fill="#__HAIR_DEEP__" stroke="#__OUTLINE__" stroke-width="1.1" d="M-9 -3 C-10 2 -8 6 -4 7 L1 6 L2 -3 Z"/>
+  </g>
+</svg>

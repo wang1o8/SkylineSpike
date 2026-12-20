@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-48 -24 96 104">
+  <defs>
+    <linearGradient id="silk" x1="0" y1="0" x2=".9" y2=".5">
+      <stop stop-color="#ab68af"/><stop offset=".17" stop-color="#63357c"/>
+      <stop offset=".49" stop-color="#35204e"/><stop offset=".84" stop-color="#211435"/>
+      <stop offset="1" stop-color="#562963"/>
+    </linearGradient>
+    <radialGradient id="crown" cx=".49" cy=".26" r=".62">
+      <stop stop-color="#80539d"/><stop offset=".55" stop-color="#482663"/>
+      <stop offset="1" stop-color="#201432"/>
+    </radialGradient>
+    <path id="curl" fill="url(#silk)" d="M-3-10C-17-23 3-24 4-17C1-22-14-20-2-11Z"/>
+  </defs>
+  <g id="back-hair" transform="scale(1 1.09) skewX(-24)">
+    <path fill="url(#silk)" d="M7-5C10 11 3 19 7 33Q4 30 3 24C2 46-10 48-6 70Q-13 61-8 46Q-16 60-11 64C-22 59-19 42-17 36Q-22 42-20 52C-29 34-8 18-11 1Q-10-15 7-5Z"/>
+    <path fill="#1c0f31" d="M-6-1C-2 21-21 43-14 58C-15 38 2 37 1 8Z"/>
+    <path fill="#72428a" d="M-11 2C-6 18-26 34-19 47C-23 31-3 21-11 2M-9 12C-9 30-23 49-11 62C-20 48-4 29-9 12"/>
+    <path fill="#c07bc0" d="M-19 28Q-25 40-20 49Q-24 39-19 28M-12 33Q-19 50-14 56Q-17 47-12 33M-10 2Q-13 13-18 21Q-11 12-10 2"/>
+    <path fill="none" stroke="#9856a5" stroke-width=".33" d="M-9 4C-14 17-26 25-22 38M-5 16C-3 30-22 49-10 60M-11 38C-9 53-19 63-4 66M-14 48Q-13 59-4 61"/>
+  </g>
+  <g id="front-hair">
+    <use href="#curl"/>
+    <path fill="url(#crown)" d="M-9 12C-11 8-15-3-9-9C-4-15 7-14 9-5L10 1Q7-1 6-5Q7-2 7-1Q4-2 2-6Q3-2 5 0Q2-1 0-4Q2 4-1 10Q0 4-3 0Q-7-1-5 5Q-8 8-7 16Q-10 13-9 6Z"/>
+    <path fill="url(#silk)" d="M-3-10C2-8-2 2 1 9Q-2 6-2 0C-2 9-10 15-4 23C-13 17-4 7-5 0Z"/>
+    <path fill="#9c60ad" d="M-9-6Q-6-10-3-10L-4-8L-2-10L0-8L0-9L3-7L-1-8L-2-6L-3-8L-5-5L-5-7ZM-5-3Q-3 4-7 10Q-4 3-5-3M1-11Q7-9 8-4Q5-9 1-11"/>
+    <path fill="#e7a3de" d="M-11-2Q-10-12-2-12Q-9-10-11-2M-7-7L-5-9L-6-7ZM-3-9L-2-10L-2-9ZM1-9L4-7L2-9Z"/>
+    <path fill="none" stroke="#b96cb8" stroke-width=".27" d="M-2-12Q-10-21 1-20M-1-11Q8-13 11-3M-3-6C1 7-12 17-2 24M3-10Q5-3 10 0"/>
+  </g>
+  <g id="accessory"></g>
+  <g id="back-turn">
+    <use href="#curl"/>
+    <path fill="url(#crown)" d="M-10 10C-15-7-7-13-1-13Q11-13 10 4L8 15L5 9L1 19L-4 12L-8 16Z"/>
+    <path fill="#9d64aa" d="M-10-5Q-4-12 7-7L3-7L4-5L0-7L-3-5L-3-7ZM-8-4Q-6 4-9 9Q-5 5-8-4"/>
+  </g>
+</svg>

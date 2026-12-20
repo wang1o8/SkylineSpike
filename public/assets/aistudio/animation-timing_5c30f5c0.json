@@ -1,0 +1,334 @@
+{
+  "format": "reference-keyframes-v1",
+  "framesPerAction": 6,
+  "actionCount": 18,
+  "totalDrawings": 108,
+  "status": "Authored reference drawings and suggested durations; not rigged animation, transparent sprite atlas, measured frame rectangles or validated runtime timing.",
+  "timingPolicy": "Do not alter existing gameplay windows to match suggested milliseconds. Remap poses to actual accepted actions, release/collision events, vertical motion, cancel and landing. VFX hitstop handled separately.",
+  "actions": [
+    {
+      "id": "idle",
+      "name": "Đứng",
+      "sheet": "01-idle-run-jump-v2.png",
+      "row_one_based": 1,
+      "loop": true,
+      "suggestedFrameHoldMs": [
+        180,
+        160,
+        180,
+        160,
+        160,
+        160
+      ],
+      "suggestedTotalMs": 1000,
+      "contactPoseFrame": null,
+      "note": "loop"
+    },
+    {
+      "id": "run",
+      "name": "Chạy",
+      "sheet": "01-idle-run-jump-v2.png",
+      "row_one_based": 2,
+      "loop": true,
+      "suggestedFrameHoldMs": [
+        65,
+        55,
+        65,
+        65,
+        55,
+        65
+      ],
+      "suggestedTotalMs": 370,
+      "contactPoseFrame": null,
+      "note": "loop; speed-match playback and fix planted foot"
+    },
+    {
+      "id": "jump",
+      "name": "Nhảy",
+      "sheet": "01-idle-run-jump-v2.png",
+      "row_one_based": 3,
+      "loop": false,
+      "suggestedFrameHoldMs": [
+        90,
+        50,
+        100,
+        80,
+        100,
+        100
+      ],
+      "suggestedTotalMs": 520,
+      "contactPoseFrame": null,
+      "note": "airborne phases follow actual vertical velocity; landing on ground event"
+    },
+    {
+      "id": "receive",
+      "name": "Đỡ bóng",
+      "sheet": "02-receive-dive-set.png",
+      "row_one_based": 1,
+      "loop": false,
+      "suggestedFrameHoldMs": [
+        70,
+        90,
+        45,
+        65,
+        100,
+        100
+      ],
+      "suggestedTotalMs": 470,
+      "contactPoseFrame": 3,
+      "note": "contact marker is visual alignment target; actual ball collision owns event"
+    },
+    {
+      "id": "dive",
+      "name": "Cứu bóng",
+      "sheet": "02-receive-dive-set.png",
+      "row_one_based": 2,
+      "loop": false,
+      "suggestedFrameHoldMs": [
+        70,
+        70,
+        70,
+        100,
+        140,
+        140
+      ],
+      "suggestedTotalMs": 590,
+      "contactPoseFrame": 3,
+      "note": "root follows gameplay dive and stops at resolved surface"
+    },
+    {
+      "id": "set",
+      "name": "Chuyền 2",
+      "sheet": "02-receive-dive-set.png",
+      "row_one_based": 3,
+      "loop": false,
+      "suggestedFrameHoldMs": [
+        70,
+        85,
+        45,
+        65,
+        90,
+        90
+      ],
+      "suggestedTotalMs": 445,
+      "contactPoseFrame": 3,
+      "note": "contact marker"
+    },
+    {
+      "id": "windup",
+      "name": "Lấy đà",
+      "sheet": "03-windup-swing-power.png",
+      "row_one_based": 1,
+      "loop": false,
+      "suggestedFrameHoldMs": [
+        65,
+        75,
+        90,
+        50,
+        70,
+        90
+      ],
+      "suggestedTotalMs": 440,
+      "contactPoseFrame": null,
+      "note": "end in airborne load; blend into swing/power; avoid replaying takeoff"
+    },
+    {
+      "id": "swing",
+      "name": "Đập",
+      "sheet": "03-windup-swing-power.png",
+      "row_one_based": 2,
+      "loop": false,
+      "suggestedFrameHoldMs": [
+        70,
+        45,
+        30,
+        40,
+        85,
+        100
+      ],
+      "suggestedTotalMs": 370,
+      "contactPoseFrame": 3,
+      "note": "contact marker"
+    },
+    {
+      "id": "power",
+      "name": "Đập cắm",
+      "sheet": "03-windup-swing-power.png",
+      "row_one_based": 3,
+      "loop": false,
+      "suggestedFrameHoldMs": [
+        90,
+        45,
+        30,
+        35,
+        90,
+        110
+      ],
+      "suggestedTotalMs": 400,
+      "contactPoseFrame": 3,
+      "note": "contact marker; sharp downswing"
+    },
+    {
+      "id": "tip",
+      "name": "Bỏ nhỏ",
+      "sheet": "04-tip-block-serve-toss.png",
+      "row_one_based": 1,
+      "loop": false,
+      "suggestedFrameHoldMs": [
+        80,
+        75,
+        55,
+        75,
+        90,
+        110
+      ],
+      "suggestedTotalMs": 485,
+      "contactPoseFrame": 3,
+      "note": "gentle fingertip release"
+    },
+    {
+      "id": "block",
+      "name": "Chắn",
+      "sheet": "04-tip-block-serve-toss.png",
+      "row_one_based": 2,
+      "loop": false,
+      "suggestedFrameHoldMs": [
+        70,
+        90,
+        70,
+        90,
+        90,
+        110
+      ],
+      "suggestedTotalMs": 520,
+      "contactPoseFrame": 4,
+      "note": "hold peak only while airborne; actual contact may not occur"
+    },
+    {
+      "id": "serve_toss",
+      "name": "Tung giao bóng",
+      "sheet": "04-tip-block-serve-toss.png",
+      "row_one_based": 3,
+      "loop": false,
+      "suggestedFrameHoldMs": [
+        100,
+        100,
+        65,
+        100,
+        100,
+        80
+      ],
+      "suggestedTotalMs": 545,
+      "contactPoseFrame": null,
+      "note": "ball release at F3; apex hold controlled by actual ball; F6 blends to serve_hit"
+    },
+    {
+      "id": "serve_hit",
+      "name": "Đánh giao bóng",
+      "sheet": "05-serve-hit-skill-spike-set.png",
+      "row_one_based": 1,
+      "loop": false,
+      "suggestedFrameHoldMs": [
+        85,
+        70,
+        35,
+        45,
+        100,
+        110
+      ],
+      "suggestedTotalMs": 445,
+      "contactPoseFrame": 3,
+      "note": "F1 illustrative ball guide must be removed/repositioned to preserve toss continuity"
+    },
+    {
+      "id": "skill_spike",
+      "name": "Kỹ năng Spike",
+      "sheet": "05-serve-hit-skill-spike-set.png",
+      "row_one_based": 2,
+      "loop": false,
+      "suggestedFrameHoldMs": [
+        110,
+        70,
+        90,
+        35,
+        65,
+        120
+      ],
+      "suggestedTotalMs": 490,
+      "contactPoseFrame": 4,
+      "note": "shared base action; character-specific acting may modify anticipation"
+    },
+    {
+      "id": "skill_set",
+      "name": "Kỹ năng Set",
+      "sheet": "05-serve-hit-skill-spike-set.png",
+      "row_one_based": 3,
+      "loop": false,
+      "suggestedFrameHoldMs": [
+        90,
+        90,
+        45,
+        70,
+        90,
+        110
+      ],
+      "suggestedTotalMs": 495,
+      "contactPoseFrame": 3,
+      "note": "shared base action"
+    },
+    {
+      "id": "skill_block",
+      "name": "Kỹ năng Block",
+      "sheet": "06-skill-block-win-lose.png",
+      "row_one_based": 1,
+      "loop": false,
+      "suggestedFrameHoldMs": [
+        100,
+        70,
+        80,
+        100,
+        85,
+        120
+      ],
+      "suggestedTotalMs": 555,
+      "contactPoseFrame": 4,
+      "note": "hold only while gameplay permits"
+    },
+    {
+      "id": "win",
+      "name": "Thắng",
+      "sheet": "06-skill-block-win-lose.png",
+      "row_one_based": 2,
+      "loop": false,
+      "suggestedFrameHoldMs": [
+        100,
+        100,
+        120,
+        140,
+        220,
+        300
+      ],
+      "suggestedTotalMs": 980,
+      "contactPoseFrame": null,
+      "note": "hold final pose; blend out on next rally"
+    },
+    {
+      "id": "lose",
+      "name": "Thua",
+      "sheet": "06-skill-block-win-lose.png",
+      "row_one_based": 3,
+      "loop": false,
+      "suggestedFrameHoldMs": [
+        120,
+        140,
+        160,
+        200,
+        220,
+        300
+      ],
+      "suggestedTotalMs": 1140,
+      "contactPoseFrame": null,
+      "note": "hold final pose; blend out on next rally"
+    }
+  ]
+}

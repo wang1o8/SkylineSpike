@@ -1,0 +1,303 @@
+{
+  "chapterId": "ch7",
+  "chapterNumber": 7,
+  "title": "CH.07 — Phía Sau Tấm Lưới",
+  "theme": "Hậu truyện thực tế sau ngày đăng quang Vô địch Khu Vực: giữ đôi chân trên mặt đất, tập huấn cùng liên minh Seiran và Hoshizora chuẩn bị cho Giải Toàn Quốc, rồi khép lại mùa hè bằng trận giao hữu tri ân cùng các trường trong khu vực.",
+  "unlockCondition": "Thắng trận ch6_m15 (Hoàn thành Chương 6)",
+  "episodes": [
+    {
+      "matchId": "ch7_m1",
+      "episodeLabel": "7-1",
+      "title": "Buổi Sáng Sau Ngày Đăng Quang",
+      "opponentClub": "hina_intrasquad",
+      "opponentDisplay": "Nội Bộ Hinatazaka (Nhịp Tập Hồi Phục)",
+      "difficulty": "normal",
+      "scene": "gym_morning",
+      "preDialogue": [
+        { "speaker": "Rin", "emotion": "stretching", "text": "Này mọi người, sáng nay bước vào phòng tập trường mình mà nhìn chiếc cúp Khu Vực đặt ngay tủ kính cạnh cửa ra vào vẫn thấy hơi sai sai..." },
+        { "speaker": "Nana", "emotion": "smile", "text": "Em tới sớm nhất trường luôn đấy, đứng lau cái tủ kính hết mười lăm phút cho hết bụi." },
+        { "speaker": "Aoi", "emotion": "wiping_sweat", "text": "Nhưng sàn gỗ phòng tập mình vẫn có vết xước cũ quen thuộc nhỉ. Về tới đây mới thấy hết cảm giác lâng lâng hôm qua." },
+        { "speaker": "Mio", "emotion": "calm", "text": "Thầy cố vấn vừa nhắn tin bảo ban tổ chức giải Toàn Quốc đã gửi lịch bốc thăm sơ bộ rồi. Chỉ còn ba tuần nữa là đội mình lên tàu đi thi đấu." },
+        { "speaker": "Hana", "emotion": "curious", "text": "Ba tuần nghe tưởng dài nhưng trừ ngày di chuyển và họp kỹ thuật ra thì chỉ còn khoảng mười tám buổi tập thật sự thôi." },
+        { "speaker": "Kuroe", "emotion": "analytical", "text": "Đúng lúc cả đội đang hưng phấn, cần nhìn thẳng vào thực tế một chút. Ở trận gặp Hoshizora và Kurogane, điểm yếu lớn nhất của mình vẫn là khả năng dứt điểm từ biên phải khi Hana mệt." },
+        { "speaker": "Hana", "emotion": "nod", "text": "Tớ cũng thấy thế. Ở cấp độ Toàn Quốc, các đội hạt giống vùng khác không chỉ có một người nhảy cao như Akira đâu. Sáng nay đánh nhẹ hồi phục rồi bắt đầu chỉnh sửa từng lỗi nhỏ luôn." },
+        { "speaker": "Rin", "emotion": "grin", "text": "Đấy, vừa cầm cúp hôm qua xong sáng nay đã bắt tay cày lại từ đầu rồi. Đúng tác phong của Kuroe luôn!" }
+      ],
+      "postWinDialogue": [
+        { "speaker": "Mio", "emotion": "exhaling", "text": "Cảm giác bóng sau hai ngày nghỉ vẫn ổn định, cổ tay hết căng rồi." },
+        { "speaker": "Aoi", "emotion": "happy", "text": "Sáng nay tập nhẹ mà cảm giác chân chạy thanh thoát hơn hẳn. Không bị gánh nặng áp lực như trước trận Chung kết nữa." },
+        { "speaker": "Kuroe", "emotion": "steady", "text": "Chiều nay Ayaka bên Seiran xin phép ghé phòng chiến thuật mang theo một bộ băng ghi hình khá quan trọng." }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Kuroe", "emotion": "calm", "text": "Tâm lý thỏa mãn sau chức vô địch dễ làm bước chân khởi động bị chậm đi nửa nhịp. Dù là buổi tập hồi phục vẫn phải giữ đúng độ tập trung." }
+      ]
+    },
+    {
+      "matchId": "ch7_m2",
+      "episodeLabel": "7-2",
+      "title": "Băng Ghi Hình Các Khu Vực Khác",
+      "opponentClub": "seiran",
+      "opponentDisplay": "CLB Seiran (Ayaka & Kurosawa - Đấu Giả Lập Toàn Quốc)",
+      "difficulty": "hard",
+      "scene": "clubroom",
+      "preDialogue": [
+        { "speaker": "Ayaka", "emotion": "polite", "text": "Chào nhà vô địch mới của khu vực. Hôm nay mình không mang sổ tay tới soi lỗi các bạn nữa đâu, mà mang băng thi đấu của bốn đội hạt giống khu vực phía Bắc và phía Nam tại Giải Toàn Quốc năm ngoái." },
+        { "speaker": "Kurosawa", "emotion": "calm", "text": "Đã là đại diện duy nhất của khu vực chúng ta bước ra sân lớn, Seiran cũng muốn đóng góp một phần dữ liệu giúp Hinatazaka đỡ bỡ ngỡ ở vòng đầu Toàn Quốc." },
+        { "speaker": "Hana", "emotion": "grateful", "text": "Cảm ơn hai bạn nhiều lắm. Cứ tưởng sau vòng Tứ kết tụi mình không còn dịp ngồi chung phòng chiến thuật thế này." },
+        { "speaker": "Ayaka", "emotion": "analytical", "text": "Nhìn đội vô địch miền Nam trên màn hình đi — chuyền hai của họ có khả năng chuyền ngược ra sau từ khoảng cách năm mét, còn phụ công bên đó đánh nhanh một chân rất dẻo." },
+        { "speaker": "Rin", "emotion": "wide_eyed", "text": "Đánh nhanh một chân lệch sang sát cột biên á?! Kiểu đó thì chạy chắn giữa sao kịp?!" },
+        { "speaker": "Kurosawa", "emotion": "serious", "text": "Chính vì thế chiều nay mình và Ayaka sẽ mô phỏng đúng nhịp chạy lệch biên đó trong một trận đấu tập để Rin và Kuroe thử cách đọc vai sớm hơn." },
+        { "speaker": "Mio", "emotion": "focused", "text": "Một buổi tập giả lập quý hơn vàng. Tụi mình xuống sân thử ngay đi." }
+      ],
+      "postWinDialogue": [
+        { "speaker": "Ayaka", "emotion": "nod", "text": "Mất ba pha đầu để làm quen với hướng chạy một chân của Kurosawa, nhưng từ giữa ván Rin đã kịp bước ngang khép góc chéo dài rồi." },
+        { "speaker": "Kurosawa", "emotion": "smile_slight", "text": "Tốc độ tiếp thu của các bạn vẫn nhanh như hồi đánh với Seiran vậy. Bộ băng ghi hình này tụi mình để lại phòng CLB cho các bạn xem tiếp." },
+        { "speaker": "Nana", "emotion": "polite", "text": "Cảm ơn hai chị rất nhiều ạ! Em sẽ ghi chú lại từng đội vào sổ tay đội hình." }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Ayaka", "emotion": "analytical", "text": "Khi phụ công đối phương chạy đà một chân ra sát biên phải, đừng đứng cố định ở giữa lưới chờ họ dứt điểm — phải theo sát bước di chuyển ngay từ lúc bóng chưa tới tay chuyền hai." }
+      ]
+    },
+    {
+      "matchId": "ch7_m3",
+      "episodeLabel": "7-3",
+      "title": "Lời Mời Từ Hoshizora",
+      "opponentClub": "hoshizora",
+      "opponentDisplay": "CLB Hoshizora (Kotone & Akira - Tập Huấn Tầm Cao)",
+      "difficulty": "hard",
+      "scene": "rooftop",
+      "preDialogue": [
+        { "speaker": "Kotone", "emotion": "cheerful", "text": "Nắng chiều trên sân thượng trường Hinatazaka mát ghê! Hóa ra sân thượng chỗ các bạn nhìn ra thấy cả ga tàu luôn hả?" },
+        { "speaker": "Hana", "emotion": "smile", "text": "Ừ, trưa nào nóng quá tụi mình cũng hay lên đây ăn cơm. Mà sao hôm nay cả đội Hoshizora lại ghé qua trường mình đông đủ thế?" },
+        {
+          "speaker": "Akira",
+          "emotion": "slightly_shy",
+          "ifFlag": "co_dong_minh_hoshizora",
+          "text": "Thì như đã nói sau trận Bán kết và hôm tụi mình ngồi nói chuyện ở hành lang rồi còn gì... Hoshizora muốn làm quân xanh tập huấn cho hành trình Toàn Quốc của các bạn."
+        },
+        { "speaker": "Akira", "emotion": "serious", "text": "Ở Giải Toàn Quốc, các đội mạnh hầu hết đều có chủ công cao trên mét tám mươi. Nếu ba tuần này các bạn chỉ tập nội bộ thì khi ra sân lớn sẽ bị khớp lại trước tầm đánh cao." },
+        { "speaker": "Rin", "emotion": "grateful", "text": "Có Akira nhảy đập hết tầm giúp tụi mình rèn phản xạ Nhu Chắn mỗi ngày thì còn gì bằng!" },
+        { "speaker": "Kotone", "emotion": "grin", "text": "Còn mình sẽ tập phát bóng mạnh ép biên nữa. Xuống sân đi nào nhà vô địch, hôm nay không tính bảng điểm áp lực, chỉ tập đúng chất lượng thực chiến thôi!" }
+      ],
+      "postWinDialogue": [
+        { "speaker": "Kotone", "emotion": "panting", "text": "Không có bảng điểm mà hai bên đánh căng chẳng khác gì Bán kết hôm nọ luôn..." },
+        { "speaker": "Akira", "emotion": "nod", "text": "Hôm nay Nhu Chắn của Rin và Kuroe chạm được sáu trên mười quả đập của mình rồi. Thậm chí còn đẩy bóng về đúng tầm chuyền hai cho Mio phát động lại ngay." },
+        { "speaker": "Aoi", "emotion": "happy", "text": "Mấy quả sau em đỡ nhẹ hẳn so với hôm Bán kết luôn, không còn bị giật mình nữa!" }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Akira", "emotion": "calm", "text": "Khi không có áp lực tỉ số, các bạn hơi thả lỏng khâu bọc lót ngay sau tay chắn. Hãy giữ thói quen luôn có một người tiến sát vạch ba mét hỗ trợ." }
+      ]
+    },
+    {
+      "matchId": "ch7_m4",
+      "episodeLabel": "7-4",
+      "title": "Bài Tập Trước Đường Chuyền Chuẩn Xác",
+      "opponentClub": "hoshizora",
+      "opponentDisplay": "CLB Hoshizora (Celeste & Valkyrie)",
+      "difficulty": "hard",
+      "scene": "gym_sunset",
+      "preDialogue": [
+        { "speaker": "Celeste", "emotion": "composed", "text": "Buổi tập thứ hai cùng Hoshizora, hôm nay tôi sẽ thay đổi cách chuyền. Không chỉ đặt bóng cao cho Akira nữa mà sẽ giữ quỹ đạo thấp và đẩy nhanh cho Valkyrie đánh xuyên khe." },
+        { "speaker": "Valkyrie", "emotion": "grin", "text": "Từ sau trận thua ở Bán kết, tôi với Celeste tập riêng bài phối hợp giữa lưới nhiều lắm đấy. Coi chừng bị sải tay dài của tôi vượt qua trước khi kịp giơ tay." },
+        { "speaker": "Mio", "emotion": "observant", "text": "Celeste bắt đầu chơi bóng chuyền đồng đội thực sự rồi... Lúc cô ấy vừa đẩy bóng đi gần như không nghe tiếng tay chạm bóng, nhưng Valkyrie đã vọt lên sẵn ở mép lưới." },
+        { "speaker": "Kuroe", "emotion": "steady", "text": "Bài tập tốt nhất cho tụi mình đấy. Ra Toàn Quốc chắc chắn sẽ gặp những cặp chuyền hai và phụ công sắc bén cỡ này." }
+      ],
+      "postWinDialogue": [
+        { "speaker": "Celeste", "emotion": "smile_warm", "text": "Cảm giác vừa phối hợp ăn ý với Valkyrie vừa bị hàng thủ của các bạn bắt kịp ở nửa sau rất thú vị. Trước đây tôi chưa từng thấy đánh bóng chuyền tập thể lại vui tới vậy." },
+        { "speaker": "Valkyrie", "emotion": "laugh", "text": "Đúng không! Tôi đã bảo rồi mà, chuyền cho nhiều người cùng đánh thú vị hơn hẳn chỉ đẩy bóng cao cho một mình Akira!" },
+        { "speaker": "Mio", "emotion": "warm", "text": "Cảm ơn Celeste và Valkyrie. Hai bạn tiến bộ nhanh quá làm tụi mình cũng không dám lơi tay một giây nào." }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Celeste", "emotion": "helpful", "text": "Khi chuyền hai đối phương giữ quỹ đạo chuyền thấp sát mép lưới, đừng cố dâng người lên quá sát vì rất dễ chạm lưới phạm lỗi. Hãy giữ khoảng cách an toàn rồi khép cổ tay xuống." }
+      ]
+    },
+    {
+      "matchId": "ch7_m5",
+      "episodeLabel": "7-5",
+      "title": "Thử Nghiệm Đòn Đánh Ba Tầng",
+      "opponentClub": "hoshizora",
+      "opponentDisplay": "CLB Hoshizora Toàn Đội (Reina, Akira, Celeste & Valkyrie)",
+      "difficulty": "hard",
+      "scene": "gym_sunset",
+      "preDialogue": [
+        { "speaker": "Reina", "emotion": "warm", "text": "Ngày tổng kết tuần tập huấn cùng Hoshizora. Hôm nay cả bốn người tụi mình cùng đứng sân để kiểm tra phương án tấn công mới của Hinatazaka." },
+        { "speaker": "Mio", "emotion": "focused", "text": "Suốt tuần qua tụi mình đã thử ghép ba tầng tấn công trong cùng một pha bóng: Rin chạy đánh nhanh ở tầng một, Kuroe kéo biên phải ở tầng hai, và Hana lao lên Hậu Trung Công ở tầng ba." },
+        { "speaker": "Nana", "emotion": "determined", "text": "Nếu chị Mio bị lùi sau nhận bóng đầu, em cũng sẽ bước lên thực hiện đúng sơ đồ ba tầng đó để không bị đứt nhịp." },
+        { "speaker": "Hana", "emotion": "steady", "text": "Thử đối đầu với hàng chắn sải tay dài nhất khu vực xem độ trơn tru tới đâu!" }
+      ],
+      "postWinDialogue": [
+        { "speaker": "Reina", "emotion": "impressed", "text": "Trong ba giây ngắn ngủi có tới ba mũi đánh ở ba độ cao và ba khu vực khác nhau cùng xuất phát... Ngay cả sải tay của Valkyrie cũng không thể phủ hết nổi." },
+        { "speaker": "Akira", "emotion": "smile", "text": "Hinatazaka giờ đủ sức tạo ra bất ngờ trước bất kỳ hàng chắn nào ở Giải Toàn Quốc rồi. Mùa giải năm sau bọn mình sẽ đuổi kịp các bạn." },
+        { "speaker": "Hana", "emotion": "grateful", "text": "Nhờ Hoshizora giúp tập huấn suốt tuần qua hết đấy. Bọn mình nhất định sẽ mang thành tích tốt từ Toàn Quốc về." }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Reina", "emotion": "calm", "text": "Đòn đánh ba tầng đòi hỏi bước một phải lên cực chuẩn về khu vực giữa lưới. Nếu bước một bị lệch, đừng cố gượng chạy đủ ba tầng mà hãy đơn giản hóa về hai cánh ngay." }
+      ]
+    },
+    {
+      "matchId": "ch7_m6",
+      "episodeLabel": "7-6",
+      "title": "Thế Hệ Kế Tiếp",
+      "opponentClub": "akatsuki",
+      "opponentDisplay": "Đội Hình Trẻ Liên Trường (Noa, Hinata_Aka, Haru & Toma)",
+      "difficulty": "normal",
+      "scene": "gym_morning",
+      "preDialogue": [
+        { "speaker": "Haru", "emotion": "cheerful", "text": "Chào buổi sáng Hinatazaka! Nghe tin sắp tới các bạn đi Giải Toàn Quốc nên hội trẻ tụi mình — gồm Akatsuki, Kaze và Aoba — gom nhau sang giao lưu một trận trước ngày lên đường!" },
+        { "speaker": "Hinata_Aka", "emotion": "grin", "text": "Tụi tớ đã chọn sẵn đội hình năm nhất năm hai của ba trường ghép lại luôn. Xem nhà vô địch khu vực đối phó với sức trẻ bọn tớ thế nào!" },
+        { "speaker": "Toma", "emotion": "playful", "text": "Hôm nay mình với Fuyumi thay phiên phát bóng, còn Noa với Haru thay nhau đánh chồng nhé!" },
+        { "speaker": "Noa", "emotion": "focused", "text": "Mùa sau không còn các chị năm ba nữa, bọn mình sẽ là đối thủ trực tiếp tranh vé với các bạn đấy." },
+        { "speaker": "Rin", "emotion": "laugh", "text": "Mới vừa vô địch khu vực xong mà đám em năm dưới đã kéo tới đòi soán ngôi trước rồi kìa! Nào Nana, Aoi, tụi mình cho thấy kinh nghiệm thực chiến đi!" }
+      ],
+      "postWinDialogue": [
+        { "speaker": "Noa", "emotion": "panting_smile", "text": "Tuy là đội ghép nhưng tụi mình cũng học được cách phối hợp của Hinatazaka khá nhiều. Đánh hay lắm." },
+        { "speaker": "Haru", "emotion": "grin", "text": "Đi Toàn Quốc nhớ quay lại vài trận cho tụi mình học hỏi với nhé!" },
+        { "speaker": "Nana", "emotion": "warm", "text": "Nhìn Noa, Hinata với Kairi tràn đầy năng lượng thế kia tự nhiên thấy mùa giải năm sau ở khu vực mình sẽ còn sôi động hơn năm nay nhiều." }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Toma", "emotion": "smile", "text": "Đội hình ghép đánh tự do không theo bài bản cũ dễ khiến các bạn bị bất ngờ khi đối phương đổi góc phát bóng liên tục. Cứ giữ nguyên sự điềm tĩnh của đội vô địch." }
+      ]
+    },
+    {
+      "matchId": "ch7_m7",
+      "episodeLabel": "7-7",
+      "title": "Trận Đấu Với Những Đàn Chị",
+      "opponentClub": "shirayuki",
+      "opponentDisplay": "Liên Quân Năm Ba (Tsubaki, Shiori, Kaede & Sayaka)",
+      "difficulty": "hard",
+      "scene": "gym_sunset",
+      "preDialogue": [
+        { "speaker": "Tsubaki", "emotion": "warm", "text": "Chiều hôm nay không có mấy đứa trẻ ồn ào nữa, chỉ có nhóm năm ba sắp giải nghệ để ôn thi của Shirayuki và Akatsuki muốn đánh cùng các em một ván kỷ niệm thôi." },
+        { "speaker": "Shiori", "emotion": "gentle_smile", "text": "Mấy hôm nữa các em lên tàu dự Giải Toàn Quốc rồi, tụi chị cũng sắp chính thức bàn giao chiếc áo đấu lại cho thế hệ sau." },
+        { "speaker": "Kaede", "emotion": "calm", "text": "Thay vì ngồi nói lời chia tay sướt mướt, tụi chị thấy đứng bên kia lưới đánh với các em một ván tử tế vẫn hợp với dân bóng chuyền hơn." },
+        { "speaker": "Sayaka", "emotion": "smile", "text": "Nhưng đừng tưởng đánh kỷ niệm là tụi chị nương tay nhé. Bốn người tụi mình phối hợp với nhau cũng không dễ qua đâu." },
+        { "speaker": "Hana", "emotion": "respectful", "text": "Em hiểu rồi ạ. Tụi em cũng sẽ đánh đúng phong độ cao nhất để cảm ơn các chị suốt mùa hè vừa qua." }
+      ],
+      "postWinDialogue": [
+        { "speaker": "Kaede", "emotion": "peaceful", "text": "Đường chuyền cuối cùng của Mio và cú đỡ bóng của Aoi vững vàng hơn hồi giải Liên trường rất nhiều... Nhìn thế hệ kế tiếp trưởng thành thế này, tụi chị yên tâm bước vào kỳ thi đại học rồi." },
+        { "speaker": "Shiori", "emotion": "warm", "text": "Chúc Hinatazaka đánh hết mình ở Toàn Quốc. Khi nào rảnh tụi chị sẽ rủ nhau qua nhà thi đấu xem trực tiếp trận mở màn của các em." },
+        { "speaker": "Mio", "emotion": "bow", "text": "Cảm ơn các chị Tsubaki, Shiori, Kaede và Sayaka rất nhiều ạ!" }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Tsubaki", "emotion": "laugh", "text": "Haha, kinh nghiệm trận mạc của mấy bà chị năm ba vẫn còn dùng tốt chán đúng không? Nhưng nhớ lấy bài học giữ bóng khi gặp đối thủ đánh khéo nhé!" }
+      ]
+    },
+    {
+      "matchId": "ch7_m8",
+      "episodeLabel": "7-8",
+      "title": "Giao Hữu Tri Ân — Hiệp Một",
+      "opponentClub": "kurogane",
+      "opponentDisplay": "Đội Tuyển Liên Trường Khu Vực (Sora, Yuki & Akira - Hiệp 1)",
+      "difficulty": "hard",
+      "scene": "regional_arena",
+      "preDialogue": [
+        { "speaker": "Sora", "emotion": "grin", "text": "Chào mừng tới sự kiện Giao hữu Tri ân do Liên đoàn Khu vực tổ chức trước ngày Hinatazaka lên đường dự Giải Toàn Quốc!" },
+        { "speaker": "Yuki", "emotion": "gentle_smile", "text": "Khán đài hôm nay kín chỗ toàn học sinh từ tám trường trong khu vực tới tiễn các bạn đấy." },
+        { "speaker": "Akira", "emotion": "relaxed", "text": "Lần đầu tiên mình đứng chung một bên sân với Sora và Yuki... Cảm giác chuyền của Yuki khác hẳn Celeste nhưng lại cực kỳ thoải mái." },
+        { "speaker": "Rin", "emotion": "wide_eyed", "text": "Khoan đã! Sora với Akira đứng chung một cánh đánh, còn Yuki chuyền bóng... Đội hình Giao hữu Tri ân kiểu gì mà đáng sợ hơn cả Chung kết thế này?!" },
+        { "speaker": "Hana", "emotion": "laugh", "text": "Thì coi như một bài kiểm tra cuối cùng trước khi gặp các đội mạnh nhất cả nước đi! Vào sân hưởng thụ bầu không khí hôm nay nào mọi người!" }
+      ],
+      "postWinDialogue": [
+        { "speaker": "Sora", "emotion": "laughing", "text": "Haha, ngay cả khi mình và Akira đứng chung sân mà vẫn bị các cậu kéo vào loạt điểm giằng co thắng sát nút hiệp một! Đúng là nhà vô địch có khác!" },
+        { "speaker": "Akira", "emotion": "smile", "text": "Không có áp lực loại trực tiếp, đánh bóng vui hơn hẳn thật." }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Yuki", "emotion": "smile", "text": "Đối đầu với đội tuyển liên hợp giữa hai trường đứng đầu đúng là hơi quá sức một chút, nhưng đừng ngại thử nghiệm những pha phối hợp mới ở hiệp hai nhé." }
+      ]
+    },
+    {
+      "matchId": "ch7_m9",
+      "episodeLabel": "7-9",
+      "title": "Giao Hữu Tri Ân — Hiệp Hai",
+      "opponentClub": "hoshizora",
+      "opponentDisplay": "Đội Tuyển Liên Trường Khu Vực (Kaya, Celeste & Kurosawa - Hiệp 2)",
+      "difficulty": "hard",
+      "scene": "regional_arena",
+      "preDialogue": [
+        { "speaker": "Kaya", "emotion": "grin", "text": "Hiệp hai tới lượt đội hình phòng ngự và điều phối của khu vực lên sân: mình, Celeste và Kurosawa!" },
+        { "speaker": "Kurosawa", "emotion": "calm", "text": "Chuyền của Celeste kết hợp khả năng đọc góc đánh của mình và sự bọc lót của Kaya — thử xem hôm nay Aoi, Rin, Kuroe và Nana xoay xở ra sao." },
+        { "speaker": "Aoi", "emotion": "happy", "text": "Kaya ơi, hiệp này hai đứa mình lại so tài cứu bóng nhé!" },
+        { "speaker": "Kuroe", "emotion": "steady", "text": "Hiệp hai này để tuyến hai và hàng thủ tụi mình làm chủ nhịp trận đấu cho khán giả xem." }
+      ],
+      "postWinDialogue": [
+        { "speaker": "Kaya", "emotion": "applaud", "text": "Cả khán đài vỗ tay rần rần cho pha cứu bóng đôi của Aoi và Nana rồi kìa! Hôm nay tuyến sau của Hinatazaka tỏa sáng rực rỡ luôn." },
+        { "speaker": "Celeste", "emotion": "warm", "text": "Bầu không khí hôm nay thật sự rất tuyệt. Cảm ơn vì đã cho tụi mình một trận đấu tri ân đáng nhớ." }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Kurosawa", "emotion": "nod", "text": "Gặp đội hình phòng ngự chắc và đọc góc tốt như hiệp hai, các bạn cần kiên nhẫn hơn ở những pha chuyển cánh." }
+      ]
+    },
+    {
+      "matchId": "ch7_m10",
+      "episodeLabel": "7-10",
+      "title": "Khởi Hành Tới Giải Toàn Quốc",
+      "opponentClub": "kurogane",
+      "opponentDisplay": "Trận Khép Mùa Hè (Sora, Yuki, Tsubaki & Shiori)",
+      "difficulty": "hard",
+      "scene": "gym_sunset",
+      "preDialogue": [
+        { "speaker": "Sora", "emotion": "warm", "text": "Nắng chiều hắt qua cửa kính sân chính đẹp quá... Sau trận giao hữu lớn, tối nay chỉ còn một ván cuối mười lăm điểm giữa tụi mình và hai đàn chị Tsubaki, Shiori trước khi các bạn về thu dọn hành lý đi Toàn Quốc." },
+        { "speaker": "Tsubaki", "emotion": "smile", "text": "Mấy đứa bạn từ Aoba, Kaze, Shirayuki, Akatsuki, Seiran và Hoshizora đều đứng quanh biên sân xem nốt ván cuối này đấy." },
+        { "speaker": "Shiori", "emotion": "gentle", "text": "Đánh một ván thật trọn vẹn để khép lại mùa hè tại khu vực nào." },
+        {
+          "speaker": "Hana",
+          "emotion": "calm_warm",
+          "ifFlag": "co_vo_dich_xich_kich",
+          "text": "Hôm nay tụi mình sẽ cho mọi người thấy phiên bản hoàn thiện nhất của nhịp Lam Tốc và cú Xích Kích đã giúp Hinatazaka lên ngôi!"
+        },
+        {
+          "speaker": "Kuroe",
+          "emotion": "calm_warm",
+          "ifFlag": "co_vo_dich_toan_doi",
+          "text": "Và cả lối đánh gắn kết sáu vị trí không tách rời mà cả đội đã rèn suốt từ đầu hè tới giờ!"
+        },
+        { "speaker": "Mio", "emotion": "radiant_calm", "text": "Không còn lo âu hay run tay nữa. Tất cả cùng tận hưởng ván bóng chuyền cuối cùng của mùa hè này thôi." }
+      ],
+      "choice": {
+        "choiceKey": "ch7_m10_huong_toi_toan_quoc",
+        "prompt": "Trước khi tiếng còi khai cuộc ván cuối vang lên, mọi người trong sân lắng nghe lời nhắn nhủ cuối của Hinatazaka trước ngày lên đường dự Giải Toàn Quốc:",
+        "options": [
+          {
+            "optionId": "chon_chinh_phuc_toan_quoc",
+            "label": "Chúng tôi sẽ mang toàn bộ kinh nghiệm từ mọi đối thủ trong khu vực để thách thức đỉnh cao Toàn Quốc!",
+            "replyLine": { "speaker": "Sora", "emotion": "grin", "text": "Nói hay lắm! Nếu để bị loại sớm ở Toàn Quốc là về đây Kurogane không tha thứ đâu đấy!" },
+            "rewards": { "bondPair": "sora_yuki", "bondExp": 90, "coins": 500 },
+            "setsFlag": "co_toan_quoc_chinh_phuc"
+          },
+          {
+            "optionId": "chon_gan_ket_khong_ngung",
+            "label": "Dù đối thủ Toàn Quốc mạnh tới đâu, chỉ cần sáu người còn đứng cạnh nhau, Hinatazaka sẽ không dừng bước!",
+            "replyLine": { "speaker": "Mio", "emotion": "warm", "text": "Đi cùng nhau từ con số không tới tận đây rồi — bầu trời Toàn Quốc đang chờ chúng ta phía trước." },
+            "rewards": { "bondPair": "hana_mio", "bondExp": 90, "exp": 500 },
+            "setsFlag": "co_toan_quoc_gan_ket"
+          }
+        ]
+      },
+      "postWinDialogue": [
+        { "speaker": "Sora", "emotion": "panting_smile", "text": "15-13. Kết thúc mỹ mãn thật rồi! Mệt rã rời mà đứng nhìn hoàng hôn qua tấm lưới thấy đáng giá từng giọt mồ hôi suốt mấy tháng qua." },
+        { "speaker": "Yuki", "emotion": "gentle", "text": "Chúc thượng lộ bình an, Hinatazaka. Cả khu vực sẽ dõi theo từng trận đấu của các bạn qua truyền hình." },
+        { "speaker": "Mei", "emotion": "wave", "text": "(Từ ngoài biên sân) Tới sân Toàn Quốc nhớ giữ bước một thật chắc nhé Aoi!" },
+        { "speaker": "Haru", "emotion": "grin", "text": "Nhớ đánh thật nhanh cho các đội vùng khác bất ngờ nha!" },
+        { "speaker": "Rin", "emotion": "smiling", "text": "Nhìn quanh sân đi mọi người... Từ chỗ chỉ có vài mẩu giấy tuyển thành viên hồi đầu hè, giờ có bao nhiêu bạn bè đứng cổ vũ cho tụi mình thế này." },
+        { "speaker": "Aoi", "emotion": "wiping_tears", "text": "Ngày mai tập trung ở ga tàu lúc sáu giờ sáng đúng không ạ? Em về kiểm tra lại giày và băng đầu gối ngay đây!" },
+        { "speaker": "Nana", "emotion": "happy", "text": "Em đã chuẩn bị sẵn sổ ghi chép mới tinh cho Giải Toàn Quốc rồi!" },
+        { "speaker": "Kuroe", "emotion": "small_smile", "text": "Thu lưới và dọn sạch sân lần cuối trước khi lên đường nào." },
+        {
+          "speaker": "Hana",
+          "emotion": "looking_ahead",
+          "ifFlag": "co_toan_quoc_chinh_phuc",
+          "text": "Hành trình ở khu vực khép lại trọn vẹn rồi. Ngày mai, CLB Hinatazaka sẽ chính thức bước ra Giải Vô Địch Toàn Quốc để thử sức với những đội mạnh nhất!"
+        },
+        {
+          "speaker": "Hana",
+          "emotion": "looking_ahead",
+          "ifFlag": "co_toan_quoc_gan_ket",
+          "text": "Mùa hè ở đây đã cho tụi mình những người đồng đội và đối thủ tuyệt vời nhất. Phía sau tấm lưới này, câu chuyện của sáu người tại Giải Toàn Quốc mới chỉ bắt đầu."
+        }
+      ],
+      "postLoseDialogue": [
+        { "speaker": "Yuki", "emotion": "warm", "text": "Đội hình liên kết gồm cả các đàn chị năm ba không dễ bị đánh bại trong ván mười lăm điểm đâu, nhưng sự ăn ý của sáu bạn hôm nay chắc chắn đã đủ bản lĩnh bước ra sân chơi Toàn Quốc rồi." }
+      ]
+    }
+  ]
+}

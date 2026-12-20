@@ -1,0 +1,286 @@
+[
+  {
+    "sideId": "ngoai_truyen_1",
+    "chapterNumber": 1,
+    "title": "Ngoại Truyện 01 — Nhịp Chuyền Hoàng Hôn",
+    "pair": ["Hana", "Mio"],
+    "featuredCast": ["Hana", "Mio", "Rin", "Aoi", "Nana"],
+    "unlockCondition": "Mở từ Chương 1 (Khuyến nghị đọc sau trận 1-4)",
+    "estimatedReadTime": "10-12 phút",
+    "summary": "Sau buổi tập chiều chệch choạc, Hana và Mio ở lại phòng tập lúc hoàng hôn để chỉnh lại sai số năm phân giữa bước chạy đà và điểm rơi Lam Tốc, đồng thời tháo gỡ gánh nặng tâm lý từ chấn thương của đàn chị khóa trên.",
+    "episodes": [
+      {
+        "episodeId": "nt1_e1",
+        "episodeLabel": "NT1-1",
+        "title": "Năm Giờ Rưỡi Chiều",
+        "scene": "gym_sunset",
+        "dialogue": [
+          { "speaker": "Rin", "emotion": "tired", "text": "Này, hai người định ở lại tới mấy giờ đấy? Hôm nay gió nam thổi ẩm lắm, mặt sàn gỗ chỗ sát cửa sổ bắt đầu hơi rít rồi." },
+          { "speaker": "Nana", "emotion": "helpful", "text": "Em đã thu hết bóng vào xe đẩy và cất vào góc kho rồi ạ, chỉ chừa lại một rổ hai mươi quả sát cột lưới bên trái cho hai chị thôi. Chìa khóa phòng dụng cụ em đặt trên bàn ghi điểm nhé." },
+          { "speaker": "Hana", "emotion": "smile", "text": "Cảm ơn Nana nhiều nha. Rin cứ về trước đi, tụi này tập thêm chừng hai mươi phút rồi khóa cửa luôn." },
+          { "speaker": "Rin", "emotion": "sigh", "text": "Hai mươi phút của cậu lúc nào cũng kéo dài thành một tiếng đồng hồ. Nhớ lau khô vũng mồ hôi dưới đường vạch ba mét kẻo lúc tiếp đất lại lật cổ chân đấy." },
+          { "speaker": "Mio", "emotion": "quiet", "text": "Tớ nhớ rồi. Hai người về cẩn thận nhé, mai gặp lại sớm." },
+          { "speaker": "Hana", "emotion": "relaxed", "text": "Cánh cửa sắt khép lại cái là cả phòng tập rộng thênh thang ngay. Nghe tiếng bước chân ngoài hành lang xa dần cũng thấy dễ thở hơn hẳn." },
+          { "speaker": "Mio", "emotion": "tense", "text": "Ừ... Yên tĩnh thế này nghe tiếng bóng chạm tay cũng rõ hơn. Này Hana, cổ tay phải của cậu lúc nãy sau trận tập với Aoba có bị tức không?" },
+          { "speaker": "Hana", "emotion": "curious", "text": "Hơi ê một chút ở đốt ngón giữa thôi, không vấn đề gì đâu. Sao tự dưng cậu hỏi thế?" },
+          { "speaker": "Mio", "emotion": "honest", "text": "Tại mấy quả cuối hiệp hai, lúc cậu chạy đà từ ngoài biên vào, tớ biết rõ là cậu nhảy sớm hơn nửa nhịp để lấy đà đánh nhanh. Vậy mà khoảnh khắc tay tớ chạm bóng, tớ lại chùn lại." },
+          { "speaker": "Hana", "emotion": "thoughtful", "text": "À... Thảo nào ở hai quả cuối, tớ có cảm giác mình nhảy lên tới điểm cao nhất rồi mà bóng vẫn đang lơ lửng phía sau đầu một chút." },
+          { "speaker": "Mio", "emotion": "self_critical", "text": "Đúng vậy. Tớ nhìn thấy tay chắn của Mei bên Aoba vừa nhích sang cánh trái nên theo thói quen cũ lại đẩy bóng cao thêm một nhịp cho an toàn. Kết quả là bóng vừa đi chậm vừa bị trôi vào trong gần sát người chắn." },
+          { "speaker": "Hana", "emotion": "calm", "text": "Hèn gì lúc vung vai, tớ không đánh trúng tâm bóng mà chỉ miết được mép dưới, làm bóng bay thẳng vào dây lưới trên." },
+          { "speaker": "Mio", "emotion": "biting_lip", "text": "Là lỗi của tớ. Bắt người đập treo mình trên không đợi bóng rơi xuống chẳng khác nào tự dâng bóng cho hàng chắn đối phương khép lại." },
+          { "speaker": "Hana", "emotion": "practical", "text": "Thì bây giờ mới ở lại tập đây. Trong rổ còn hai mươi quả, đủ để bọn mình tìm ra chính xác chỗ bị lệch nằm ở đâu." },
+          { "speaker": "Mio", "emotion": "focused", "text": "Được. Tớ đứng ở khu vực chuyền hai chuẩn, cách mép lưới nửa mét. Cậu lùi ra ngoài vạch ba mét như vừa thoát khỏi nhịp đỡ bước một đi." },
+          { "speaker": "Hana", "emotion": "ready", "text": "Xong rồi. Quả đầu tiên tớ tung bóng qua cho cậu coi như đường bước một ổn định nhé." },
+          { "speaker": "Mio", "emotion": "alert", "text": "Tung đi. Chuẩn bị bước vào đà..." },
+          { "speaker": "Hana", "emotion": "effort", "text": "(Tiếng đế giày rít mạnh trên sàn gỗ, bước giậm hai chân vang gọn) Một, hai... Hự!" },
+          { "speaker": "Mio", "emotion": "frown", "text": "Vẫn hụt rồi. Cậu vừa nghe tiếng lòng bàn tay tớ chạm bóng xong mới giậm chân cuối cùng để bật nhảy đúng không?" },
+          { "speaker": "Hana", "emotion": "panting", "text": "Ừ... Tại trong đầu tớ vẫn còn hơi ngại. Nếu tớ bật chân lên trước khi bóng rời tay cậu mà lỡ cậu đẩy cao hơn dự tính, tớ sẽ bị rơi xuống trước khi kịp vung tay." },
+          { "speaker": "Mio", "emotion": "analytical", "text": "Chỗ đó chính là mấu chốt đấy. Nhịp Lam Tốc mà tụi mình muốn dựng không phải là kiểu chuyền cầu vồng để chủ công đứng dưới ngước nhìn rồi mới chọn góc đánh. Bóng phải bay thấp hơn, đi ngang qua mặt lưới và rơi đúng giao điểm với tầm tay vươn thẳng của cậu." },
+          { "speaker": "Hana", "emotion": "squinting", "text": "Nói cụ thể hơn đi, ban nãy lệch khoảng bao nhiêu?" },
+          { "speaker": "Mio", "emotion": "serious", "text": "Chừng năm phân hướng về phía cột ăng-ten, và chậm khoảng một phần năm giây. Trước những đội phòng thủ bình thường thì cậu vẫn dùng lực cổ tay sửa lại hướng bóng được, nhưng gặp Kaze hay các đội chắn nhanh là bị bịt kín đường chéo ngay." },
+          { "speaker": "Hana", "emotion": "wry_smile", "text": "Năm phân và một phần năm giây... Cậu căn kỹ thật đấy, cứ như trong mắt gắn sẵn thước đo." },
+          { "speaker": "Mio", "emotion": "embarrassed", "text": "Thói quen từ hồi cấp hai thôi. Lúc đó thể lực tớ yếu hơn mấy bạn cùng vị trí, nên phải tự tập đếm vòng xoay của bóng để đẩy sớm bù lại sức bật. Có điều tính kỹ quá nhiều khi lại thành do dự." },
+          { "speaker": "Hana", "emotion": "gentle", "text": "Khoan đã, lấy cuộn băng keo trắng trong giỏ của tớ ra đây. Tớ buộc tạm một mẩu ngắn lên dải băng trắng mép lưới chỗ biên trái." },
+          { "speaker": "Mio", "emotion": "curious", "text": "Để làm gì thế?" },
+          { "speaker": "Hana", "emotion": "smile", "text": "Làm mốc ngắm cố định. Cậu chỉ cần đưa bóng đi ngang qua ngay trên dải băng keo đó đúng một gang tay, không cần liếc xuống tìm bước chạy của tớ nữa. Để tớ tự chạy tới cái điểm hẹn đó." }
+        ]
+      },
+      {
+        "episodeId": "nt1_e2",
+        "episodeLabel": "NT1-2",
+        "title": "Trà Lúa Mạch Và Vết Chai Cũ",
+        "scene": "rooftop",
+        "dialogue": [
+          { "speaker": "Hana", "emotion": "tired", "text": "Nghỉ tay mười phút đi Mio. Tập liền mười lăm quả mà cổ chân tớ nóng ran cả lên rồi. Lên bậc thềm cầu thang hóng gió một chút, trong phòng tập buổi chiều ngột ngạt quá." },
+          { "speaker": "Mio", "emotion": "quiet", "text": "Ừ, để tớ cầm theo bình nước. Nắng tắt gần hết rồi, gió ngoài này mát hơn hẳn." },
+          { "speaker": "Hana", "emotion": "grateful", "text": "Trà lúa mạch không đường hả? Đúng thứ tớ thích luôn. À, đốt ngón trỏ tay phải của cậu hơi đỏ lên rồi kìa, tháo băng cũ ra quấn lại vòng mới đi cho đỡ cấn." },
+          { "speaker": "Mio", "emotion": "looking_at_hand", "text": "Không sao đâu, chỉ hơi rát da ngoài thôi. Tại hồi nãy mấy quả cuối tớ đẩy bóng hơi vội nên đầu ngón tay miết nhiều vào đường may da bóng." },
+          { "speaker": "Hana", "emotion": "casual", "text": "Ngồi xuống đây đi. Nãy giờ trên sân, tớ cứ để ý mãi... Sao mỗi lần tớ chạy đà hơi lệch nửa bước hay bóng đi chệch khỏi cái mốc băng keo một chút là mặt cậu lại căng cứng lên thế?" },
+          { "speaker": "Mio", "emotion": "silent", "text": "Cậu để ý kỹ thật đấy..." },
+          { "speaker": "Hana", "emotion": "relaxed", "text": "Thì cả buổi chiều có mỗi hai đứa nhìn mặt nhau chứ nhìn ai nữa. Cứ như cậu sợ hễ chuyền hỏng một quả là ngày mai tớ giận không thèm đánh nữa vậy." },
+          { "speaker": "Mio", "emotion": "looking_away", "text": "Không phải sợ cậu giận. Tớ chỉ sợ làm cậu bị thương." },
+          { "speaker": "Hana", "emotion": "surprised", "text": "Bị thương? Chuyền bóng hơi thấp một chút thôi mà sao tới mức chấn thương được?" },
+          { "speaker": "Mio", "emotion": "confessing", "text": "Hồi mùa xuân năm ngoái, lúc cậu chưa chuyển về trường mình, đội hình câu lạc bộ còn ba chị năm ba. Chị chủ công chính hồi đó nhảy rất khỏe, sức rướn tốt lắm, nhưng khớp vai phải vốn đã có chấn thương cũ từ hồi thi đấu cấp hai." },
+          { "speaker": "Hana", "emotion": "listening", "text": "Chị Kaho đúng không? Tủ đồ số ba trong phòng thay đồ vẫn còn dán tên chị ấy ở góc trong." },
+          { "speaker": "Mio", "emotion": "regret", "text": "Ừ. Trong trận vòng loại đầu tiên năm ngoái, bọn tớ bị dẫn trước khá sâu vì hàng chắn đối thủ rất cao. Tớ muốn đẩy một đường chuyền nhanh tầm thấp để thoát chắn cho chị ấy dứt điểm. Lúc đó tay tớ run, căn sai lực nên bóng tụt xuống thấp và hơi dính sát lưới." },
+          { "speaker": "Hana", "emotion": "quiet", "text": "..." },
+          { "speaker": "Mio", "emotion": "quiet_pain", "text": "Chị ấy đã vào đà rồi nên không dừng lại được. Trên không trung, chị ấy cố ngả hẳn lưng ra sau, vặn khớp vai quá giới hạn để với tay đánh cứu quả bóng đó qua lưới. Lúc tiếp đất, chị ấy vẫn cười bảo không sao, nhưng hết hiệp đó cánh tay phải không nhấc cao quá vai được nữa." },
+          { "speaker": "Hana", "emotion": "soft", "text": "Sau trận đó chị ấy nghỉ luôn à?" },
+          { "speaker": "Mio", "emotion": "regret", "text": "Bác sĩ bảo dây chằng chưa rách hẳn, chỉ cần nghỉ ngơi dài hạn sẽ hồi phục. Nhưng năm cuối không chờ được vài tháng, chị ấy đành rút khỏi đội hình chính để tập trung ôn thi đại học. Ngày cuối thu dọn đồ, chị ấy không hề trách tớ một câu nào, chỉ vỗ vai bảo rằng: 'Mio chuyền chính xác lắm, nhưng đường chuyền của em lúc thì vội vã quá, lúc lại cẩn trọng quá, người đánh rất khó đoán.'" },
+          { "speaker": "Hana", "emotion": "thoughtful", "text": "Câu nói đó làm cậu ám ảnh suốt tới tận hè năm nay." },
+          { "speaker": "Mio", "emotion": "biting_lip", "text": "Từ ngày đó, mỗi lần nhìn thấy chủ công chạy đà vào lưới, trong đầu tớ lại tự động tính toán phương án ít rủi ro nhất. Cứ hễ thấy phía trước có hai tay chắn, tay tớ lại vô thức đẩy bóng cao bổng lên cho thật xa lưới. Vì ít nhất nếu bóng cao và chậm, người đập còn nhìn rõ chắn để tự né hoặc đánh chạm tay, không bao giờ phải vặn vai cứu bóng như chị Kaho nữa." },
+          { "speaker": "Hana", "emotion": "serious", "text": "Nghe cũng có lý đấy chứ... nếu cậu chấp nhận việc đội mình mãi mãi đánh như hồi tháng tư, thua trắng hai hiệp trước bất kỳ đội nào biết khép chắn." },
+          { "speaker": "Mio", "emotion": "flinch", "text": "Hana..." },
+          { "speaker": "Hana", "emotion": "firm_warm", "text": "Nghe tớ nói hết đã. Chuyện của chị Kaho là điều không ai muốn, nhưng đó là tai nạn khi vai chị ấy vốn đã đau sẵn. Còn tớ thì khác. Hai vai tớ khỏe re, lưng tớ cũng chưa từng chấn thương. Với lại, tớ đâu có ngốc tới mức thấy bóng tụt sát lưới mà vẫn cố bẻ khớp đánh hết sức." },
+          { "speaker": "Mio", "emotion": "surprised", "text": "Thật à? Nhưng lúc thi đấu căng thẳng ai mà giữ bình tĩnh kịp..." },
+          { "speaker": "Hana", "emotion": "grin", "text": "Nếu bóng thấp quá, tớ dùng tay trái gạt nhẹ qua đầu chắn. Nếu bóng dính lưới quá, tớ xoay cổ tay đẩy bóng về cuối sân để cả đội lùi về thủ lại. Đó là việc của người cầm bóng cuối cùng trên lưới, không phải việc của cậu." },
+          { "speaker": "Mio", "emotion": "looking_down", "text": "Nhưng nhiệm vụ của chuyền hai là dọn ra quả bóng dễ đánh nhất mà." },
+          { "speaker": "Hana", "emotion": "calm", "text": "Đúng, dọn ra quả bóng dễ đánh nhất để ghi điểm, chứ không phải quả bóng hiền lành nhất để đối thủ dễ chắn nhất. Bóng chuyền chia rõ sáu người sáu việc. Cậu đừng ôm hết cả phần xử lý trên không của tớ về tay mình như thế." },
+          { "speaker": "Mio", "emotion": "moved", "text": "...Cậu lúc nào cũng nói mấy chuyện phức tạp thành ra đơn giản một cách kỳ lạ." },
+          { "speaker": "Hana", "emotion": "standing_up", "text": "Tại tớ không thích nghĩ vòng vo. Uống nốt chỗ trà đi, nắng tắt hẳn rồi, mình vào bật hai dãy đèn lên đánh nốt mười quả cuối." }
+        ]
+      },
+      {
+        "episodeId": "nt1_e3",
+        "episodeLabel": "NT1-3",
+        "title": "Thử Lửa Dưới Ánh Đèn",
+        "scene": "night_court",
+        "dialogue": [
+          { "speaker": "Hana", "emotion": "focused", "text": "Lần này tớ không nhìn tay cậu nữa. Vừa thấy cậu khuỵu gối hạ trọng tâm dưới quỹ đạo bóng rơi là tớ bắt đầu bước chạy đầu tiên luôn." },
+          { "speaker": "Mio", "emotion": "determined", "text": "Ừ. Tớ cũng chỉ nhìn đúng dải băng keo trắng trên mép lưới. Không chần chừ, không điều chỉnh lực giữa chừng." },
+          { "speaker": "Aoi", "emotion": "surprised", "text": "Ơ?! Tiếng bóng nổ vang ra tận bãi để xe luôn! Hai chị vẫn chưa về thật hả?" },
+          { "speaker": "Rin", "emotion": "sigh", "text": "Tớ biết ngay mà. Lúc nãy Aoi phát hiện để quên hộp băng cổ tay trên băng ghế nên quay lại lấy, vừa đi tới cửa đã nghe tiếng đập ầm ầm." },
+          { "speaker": "Hana", "emotion": "happy", "text": "Tuyệt quá, đúng lúc tụi này đang cần người kiểm tra! Rin với Aoi đừng về vội, đứng bên kia lưới năm phút làm chắn thử cho tụi mình năm quả đi!" },
+          { "speaker": "Rin", "emotion": "amused", "text": "Mới sáu giờ rưỡi tối mà làm như kiểm tra giữa hiệp ấy. Nhưng được thôi, nếu tớ chắn rụng thẳng xuống chân cậu thì đừng có mặt xị ra đấy nhé." },
+          { "speaker": "Aoi", "emotion": "eager", "text": "Vậy em đứng lùi xuống hàng sau sau lưng Rin! Nếu em đỡ gọn được cú đập của chị Hana thì tính điểm cho bên tụi em nha!" },
+          { "speaker": "Mio", "emotion": "calm", "text": "Hay đấy. Có người đứng chắn thật trước mặt mới biết nhịp Lam Tốc có thực sự qua được mắt phụ công không." },
+          { "speaker": "Rin", "emotion": "alert", "text": "Tớ đứng sẵn ở giữa lưới rồi nhé. Nào, chuyền đi Mio, mắt tớ đang dán chặt vào cổ tay cậu đây!" },
+          { "speaker": "Aoi", "emotion": "ready", "text": "Chị Hana tung bóng lên kìa... chuẩn bị đón hướng bóng!" },
+          { "speaker": "Mio", "emotion": "concentrated", "text": "(Bóng rơi vào lòng bàn tay, Mio không giữ lại một nhịp nào mà đẩy thẳng ra mép lưới phía bên trái theo quỹ đạo phẳng.)" },
+          { "speaker": "Rin", "emotion": "shocked", "text": "Khoan đã! Cậu đẩy bóng lúc nào thế?! Tớ mới kịp nhích chân trái sang một bước thôi mà Hana đã vung cánh tay trên đỉnh lưới rồi!" },
+          { "speaker": "Hana", "emotion": "focused", "text": "(Bóng chạm đúng tâm lòng bàn tay, lao chéo xuống sát đường biên ngang cuối sân.)" },
+          { "speaker": "Aoi", "emotion": "flustered", "text": "Úi! Bóng đi xuống dốc nhanh quá, em mới kịp khuỵu người xuống thì nó đã chạm tay nảy văng ra ngoài biên rồi!" },
+          { "speaker": "Rin", "emotion": "impressed", "text": "Khó chịu thật sự luôn ấy... Bình thường nhìn tư thế khuỵu gối của Mio, tớ có ít nhất nửa giây để phán đoán xem bóng đi ra biên hay vào giữa. Quả vừa rồi bóng mới chạm ngón tay cậu mà bên cánh trái đã có tiếng giậm chân bật lên rồi." },
+          { "speaker": "Hana", "emotion": "checking_hand", "text": "Nhưng làm lại thêm một quả nữa đi Rin. Lần này cậu đứng lệch sẵn sang cánh trái một bước, coi như đội bạn đã đọc vị được hướng chuyền." },
+          { "speaker": "Rin", "emotion": "grin", "text": "Được! Để xem nếu tớ đứng chờ sẵn bên biên thì hai người xoay xở kiểu gì." },
+          { "speaker": "Mio", "emotion": "alert", "text": "Quả thứ hai... vào đà!" },
+          { "speaker": "Hana", "emotion": "effort", "text": "(Thấy hai bàn tay của Rin giơ lên chặn kín góc chéo, Hana hơi nghiêng cổ tay phải, đánh sượt mép ngón tay út của chắn bay ra ngoài cột ăng-ten.)" },
+          { "speaker": "Rin", "emotion": "annoyed_smile", "text": "Chạm tay ra ngoài rồi! Này, đánh Tá Thủ Xuất Biên kiểu đó thì chắn đứng chờ sẵn cũng bó tay à?" },
+          { "speaker": "Aoi", "emotion": "panting", "text": "Chạy theo bọc lót quả chạm chắn đó muốn hụt hơi luôn... Nhưng mà chị Mio ơi, em thấy quả thứ hai tốc độ hơi chậm hơn quả thứ nhất một chút xíu đúng không?" },
+          { "speaker": "Mio", "emotion": "nod", "text": "Em nhìn tinh lắm. Quả thứ nhất tớ đẩy thấp tối đa để tạo thành cú Xích Kích xuyên khe chắn trước khi Rin kịp di chuyển. Còn quả thứ hai tớ nhích đỉnh vòng cung lên thêm ba phân để Hana còn khoảng trống nhìn tay chắn mà đánh Tá Thủ Xuất Biên." },
+          { "speaker": "Hana", "emotion": "thoughtful", "text": "Nói mới để ý... Chỉ chênh nhau ba phân độ cao thôi mà cảm giác trên không khác hẳn nhau luôn." },
+          { "speaker": "Mio", "emotion": "serious", "text": "Đó là điều tớ muốn hỏi cậu trước khi tụi mình bước vào mấy trận vòng loại sắp tới. Trong cùng một trận đấu, cậu muốn ưu tiên rèn hướng nào làm trục chính cho nhịp Lam Tốc?" }
+        ],
+        "choice": {
+          "choiceKey": "nt1_e3_tempo_identity",
+          "prompt": "Dưới ánh đèn phòng tập, Hana và Mio chốt phương hướng rèn luyện cốt lõi cho cặp bài trùng:",
+          "options": [
+            {
+              "optionId": "prioritize_xich_kich",
+              "label": "Ưu tiên tốc độ cực hạn: Tập đánh Xích Kích dứt điểm trước khi hàng chắn kịp hình thành!",
+              "replyLine": { "speaker": "Mio", "emotion": "determined", "text": "Hiểu rồi. Nếu cậu dám bước vào sớm hơn nửa bước, tớ sẽ đưa cho cậu đường chuyền phẳng và dứt khoát nhất." },
+              "rewards": { "gems": 35, "coins": 250, "bondPair": "hana_mio", "bondExp": 80 },
+              "setsFlag": "co_lam_toc"
+            },
+            {
+              "optionId": "prioritize_variation",
+              "label": "Giữ biên độ linh hoạt: Dùng Lam Tốc làm nền để biến hóa giữa đập thẳng, Tá Thủ Xuất Biên và bỏ nhỏ!",
+              "replyLine": { "speaker": "Mio", "emotion": "calm_smile", "text": "Cũng rất thực tế. Khi gặp đối thủ chắn cao như Shirayuki hay Seiran, giữ lại một khoảng trống trên lưới sẽ giúp cậu sống sót tốt hơn." },
+              "rewards": { "gems": 35, "exp": 250, "bondPair": "hana_mio", "bondExp": 80 },
+              "setsFlag": "co_lam_toc"
+            }
+          ]
+        }
+      },
+      {
+        "episodeId": "nt1_e4",
+        "episodeLabel": "NT1-4",
+        "title": "Tiếng Chìa Khóa Cổng Sau",
+        "scene": "night_court",
+        "dialogue": [
+          { "speaker": "Aoi", "emotion": "stretching", "text": "Hết sạch bóng trong rổ rồi. Em đi gom nốt mấy quả lăn vào gầm băng ghế đây." },
+          { "speaker": "Rin", "emotion": "practical", "text": "Để tớ hạ cọc ăng-ten với nới dây căng lưới. Hôm nay cả lũ tập thêm thế này về ngủ ngon phải biết." },
+          { "speaker": "Hana", "emotion": "smile", "text": "Mio ơi, để tớ bóc dải băng keo trắng trên mép lưới xuống không? Ngày mai có tiết thể dục của lớp khác dùng sân đấy." },
+          { "speaker": "Mio", "emotion": "gentle", "text": "Ừ, gỡ xuống đi kẻo thầy phụ trách lại hỏi. Với lại... bây giờ không cần cái mốc trắng đó tớ cũng nhớ được cảm giác điểm rơi trong lòng bàn tay rồi." },
+          { "speaker": "Hana", "emotion": "teasing", "text": "Chắc chắn chưa đấy? Mai vào trận gặp Kaze mà lại đẩy cao thêm mười phân là tớ không chịu trách nhiệm đâu nha." },
+          { "speaker": "Mio", "emotion": "playful", "text": "Nếu lỡ đẩy cao quá thì như cậu vừa nói ban nãy: cậu tự xoay cổ tay xử lý trên lưới nhé." },
+          { "speaker": "Rin", "emotion": "calling_out", "text": "Hai người kia nói gì mà cười khúc khích thế? Tắt cầu dao điện bên trái rồi ra nhanh lên, bác bảo vệ sắp khóa cổng sau rồi!" },
+          { "speaker": "Aoi", "emotion": "hurried", "text": "Đợi em với, hộp băng cổ tay em lại để đâu mất rồi... À đây rồi, nằm trong túi vợt!" },
+          { "speaker": "Hana", "emotion": "content", "text": "Đi thôi Mio. Tối nay ghé tiệm tạp hóa đầu ngõ mua thêm hộp sữa chuối uống bù sức không?" },
+          { "speaker": "Mio", "emotion": "warm_smile", "text": "Cả bánh mì nhân đậu đỏ nữa, tớ đói meo từ nãy giờ rồi. Cổng sau vẫn mở, mình chạy ra nhanh kẻo bác bảo vệ chờ." }
+        ]
+      }
+    ]
+  },
+  {
+    "sideId": "ngoai_truyen_2",
+    "chapterNumber": 2,
+    "title": "Ngoại Truyện 02 — Bức Tường Lặng Thầm",
+    "pair": ["Rin", "Kuroe"],
+    "featuredCast": ["Rin", "Kuroe", "Aoi", "Hana", "Mio", "Sena"],
+    "unlockCondition": "Mở từ Chương 2 (Sau khi Kuroe gia nhập ở trận 2-1)",
+    "estimatedReadTime": "10-14 phút",
+    "summary": "Vào một buổi chiều mưa không thể tập chạy bền ngoài sân, cặp phụ công Rin và Kuroe cùng ngồi phân tích băng ghi hình để dung hòa giữa phản xạ bản năng và kỷ luật đọc vai đối thủ, đặt nền móng cho lối đánh Nhu Chắn Đôi.",
+    "episodes": [
+      {
+        "episodeId": "nt2_e1",
+        "episodeLabel": "NT2-1",
+        "title": "Cuốn Sổ Xám Trong Phòng Chiến Thuật",
+        "scene": "clubroom",
+        "dialogue": [
+          { "speaker": "Rin", "emotion": "bored", "text": "Mưa rào mùa hè kiểu gì mà đổ ầm ầm suốt từ tiết năm tới giờ chưa ngớt. Thế là tiêu luôn buổi chạy bộ năm vòng quanh sân vận động." },
+          { "speaker": "Kuroe", "emotion": "calm", "text": "Mưa lớn thế này đỡ mất công ra ngoài dầm ướt rồi cảm lạnh. Hôm nay đội tập thể lực trong hành lang, còn hai đứa mình ngồi đây xem lại băng ghi hình trận đấu với Kaze và Shirayuki." },
+          { "speaker": "Rin", "emotion": "groan", "text": "Lại xem băng nữa hả? Hôm qua cậu đã ghi kín hai mặt giấy tập rồi còn gì." },
+          { "speaker": "Kuroe", "emotion": "focused", "text": "Ghi chép riêng không đủ nếu chính người đứng trên lưới không tự nhìn thấy lỗi của mình. Nhìn lên màn hình đi, đoạn phút thứ mười bốn hiệp hai trận gặp Kaze." },
+          { "speaker": "Rin", "emotion": "defensive", "text": "Đoạn đó tớ nhớ mà. Rina chuyền nhanh vào giữa cho Kairi, tớ nhảy đúng lúc luôn nhưng bóng vẫn sượt qua khe giữa hai tay." },
+          { "speaker": "Kuroe", "emotion": "analytical", "text": "Tớ tua chậm tốc độ còn một nửa cho cậu tự nhìn. Chú ý hai bàn chân của cậu trước khi bóng chạm tay Rina." },
+          { "speaker": "Rin", "emotion": "squinting", "text": "...Ủa? Sao lúc bóng mới bay ngang vạch ba mét, hai gót chân tớ đã nhấc khỏi mặt sàn rồi?" },
+          { "speaker": "Kuroe", "emotion": "matter_of_fact", "text": "Vì cậu phản ứng theo tiếng hô của chủ công đối phương chứ không nhìn người chuyền. Khi cậu nhảy lên sớm nửa giây, tới lúc Kairi vung tay thì người cậu đã bắt đầu rơi xuống. Khoảng trống giữa hai tay chắn lúc đó hở ra tới mười lăm phân." },
+          { "speaker": "Rin", "emotion": "frustrated", "text": "Nhưng không nhảy sớm thì làm sao kịp theo kịp tốc độ đánh nhanh của họ? Đợi họ chuyền xong mới nhảy thì tớ còn chưa rời khỏi mặt đất!" },
+          { "speaker": "Kuroe", "emotion": "calm", "text": "Không ai bắt cậu đứng im đợi họ chuyền xong. Cái sai là cậu chọn đoán mò hướng đánh thay vì đọc chuyển động. Chuyển sang băng trận Shirayuki phút thứ tám đi." },
+          { "speaker": "Rin", "emotion": "tense", "text": "Trận này tớ nhảy rất cao mà, còn chạm được vào hai quả đập của Sena nữa." },
+          { "speaker": "Kuroe", "emotion": "pointing", "text": "Chạm được hai quả, nhưng cậu vung tay đè thẳng xuống nên cả hai quả đều bật từ đầu ngón tay cậu văng thẳng ra ngoài hàng ghế dự bị. Cậu mất hai điểm trực tiếp vì cố chắn chết quả bóng trong khi tầm đánh của Sena cao hơn cậu gần nửa gang tay." },
+          { "speaker": "Rin", "emotion": "annoyed", "text": "Này Kuroe... Cậu mới vào đội được mấy hôm mà nói chuyện nghe cứ như huấn luyện viên ấy. Trên sân thi đấu mọi thứ diễn ra trong chớp mắt, đâu phải lúc nào cũng ngồi bấm đồng hồ chậm lại như cái máy quay này được!" },
+          { "speaker": "Kuroe", "emotion": "quiet", "text": "...Xin lỗi nếu cách nói của tớ hơi khô khan. Nhưng ở vị trí phụ công, nếu chỉ dựa vào cảm giác nóng mặt trên sân mà nhảy, tụi mình sẽ luôn bị mấy đội đánh nhanh dắt mũi." },
+          { "speaker": "Rin", "emotion": "sigh", "text": "Biết rồi, tớ không phủ nhận là cậu nhìn đúng. Chỉ là... tớ không quen cái kiểu phải kiềm chân lại giữa lúc cả sân đang chạy rầm rầm." },
+          { "speaker": "Kuroe", "emotion": "closing_notebook", "text": "Vậy thì đừng nhìn màn hình nữa. Dưới sân chính bây giờ chỉ có Hana với Mio đang tập chuyền nhẹ, mưa cũng bắt đầu ngớt tiếng trên mái tôn rồi. Xuống lưới đi, tớ sẽ chỉ cậu cách nhìn trực tiếp trên sân." }
+        ]
+      },
+      {
+        "episodeId": "nt2_e2",
+        "episodeLabel": "NT2-2",
+        "title": "Hai Phần Mười Giây Trước Vai",
+        "scene": "gym_sunset",
+        "dialogue": [
+          { "speaker": "Hana", "emotion": "curious", "text": "Ủa, hai phụ công xuống sân sớm thế? Mưa tạnh rồi hả?" },
+          { "speaker": "Kuroe", "emotion": "polite", "text": "Vẫn còn lất phất ngoài sân thôi. Hana và Mio đang tập nhịp đúng không? Cho bọn tớ mượn phần sân đối diện đứng chắn tập mười phút được không?" },
+          { "speaker": "Mio", "emotion": "welcoming", "text": "Càng tốt chứ sao, tụi mình cũng đang cần có người đứng chắn để căn độ cao." },
+          { "speaker": "Kuroe", "emotion": "instructing", "text": "Rin, đứng sát vào giữa lưới cạnh tớ. Khoảng cách giữa hai người là hai bước trượt ngang. Bây giờ thử nghiệm nhé: trong năm quả tiếp theo, cậu cấm tuyệt đối không được nhìn quả bóng đang ở trên tay Mio." },
+          { "speaker": "Rin", "emotion": "baffled", "text": "Không nhìn bóng thì làm sao biết bóng bay đi đâu mà chắn?" },
+          { "speaker": "Kuroe", "emotion": "calm", "text": "Nghe bước chạy đà của Hana. Mắt cậu chỉ nhìn từ vùng hông lên tới hai bả vai của cậu ấy. Chú ý kỹ cái vai phải của Hana trong hai phần mười giây ngay trước khi giậm nhảy." },
+          { "speaker": "Rin", "emotion": "skeptical", "text": "Hai phần mười giây... Thử thì thử." },
+          { "speaker": "Mio", "emotion": "alert", "text": "Bắt đầu nhé! Quả thứ nhất!" },
+          { "speaker": "Hana", "emotion": "focused", "text": "(Chạy đà chéo góc vào biên trái, tay trái đưa lên giữ thăng bằng, vai phải mở rộng hẳn ra phía sau lưng.)" },
+          { "speaker": "Kuroe", "emotion": "sharp", "text": "Vai mở rộng, hông xoay chéo! Bước trượt sang trái hai bước, khép tay hướng vào trong sân! Nhảy!" },
+          { "speaker": "Rin", "emotion": "surprised", "text": "(Bật lên cùng lúc với Kuroe. Bóng đập của Hana lao đúng vào giữa bốn bàn tay đang dựng song song, nảy thẳng xuống vạch ba mét bên sân Hana.)" },
+          { "speaker": "Hana", "emotion": "shocked", "text": "Ơ kìa?! Hai người đứng bịt kín đường chéo của tớ từ lúc nào vậy?!" },
+          { "speaker": "Rin", "emotion": "looking_at_hands", "text": "Khoan đã... Quả vừa rồi tớ không nhìn bóng thật, nhưng lúc nhìn vai Hana mở rộng hẳn ra sau, tự nhiên tớ biết chắc cậu ấy không thể đánh dọc biên được!" },
+          { "speaker": "Kuroe", "emotion": "nod", "text": "Khi chủ công mở hết vai phải và xoay hông theo hướng chạy đà, lực đánh tự nhiên sẽ đi theo đường chéo dài. Muốn đánh dọc biên hay bỏ nhỏ ở tư thế đó rất khó vì cổ tay sẽ bị gượng." },
+          { "speaker": "Mio", "emotion": "amazed", "text": "Quả vừa rồi hàng chắn của hai cậu khép vào đều như một tấm ván luôn. Thử thêm quả nữa đi Hana, lần này cậu đổi hướng thử xem!" },
+          { "speaker": "Hana", "emotion": "competitive", "text": "Được thôi, coi như bài tập nâng cao cho hai cậu luôn. Quả thứ hai vào đà!" },
+          { "speaker": "Hana", "emotion": "effort", "text": "(Chạy đà tương tự nhưng tới bước cuối lại khép vai phải sát về phía trước, tay trái thu nhanh xuống.)" },
+          { "speaker": "Rin", "emotion": "alert", "text": "Khoan, vai cậu ấy khép lại rồi! Hướng đánh không ra chéo... cậu ấy sắp đánh dọc biên hoặc bỏ nhỏ!" },
+          { "speaker": "Kuroe", "emotion": "instructing", "text": "Đừng lao hết người sang trái! Giữ trọng tâm ở giữa, chỉ giơ tay phải che góc dọc biên và hạ tầm nhảy xuống nửa nhịp để sẵn sàng đỡ bóng rơi!" },
+          { "speaker": "Hana", "emotion": "grin", "text": "(Thả bóng nhẹ qua đầu ngón tay Rin — nhưng Rin không bật quá cao nên kịp thu tay phải về, hất ngược bóng qua lưới trong gang tấc.)" },
+          { "speaker": "Rin", "emotion": "excited", "text": "Cứu được rồi! Ôi trời ơi, cảm giác nhìn ra ý đồ của người ta trước khi họ kịp chạm bóng sướng thật đấy!" },
+          { "speaker": "Kuroe", "emotion": "slight_smile", "text": "Lúc nãy cậu không nhảy hú họa theo bóng nên bàn chân cậu mới không bị trôi quá đà. Đó chính là lý do phải giữ bình tĩnh trong hai phần mười giây đầu." }
+        ]
+      },
+      {
+        "episodeId": "nt2_e3",
+        "episodeLabel": "NT2-3",
+        "title": "Triết Lý Của Nhu Chắn",
+        "scene": "gym_morning",
+        "dialogue": [
+          { "speaker": "Aoi", "emotion": "yawning", "text": "Chào buổi sáng... Ủa, mới sáu giờ bốn mươi lăm mà Rin với Kuroe đã căng lưới tập từ lúc nào rồi?" },
+          { "speaker": "Rin", "emotion": "energetic", "text": "Hôm nay trời nắng đẹp nên tụi tớ tới sớm thử nốt phần hai của bài tập hôm qua. Aoi vào đứng hàng sau giúp bọn tớ mười phút luôn đi!" },
+          { "speaker": "Aoi", "emotion": "confused", "text": "Giúp bài gì mới được chứ? Chắn đôi mà làm chuẩn rồi thì bóng toàn rơi bên sân đối thủ, em đứng sau có chạm được quả nào đâu." },
+          { "speaker": "Kuroe", "emotion": "serious", "text": "Đó là nếu đối thủ đánh ngang tầm với tụi mình. Còn nếu gặp tay đập cao như Sena của Shirayuki, hay sau này là mấy trường hạt giống có tầm bật vượt trội, tụi mình không thể chắn úp bóng xuống sàn được." },
+          { "speaker": "Aoi", "emotion": "listening", "text": "Vậy lúc gặp người nhảy cao hơn hẳn thì mình phải làm sao?" },
+          { "speaker": "Kuroe", "emotion": "explaining", "text": "Thay vì cố vươn hết cổ tay ép bóng xuống và dễ bị đánh bật ra ngoài biên, tụi mình sẽ dựng hai cánh tay hơi ngả nhẹ về phía sau lưng mình. Khi bóng đập vào phần giữa lòng bàn tay, lực đập sẽ bị triệt tiêu đi một nửa và bóng bay bổng ngược về sau." },
+          { "speaker": "Rin", "emotion": "remembering", "text": "Hôm qua cậu gọi kỹ thuật đó là Nhu Chắn đúng không?" },
+          { "speaker": "Kuroe", "emotion": "nod", "text": "Ừ. Một cú Nhu Chắn thành công không ăn điểm trực tiếp, nhưng nó biến một quả đập sấm sét thành một đường bóng nhẹ bổng rơi thẳng vào tầm tay của Aoi để Mio tổ chức phản công ngay lập tức." },
+          { "speaker": "Aoi", "emotion": "impressed", "text": "Nghe hay quá vậy! Nếu lực bóng giảm xuống một nửa thì em không cần đứng sát vạch cuối nữa mà có thể đẩy thẳng lên khu vực chuyền hai luôn!" },
+          { "speaker": "Hana", "emotion": "calling_from_door", "text": "Cần người đứng trên bục gỗ đập bóng tầm cao thử nghiệm không? Tớ mới tới phòng tập đây, để tớ đứng lên ghế trọng tài đập xuống cho giống chiều cao của Sena!" },
+          { "speaker": "Rin", "emotion": "grin", "text": "Đúng người đúng việc luôn! Lên đứng bục đi Hana, tớ với Kuroe thử dựng Nhu Chắn đón quả đập từ trên cao của cậu." },
+          { "speaker": "Hana", "emotion": "ready", "text": "Tự tung tự đập từ trên bục gỗ nhé! Đừng có theo phản xạ cũ mà vung tay đè xuống đấy Rin!" },
+          { "speaker": "Kuroe", "emotion": "alert", "text": "Nhớ lời dặn: cứng cổ tay nhưng không bẻ gập về phía trước. Hơi ngả mặt bàn tay một góc mười lăm độ về sân nhà!" },
+          { "speaker": "Hana", "emotion": "effort", "text": "(Vung tay đập mạnh từ trên bục cao xuống góc giữa lưới.)" },
+          { "speaker": "Rin", "emotion": "concentrated", "text": "(Bật lên cùng Kuroe. Cú bóng nặng nề nện thẳng vào lòng bốn bàn tay khép kín — nhưng không dội ngược ra ngoài mà bật nhẹ thành một vòng cung cao vút về khu vực giữa sân nhà.)" },
+          { "speaker": "Aoi", "emotion": "happy", "text": "Êm ru luôn! Em chỉ việc bước lên một bước đỡ nhẹ bằng cẳng tay là bóng bay chuẩn ngay vị trí chuyền hai của Mio rồi!" },
+          { "speaker": "Rin", "emotion": "surprised", "text": "Lòng bàn tay hơi rát một chút nhưng... cổ tay không bị bẻ ngửa ra sau như mấy lần trước. Mà cảm giác đồng đội phía sau đón được quả bóng do chính tay mình hãm lực xuống... thật sự rất khác." },
+          { "speaker": "Kuroe", "emotion": "thoughtful", "text": "Đó là câu trả lời cho điều mà tớ muốn bàn với cậu. Sắp tới gặp những đội có chiều cao áp đảo hoặc tốc độ biến ảo, hai đứa mình sẽ chọn lối chơi nào làm xương sống cho cặp phụ công?" }
+        ],
+        "choice": {
+          "choiceKey": "nt2_e3_blocking_doctrine",
+          "prompt": "Rin và Kuroe thống nhất kỷ luật phối hợp giữa hai phụ công trước khi bước vào các vòng đấu khắc nghiệt:",
+          "options": [
+            {
+              "optionId": "commit_nhu_chan_doi",
+              "label": "Ưu tiên Nhu Chắn Đôi: Chấp nhận lùi nửa nhịp để chạm bóng hãm lực, mở đường cho Aoi và Mio phản công!",
+              "replyLine": { "speaker": "Kuroe", "emotion": "satisfied", "text": "Quyết định sáng suốt. Một cú chạm hãm lực đúng lúc còn giá trị hơn mười lần nhảy liều ăn may." },
+              "rewards": { "gems": 35, "coins": 250, "bondPair": "rin_kuroe", "bondExp": 80 },
+              "setsFlag": "co_nhu_chan_doi"
+            },
+            {
+              "optionId": "hybrid_pressure_wall",
+              "label": "Kết hợp Nhu Chắn và Đọc Vai: Khóa góc sở trường của chủ công rồi ép họ đánh vào vùng Aoi chờ sẵn!",
+              "replyLine": { "speaker": "Kuroe", "emotion": "nod", "text": "Cũng rất chặt chẽ. Dẫn dụ đối thủ vào bẫy phòng thủ của hàng sau sẽ khiến họ tự mất kiên nhẫn." },
+              "rewards": { "gems": 35, "exp": 250, "bondPair": "rin_kuroe", "bondExp": 80 },
+              "setsFlag": "co_nhu_chan_doi"
+            }
+          ]
+        }
+      },
+      {
+        "episodeId": "nt2_e4",
+        "episodeLabel": "NT2-4",
+        "title": "Hai Nhịp Thở Trước Lưới",
+        "scene": "clubroom",
+        "dialogue": [
+          { "speaker": "Rin", "emotion": "relaxed", "text": "Hộc... Mới sáng sớm mà tập mười lăm phút Nhu Chắn đã mồ hôi ướt đẫm lưng áo rồi. Ngồi trước quạt máy tí đã." },
+          { "speaker": "Kuroe", "emotion": "calm", "text": "Khăn lạnh đây. Hôm nay cổ tay cậu tiếp xúc bóng gọn hơn hôm qua nhiều rồi đấy, không còn thói quen vung bừa khi bị giật mình nữa." },
+          { "speaker": "Rin", "emotion": "grin", "text": "Nói mới nhớ, lúc mới gặp cậu đứng trên ban công phòng tập, tớ còn tưởng cậu là kiểu người chỉ thích đứng ngoài cầm sổ chấm điểm tụi này chứ." },
+          { "speaker": "Kuroe", "emotion": "quiet", "text": "Thật ra... hồi năm nhất ở trường cũ trước khi chuyển nhà sang khu này, tớ từng đứng dự bị suốt cả năm vì chiều cao không bằng mấy bạn phụ công khác." },
+          { "speaker": "Rin", "emotion": "surprised", "text": "Cậu cao ngang tớ mà vẫn bị chê thấp á?" },
+          { "speaker": "Kuroe", "emotion": "honest", "text": "Ở trường đó toàn tuyển những người cao hơn bọn mình cả nửa cái đầu. Huấn luyện viên ở đấy chỉ tin vào chiều cao tuyệt đối. Tớ ngồi trên ghế dự bị lâu tới mức định nghỉ bóng chuyền luôn để chuyển sang làm quản lý đội." },
+          { "speaker": "Rin", "emotion": "listening", "text": "Rồi sao tới đây cậu lại quyết định xin vào sân đánh tiếp?" },
+          { "speaker": "Kuroe", "emotion": "soft", "text": "Vì hôm đầu tiên đứng trên ban công nhìn cậu với Hana đánh với nhau, dù bị đối thủ đánh xuyên chắn liên tục cậu vẫn không chùn bước, chỉ thiếu đúng một người đứng bên cạnh cùng đọc nhịp với cậu. Tớ nhận ra nếu có hai người cùng tư duy đồng bộ trên lưới, chiều cao không còn là thứ quyết định tất cả nữa." },
+          { "speaker": "Rin", "emotion": "shy_proud", "text": "...Nói thế thì từ nay bớt càm ràm kiểu thầy giáo mỗi lúc tớ nhảy hụt đi nhé. Dù sao hai đứa mình cũng là cặp phụ công duy nhất của Hinatazaka mà." },
+          { "speaker": "Kuroe", "emotion": "small_smile", "text": "Không dám hứa trước đâu. Nếu cậu lại nhảy trước khi bóng tới tay chuyền hai thì tớ vẫn ghi vào cuốn sổ xám này đấy." },
+          { "speaker": "Rin", "emotion": "laugh", "text": "Thôi được rồi! Chuông báo tiết một sắp reo kìa, vác cặp chạy lên lớp không ông thầy giám thị lại bắt đứng hành lang bây giờ!" }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,450 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 1. Global Default-Deny Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Hardened Global Primitives
+    // Replace with your Firebase Auth UID if you want to use the temporary in-app Admin Seed button.
+    function isAdminSeedUid() {
+      return isSignedIn() && request.auth.uid == 'REPLACE_WITH_YOUR_ADMIN_UID';
+    }
+
+    function isValidId(id) {
+      return id is string
+        && id.size() >= 1
+        && id.size() <= 128
+        && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidUsername(name) {
+      return name is string
+        && name.size() >= 3
+        && name.size() <= 20
+        && name.matches('^[a-z0-9_]{3,20}$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function playerExists(uid) {
+      return exists(/databases/$(database)/documents/players/$(uid));
+    }
+
+    function isValidUsernameDoc(data, name) {
+      return data.keys().hasAll(['uid', 'username', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'username', 'createdAt'])
+        && data.uid is string
+        && data.uid.size() >= 5
+        && data.uid.size() <= 128
+        && data.uid == request.auth.uid
+        && data.username is string
+        && data.username.size() >= 3
+        && data.username.size() <= 20
+        && data.username == name
+        && data.createdAt is string
+        && data.createdAt.size() <= 64;
+    }
+
+    function isValidGiftCode(data, code) {
+      return data.keys().hasAll(['code', 'title', 'enabled', 'perAccountOnce', 'rewards'])
+        && data.keys().hasOnly(['code', 'title', 'enabled', 'perAccountOnce', 'rewards', 'expiresAt', 'maxUses', 'createdAt'])
+        && data.code is string
+        && data.code.size() >= 2
+        && data.code.size() <= 64
+        && data.code == code
+        && data.title is string
+        && data.title.size() >= 1
+        && data.title.size() <= 140
+        && data.enabled is bool
+        && data.perAccountOnce is bool
+        && data.rewards is list
+        && data.rewards.size() <= 30
+        && (data.rewards.size() == 0 || data.rewards[0] is map)
+        && (!('expiresAt' in data) || data.expiresAt == null || (data.expiresAt is string && data.expiresAt.size() <= 64))
+        && (!('maxUses' in data) || data.maxUses == null || (data.maxUses is int && data.maxUses >= 0))
+        && (!('createdAt' in data) || (data.createdAt is string && data.createdAt.size() <= 64));
+    }
+
+    function isValidRoster(roster) {
+      return roster is map
+        && roster.keys().hasAll(['unlockedCharacterIds', 'characterFragments', 'characterAwakening', 'statUpgrades', 'skillUpgrades', 'relationships', 'gachaPity'])
+        && roster.keys().hasOnly([
+          'unlockedCharacterIds', 'characterFragments', 'tieredFragments',
+          'characterTraining', 'characterAwakening', 'statUpgrades',
+          'skillUpgrades', 'relationships', 'gachaPity', 'gachaWeekly'
+        ])
+        && roster.unlockedCharacterIds is list
+        && roster.unlockedCharacterIds.size() >= 3
+        && roster.unlockedCharacterIds.size() <= 25
+        && roster.unlockedCharacterIds.hasOnly([
+          'hana', 'mio', 'rin', 'aoi', 'nana', 'kuroe',
+          'mei', 'haru', 'toma', 'kairi', 'sena', 'reika',
+          'shiori', 'tsubaki', 'fuyumi', 'kaede', 'hinata', 'renka',
+          'akira', 'celeste', 'valkyrie', 'sora', 'yuki', 'kaya',
+          'nishikawa'
+        ])
+        && roster.characterFragments is map
+        && roster.characterAwakening is map
+        && roster.statUpgrades is map
+        && roster.skillUpgrades is map
+        && roster.relationships is map
+        && roster.gachaPity is map;
+    }
+
+    function isValidPlayerProfile(data, uid) {
+      return data.keys().hasAll([
+          'uid', 'username', 'level', 'exp', 'diamonds', 'gold', 'recruitTickets',
+          'roster', 'inventory', 'formation', 'progress', 'unlockedFeatures',
+          'hasCloudProgress', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'username', 'level', 'exp', 'diamonds', 'gold', 'recruitTickets',
+          'roster', 'inventory', 'formation', 'progress', 'unlockedFeatures',
+          'hasCloudProgress', 'lastMailClaimId', 'createdAt', 'updatedAt'
+        ])
+        && data.uid is string
+        && data.uid.size() >= 5
+        && data.uid.size() <= 128
+        && data.uid == uid
+        && data.uid == request.auth.uid
+        && isValidUsername(data.username)
+        && data.level is int
+        && data.level >= 1
+        && data.level <= 200
+        && data.exp is int
+        && data.exp >= 0
+        && data.exp <= 5000000
+        && data.diamonds is int
+        && data.diamonds >= 0
+        && data.diamonds <= 99999999
+        && data.gold is int
+        && data.gold >= 0
+        && data.gold <= 99999999
+        && data.recruitTickets is int
+        && data.recruitTickets >= 0
+        && data.recruitTickets <= 99999999
+        && isValidRoster(data.roster)
+        && data.inventory is map
+        && data.formation is map
+        && data.progress is map
+        && data.unlockedFeatures is list
+        && data.unlockedFeatures.size() <= 5
+        && data.unlockedFeatures.hasOnly(['debug'])
+        && data.hasCloudProgress is bool
+        && (!('lastMailClaimId' in data) || data.lastMailClaimId == null || (data.lastMailClaimId is string && isValidId(data.lastMailClaimId)))
+        && data.createdAt is string
+        && data.createdAt.size() <= 64
+        && data.updatedAt is string
+        && data.updatedAt.size() <= 64;
+    }
+
+    // `debug` can ONLY enter unlockedFeatures when redemptions/debug exists for this player
+    function isValidUnlockedFeaturesTransition(inc, ext, uid) {
+      return inc.unlockedFeatures == ext.unlockedFeatures
+        || (
+          inc.unlockedFeatures.hasOnly(['debug'])
+          && exists(/databases/$(database)/documents/players/$(uid)/redemptions/debug)
+        );
+    }
+
+    function isRoutineSyncAction(inc, ext) {
+      return inc.diff(ext).affectedKeys().hasOnly([
+          'level', 'exp', 'diamonds', 'gold', 'recruitTickets',
+          'roster', 'inventory', 'formation', 'progress',
+          'hasCloudProgress', 'updatedAt'
+        ])
+        && inc.unlockedFeatures == ext.unlockedFeatures
+        && inc.diamonds <= ext.diamonds + 2500
+        && inc.gold <= ext.gold + 5000
+        && inc.recruitTickets <= ext.recruitTickets + 10;
+    }
+
+    function isMigrationAction(inc, ext, uid) {
+      return inc.hasCloudProgress == true
+        && (
+          ext.hasCloudProgress == false
+          || (
+            !exists(/databases/$(database)/documents/players/$(uid)/transactions/local_migration_overwrite)
+            && existsAfter(/databases/$(database)/documents/players/$(uid)/transactions/local_migration_overwrite)
+          )
+        )
+        && inc.diff(ext).affectedKeys().hasOnly([
+          'level', 'exp', 'diamonds', 'gold', 'recruitTickets',
+          'roster', 'inventory', 'formation', 'progress',
+          'hasCloudProgress', 'updatedAt'
+        ])
+        && inc.unlockedFeatures == ext.unlockedFeatures
+        && inc.level <= 150
+        && inc.exp <= 500000
+        && inc.diamonds <= 250000
+        && inc.gold <= 1000000
+        && inc.recruitTickets <= 300;
+    }
+
+    // Reward grant on players/{uid} MUST occur atomically with a real mail transitioning claimed false -> true
+    // and creating the corresponding create-once transactions/mail_{mailId} ledger entry.
+    function isMailGrantAction(inc, ext, uid) {
+      return inc.diff(ext).affectedKeys().hasOnly([
+          'diamonds', 'gold', 'recruitTickets', 'roster', 'inventory',
+          'unlockedFeatures', 'hasCloudProgress', 'lastMailClaimId', 'updatedAt'
+        ])
+        && 'lastMailClaimId' in inc
+        && inc.lastMailClaimId is string
+        && isValidId(inc.lastMailClaimId)
+        && exists(/databases/$(database)/documents/players/$(uid)/mail/$(inc.lastMailClaimId))
+        && get(/databases/$(database)/documents/players/$(uid)/mail/$(inc.lastMailClaimId)).data.claimed == false
+        && getAfter(/databases/$(database)/documents/players/$(uid)/mail/$(inc.lastMailClaimId)).data.claimed == true
+        && !exists(/databases/$(database)/documents/players/$(uid)/transactions/$('mail_' + inc.lastMailClaimId))
+        && existsAfter(/databases/$(database)/documents/players/$(uid)/transactions/$('mail_' + inc.lastMailClaimId));
+    }
+
+    function isValidMail(data, uid) {
+      return data.keys().hasAll(['uid', 'title', 'rewards', 'createdAt', 'read', 'claimed'])
+        && data.keys().hasOnly(['id', 'uid', 'title', 'source', 'sourceCode', 'rewards', 'createdAt', 'read', 'claimed', 'claimedAt'])
+        && (!('id' in data) || (data.id is string && data.id.size() >= 1 && data.id.size() <= 128))
+        && data.uid is string
+        && data.uid.size() >= 5
+        && data.uid.size() <= 128
+        && data.uid == uid
+        && data.uid == request.auth.uid
+        && data.title is string
+        && data.title.size() >= 1
+        && data.title.size() <= 140
+        && (!('source' in data) || (data.source is string && data.source.size() <= 64))
+        && (!('sourceCode' in data) || data.sourceCode == null || (data.sourceCode is string && data.sourceCode.size() <= 64))
+        && data.rewards is list
+        && data.rewards.size() <= 30
+        && (data.rewards.size() == 0 || data.rewards[0] is map)
+        && data.createdAt is string
+        && data.createdAt.size() <= 64
+        && data.read is bool
+        && data.claimed is bool
+        && (!('claimedAt' in data) || data.claimedAt == null || (data.claimedAt is string && data.claimedAt.size() <= 64));
+    }
+
+    function isValidRedemption(data, uid, code) {
+      return data.keys().hasAll(['uid', 'code', 'mailId', 'redeemedAt'])
+        && data.keys().hasOnly(['uid', 'code', 'mailId', 'redeemedAt'])
+        && data.uid is string
+        && data.uid.size() >= 5
+        && data.uid.size() <= 128
+        && data.uid == uid
+        && data.uid == request.auth.uid
+        && data.code is string
+        && data.code.size() >= 2
+        && data.code.size() <= 64
+        && data.code == code
+        && data.mailId is string
+        && data.mailId.size() >= 1
+        && data.mailId.size() <= 128
+        && data.redeemedAt is string
+        && data.redeemedAt.size() <= 64;
+    }
+
+    function isValidTransaction(data, uid, txId) {
+      return data.keys().hasAll(['uid', 'txId', 'source', 'rewards', 'appliedSummary', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'txId', 'source', 'rewards', 'appliedSummary', 'createdAt'])
+        && data.uid is string
+        && data.uid.size() >= 5
+        && data.uid.size() <= 128
+        && data.uid == uid
+        && data.uid == request.auth.uid
+        && data.txId is string
+        && data.txId.size() >= 1
+        && data.txId.size() <= 128
+        && data.txId == txId
+        && data.source is string
+        && data.source.size() >= 1
+        && data.source.size() <= 80
+        && data.rewards is list
+        && data.rewards.size() <= 30
+        && (data.rewards.size() == 0 || data.rewards[0] is map)
+        && data.appliedSummary is map
+        && data.createdAt is string
+        && data.createdAt.size() <= 64;
+    }
+
+    // 3. Username Reservation Index: signed-in get & create-once
+    match /usernames/{name} {
+      allow get: if isSignedIn() && isValidUsername(name);
+      allow list: if false;
+      allow create: if isSignedIn()
+        && isValidUsername(name)
+        && isValidUsernameDoc(incoming(), name)
+        && !exists(/databases/$(database)/documents/usernames/$(name));
+      allow update, delete: if false;
+    }
+
+    // 4. Giftcodes Catalog: signed-in single-doc get only (NO list); write restricted to ADMIN_UID
+    match /giftcodes/{code} {
+      allow get: if isSignedIn() && isValidId(code);
+      allow list: if false;
+      allow create, update: if isAdminSeedUid()
+        && isValidId(code)
+        && isValidGiftCode(incoming(), code);
+      allow delete: if false;
+    }
+
+    // 5. Player Cloud Profile: owner read + rule-bounded create/update
+    match /players/{uid} {
+      allow get: if isSignedIn()
+        && isValidId(uid)
+        && isOwner(uid);
+      allow list: if false;
+      allow delete: if false;
+
+      allow create: if isSignedIn()
+        && isValidId(uid)
+        && isOwner(uid)
+        && isValidPlayerProfile(incoming(), uid)
+        && incoming().unlockedFeatures.size() == 0
+        && incoming().hasCloudProgress == false
+        && incoming().level == 1
+        && incoming().exp == 0
+        && incoming().diamonds <= 1600
+        && incoming().gold <= 120
+        && incoming().recruitTickets <= 3;
+
+      allow update: if isSignedIn()
+        && isValidId(uid)
+        && isOwner(uid)
+        && isValidPlayerProfile(incoming(), uid)
+        && incoming().uid == existing().uid
+        && incoming().username == existing().username
+        && incoming().createdAt == existing().createdAt
+        && isValidUnlockedFeaturesTransition(incoming(), existing(), uid)
+        && (
+          isRoutineSyncAction(incoming(), existing())
+          || isMigrationAction(incoming(), existing(), uid)
+          || isMailGrantAction(incoming(), existing(), uid)
+        );
+
+      // 5a. Mailbox: owner read; create ONLY atomically with redemption & exact giftcode rewards;
+      // update ONLY read or one-way claimed false->true with atomic transaction log.
+      match /mail/{mailId} {
+        allow get: if isSignedIn()
+          && isValidId(uid)
+          && isValidId(mailId)
+          && isOwner(uid)
+          && playerExists(uid);
+
+        allow list: if isSignedIn()
+          && isValidId(uid)
+          && isOwner(uid)
+          && playerExists(uid);
+
+        allow create: if isSignedIn()
+          && isValidId(uid)
+          && isValidId(mailId)
+          && isOwner(uid)
+          && isValidMail(incoming(), uid)
+          && incoming().claimed == false
+          && incoming().read == false
+          && incoming().sourceCode is string
+          && isValidId(incoming().sourceCode)
+          && !exists(/databases/$(database)/documents/players/$(uid)/redemptions/$(incoming().sourceCode))
+          && existsAfter(/databases/$(database)/documents/players/$(uid)/redemptions/$(incoming().sourceCode))
+          && getAfter(/databases/$(database)/documents/players/$(uid)/redemptions/$(incoming().sourceCode)).data.mailId == mailId
+          && exists(/databases/$(database)/documents/giftcodes/$(incoming().sourceCode))
+          && get(/databases/$(database)/documents/giftcodes/$(incoming().sourceCode)).data.enabled == true
+          && incoming().rewards == get(/databases/$(database)/documents/giftcodes/$(incoming().sourceCode)).data.rewards
+          && playerExists(uid);
+
+        allow update: if isSignedIn()
+          && isValidId(uid)
+          && isValidId(mailId)
+          && isOwner(uid)
+          && isValidMail(incoming(), uid)
+          && incoming().uid == existing().uid
+          && incoming().title == existing().title
+          && incoming().rewards == existing().rewards
+          && incoming().createdAt == existing().createdAt
+          && ((!('sourceCode' in existing()) && !('sourceCode' in incoming())) || (incoming().sourceCode == existing().sourceCode))
+          && playerExists(uid)
+          && (
+            (
+              incoming().diff(existing()).affectedKeys().hasOnly(['read'])
+              && incoming().read is bool
+              && incoming().claimed == existing().claimed
+            )
+            || (
+              existing().claimed == false
+              && incoming().claimed == true
+              && incoming().read == true
+              && incoming().diff(existing()).affectedKeys().hasOnly(['claimed', 'read', 'claimedAt'])
+              && existsAfter(/databases/$(database)/documents/players/$(uid)/transactions/$('mail_' + mailId))
+            )
+          );
+
+        allow delete: if false;
+      }
+
+      // 5b. Giftcode Redemptions: create-once when giftcode exists & enabled; never update/delete
+      match /redemptions/{code} {
+        allow get: if isSignedIn()
+          && isValidId(uid)
+          && isValidId(code)
+          && isOwner(uid)
+          && playerExists(uid);
+
+        allow list: if isSignedIn()
+          && isValidId(uid)
+          && isOwner(uid)
+          && playerExists(uid);
+
+        allow create: if isSignedIn()
+          && isValidId(uid)
+          && isValidId(code)
+          && isOwner(uid)
+          && isValidRedemption(incoming(), uid, code)
+          && !exists(/databases/$(database)/documents/players/$(uid)/redemptions/$(code))
+          && exists(/databases/$(database)/documents/giftcodes/$(code))
+          && get(/databases/$(database)/documents/giftcodes/$(code)).data.enabled == true
+          && playerExists(uid);
+
+        allow update, delete: if false;
+      }
+
+      // 5c. grantRewards Transactions Ledger: owner create-only; never update/delete
+      match /transactions/{txId} {
+        allow get: if isSignedIn()
+          && isValidId(uid)
+          && isValidId(txId)
+          && isOwner(uid)
+          && playerExists(uid);
+
+        allow list: if isSignedIn()
+          && isValidId(uid)
+          && isOwner(uid)
+          && playerExists(uid);
+
+        allow create: if isSignedIn()
+          && isValidId(uid)
+          && isValidId(txId)
+          && isOwner(uid)
+          && isValidTransaction(incoming(), uid, txId)
+          && !exists(/databases/$(database)/documents/players/$(uid)/transactions/$(txId))
+          && playerExists(uid);
+
+        allow update, delete: if false;
+      }
+    }
+  }
+}
