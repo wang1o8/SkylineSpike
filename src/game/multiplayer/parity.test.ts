@@ -1,3 +1,4 @@
+import { getBlockHitbox } from '../physics';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { CONFIG } from '../config';
@@ -216,5 +217,32 @@ test('jump charge follows offline timing for 100 different hold lengths', async 
       assert.equal(local.jumpChargeRatio, expected.ratio);
       assert.equal(!!local.jumpChargePeakBoom, expected.launchedBoomJump);
     }
+  }
+});
+
+test('online AI must meet the ball with its hands and cannot rearm mid-jump', () => {
+  for (const hitHands of [false, true]) {
+    const { room } = lobby();
+    const sim = new AuthoritativeVolleyballSim('ABC123', room().seats, 3, 'normal', () => 0.5);
+    const blocker = sim.players.find(p => p.data.team === 'right' && !p.data.isHuman)!;
+    sim.rallyPhase = 'rally';
+    Object.assign(blocker, { x: 690, y: 410, vy: -390, grounded: false, facing: -1 });
+    sim['ai'].updatePlayerAI = player => ({
+      moveDir: 0, wantsJump: false, wantsDive: false, wantsSkill: false,
+      actionType: player === blocker ? 'BLOCK' : null, attackType: 'open',
+      setStyle: 'open', aimXBias: 0, aimYBias: 0, grade: 'GOOD',
+    });
+    const box = getBlockHitbox(blocker);
+    Object.assign(sim.ball, { inPlay: true, lastTouchTeam: 'left', vx: 500, vy: 0,
+      x: hitHands ? box.x + box.width / 2 : blocker.x + 75,
+      y: hitHands ? box.y + box.height / 2 : blocker.y - 68 });
+    sim.step(dt);
+    assert.equal(sim.drainEvents().filter(e => e.kind === 'block').length, hitHands ? 1 : 0);
+    for (let i = 0; i < Math.ceil(CONFIG.block.activeDuration / dt) + 2; i++) {
+      Object.assign(sim.ball, { x: 360, y: 230, vx: 10, vy: 0 });
+      sim.step(dt);
+    }
+    assert.equal(blocker.grounded, false);
+    assert.equal(getBlockHitbox(blocker).active, false);
   }
 });

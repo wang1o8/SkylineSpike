@@ -373,6 +373,7 @@ export class AuthoritativeVolleyballSim {
     return true;
   }
   private ai: TeamAICoordinator;
+  private aiBlockCommitted = new Set<PlayerEntity>();
   private difficulty: Difficulty;
   private inputsByClient: Map<string, SeatInputRuntime> = new Map();
   private lastProcessedSeqByClient: Record<string, number> = {};
@@ -521,6 +522,7 @@ export class AuthoritativeVolleyballSim {
 
   private setupServePositions(): void {
     this.ai.reset();
+    this.aiBlockCommitted.clear();
     this.inputsByClient.clear();
     this.rules = resetRallyTouches(this.rules);
     this.rallyPhase = 'serve_ready';
@@ -852,30 +854,15 @@ export class AuthoritativeVolleyballSim {
     const team = player.data.team;
     const nearNet = Math.abs(player.x - CONFIG.court.netX) <= 135;
 
-    if (!swept && dist > maxReach) {
-      if (!player.grounded && nearNet && (explicitIntent === 'block' || explicitIntent === null)) {
-        player.blockingActiveTimer = 0.42;
-        player.blockAimX = aimX;
-        player.blockAimY = aimY;
-        player.lockedPose = 'block';
-        player.animLockTimer = 0.32;
-        player.actionCooldown = 0.26;
-        return true;
-      }
-      return false;
-    }
+    if (!swept && dist > maxReach) return false;
 
     const sameTeamTouchCount = this.rules.touchTeam === team ? this.rules.touchCount : 0;
     const incomingFromOpponent = this.ball.lastTouchTeam !== null && this.ball.lastTouchTeam !== team;
 
-    // 1. Airborne Block when near net facing incoming opponent ball (explicit block or legacy auto-block)
-    if (
-      !player.grounded &&
-      nearNet &&
-      (explicitIntent === 'block' ||
-        (explicitIntent === null && incomingFromOpponent && this.ball.y <= CONFIG.court.netTopY + 35))
-    ) {
-      player.blockingActiveTimer = 0.4;
+    // Only the local preview passes an already verified block contact here.
+    // Live blocks are resolved exclusively by stepBallPhysics.
+    if (explicitIntent === 'block') {
+      if (!swept || player.grounded || !nearNet || !incomingFromOpponent) return false;
       player.blockAimX = aimX;
       player.blockAimY = aimY;
       const incomingSpeedPx = Math.hypot(this.ball.vx, this.ball.vy);
@@ -1849,7 +1836,7 @@ export class AuthoritativeVolleyballSim {
         moveInput = dec.moveDir;
         wantsJump = dec.wantsJump;
         wantsAction = dec.actionType !== null || dec.wantsDive;
-        explicitActionIntent = dec.wantsDive ? 'slide' : null;
+        explicitActionIntent = dec.actionType === 'BLOCK' ? 'block' : dec.wantsDive ? 'slide' : null;
         wantsSkill = dec.wantsSkill;
         aimX = dec.aimXBias;
         aimY = dec.aimYBias;
@@ -1947,13 +1934,26 @@ export class AuthoritativeVolleyballSim {
         p.walkCycle += dt * Math.abs(p.vx) * 0.032;
       }
 
-      if (wantsAction && isHumanControlled) {
+      if (p.grounded) this.aiBlockCommitted.delete(p);
+      if (!isHumanControlled && explicitActionIntent === 'block') {
+        // Commit once per jump. A mistimed block must leave an opening.
+        if (!p.grounded && !this.aiBlockCommitted.has(p) && p.blockingActiveTimer <= 0) {
+          armAction(p, this.ball, 0, 'block', aimX, aimY, false, null);
+          if (p.blockingActiveTimer > 0) {
+            this.aiBlockCommitted.add(p);
+            const enhanced = p.skillActiveTimer > 0 && p.data.skill.trigger === 'block';
+            p.blockingActiveTimer = CONFIG.block.activeDuration * (enhanced ? 1.2 : 1);
+            p.animLockTimer = p.blockingActiveTimer;
+            consumeActionStamina(p, 'block');
+          }
+        }
+      } else if (wantsAction && isHumanControlled) {
         const touches = this.rules.touchTeam === p.data.team ? this.rules.touchCount : 0;
         armAction(p, this.ball, touches, explicitActionIntent ?? (p.grounded ? 'rcv' : 'spike'),
           explicitActionIntent === 'spike' ? p.spikeAimX ?? aimX : aimX, aimY, wantsAirFeint, airDepthOverride);
         if (p.pendingActionIntent === 'dive') p.facing = p.vx < 0 ? -1 : 1;
         p.spikeBufferTimer = 0;
-      } else if (wantsAction && !p.pendingActionIntent && !p.spikeInputLocked && this.ball.contactLockTimer <= 0 && this.ball.lastTouchPlayerId !== p.data.id) {
+      } else if (wantsAction && !this.aiBlockCommitted.has(p) && !p.pendingActionIntent && !p.spikeInputLocked && this.ball.contactLockTimer <= 0 && this.ball.lastTouchPlayerId !== p.data.id) {
         const hit = this.triggerPlayerAction(
           p,
           i,
@@ -2014,6 +2014,10 @@ export class AuthoritativeVolleyballSim {
 
     if (stepRes.blockedByPlayer) {
       const blocker = stepRes.blockedByPlayer;
+      if (this.aiBlockCommitted.has(blocker)) {
+        blocker.blockingActiveTimer = 0;
+        if (blocker.lockedPose === 'block') blocker.lockedPose = null;
+      }
       const seatIndex = this.players.indexOf(blocker);
       const incomingSpeedPx = Math.hypot(this.ball.vx, this.ball.vy);
       const attackerAttack = this.ball.lastAttackerAttack ?? 75;
