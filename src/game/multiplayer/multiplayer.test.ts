@@ -950,6 +950,11 @@ test('Online Deep Fix: latched edges, serve_tossed timing meter, phase-snap play
   ];
   const sim = new AuthoritativeVolleyballSim('TEST99', seats, 5, 'normal', () => 0.5);
   assert.equal(sim.rallyPhase, 'serve_ready');
+  for (let frame = 0; frame < 60; frame++) {
+    sim.step(CONFIG.canvas.fixedDt);
+    assert.equal(sim.players[0].x, CONFIG.court.serveLeftX);
+    assert.equal(sim.ball.x, sim.players[0].x + 20);
+  }
 
   // Send 1-frame spike pulse followed immediately by neutral frame before step()
   sim.submitInput('c1', { seq: 1, left: false, right: false, jump: false, action: false, skill: false, spike: true, rcv: false, slide: false, block: false, feint: false, separateJump: true, axisX: 0, axisY: 0, clientTime: 0 });
@@ -957,6 +962,10 @@ test('Online Deep Fix: latched edges, serve_tossed timing meter, phase-snap play
   sim.step(CONFIG.canvas.fixedDt);
   assert.equal(sim.rallyPhase, 'serve_tossed', 'Latched spike edge must transition serve_ready -> serve_tossed');
 
+  for (let frame = 0; frame < 10; frame++) {
+    sim.step(CONFIG.canvas.fixedDt);
+    assert.equal(sim.players[0].x, CONFIG.court.serveLeftX);
+  }
   const tossedSnap = sim.getSnapshot(1000);
   assert.equal(tossedSnap.rallyPhase, 'serve_tossed');
   assert.ok(typeof tossedSnap.serveMeter === 'number' && tossedSnap.serveMeter >= 0 && tossedSnap.serveMeter <= 1);

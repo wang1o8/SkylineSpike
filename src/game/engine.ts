@@ -1677,7 +1677,8 @@ export class VolleyballEngine {
         if (input.blockJustPressed && Math.abs(localPlayer.x - CONFIG.court.netX) <= 135 &&
             !hasCharacteristic(localPlayer, 'block_hold_charge')) wantsPredJump = true;
       }
-      if (localPlayer && (this.rallyPhase === 'rally' || this.rallyPhase === 'serve_tossed')) {
+      const localToss = latest?.rallyPhase === 'serve_tossed' && owner && latest.serverSeat === owner.seatIndex;
+      if (localPlayer && (latest?.rallyPhase === 'rally' || localToss)) {
         localPlayer.prevX = localPlayer.x;
         localPlayer.prevY = localPlayer.y;
         this.onlineLocalPredictor.predictStep(
@@ -1687,7 +1688,8 @@ export class VolleyballEngine {
           this.onlineLastInputSeq,
           axisX,
           wantsPredJump,
-          dt
+          dt,
+          localToss ? latest.serveType ?? 'standing' : undefined
         );
       }
     } else {
@@ -3152,6 +3154,8 @@ export class VolleyballEngine {
   // === SERVE & RALLY SETUP ===
 
   private getCurrentServer(): PlayerEntity {
+    const seat = this.onlineClient?.getState().latestSnapshot?.serverSeat;
+    if (this.mode === 'online' && seat !== undefined && this.players[seat]) return this.players[seat];
     const team = this.rules.servingTeam;
     const teamPlayers = this.players.filter((p) => p.data.team === team);
     const idx = team === 'left' ? this.rules.leftServerIndex : this.rules.rightServerIndex;

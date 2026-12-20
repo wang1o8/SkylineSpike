@@ -1,8 +1,9 @@
 import { getCharacterGameplayModifiers } from '../characterSystem.ts';
+import { stepServeMovement, computeServeJumpVelocity } from '../serveController.ts';
 import { onlineVelocity } from '../courtMotion.ts';
 import { CONFIG } from '../config.ts';
 import { computeEffectiveAirGravity, computeSpikeJumpVelocity } from '../jumpController.ts';
-import type { BallEntity, PlayerEntity, RallyPhase } from '../types.ts';
+import type { BallEntity, PlayerEntity, RallyPhase, ServeType } from '../types.ts';
 import type { NetPlayerSnapshot } from './protocol.ts';
 
 /**
@@ -16,6 +17,7 @@ export interface PredictedInputSample {
   moveInput: number;
   wantsJump: boolean;
   dt: number;
+  serveType?: ServeType;
 }
 
 export interface PredictedKinematics {
@@ -57,28 +59,33 @@ export function stepPredictedKinematics(
   ball: BallEntity,
   moveInput: number,
   wantsJump: boolean,
-  dt: number
+  dt: number,
+  serveType?: ServeType
 ): PredictedKinematics {
-  const mods = getCharacterGameplayModifiers(player, allPlayers);
   let { x, y, vx, vy, grounded } = state;
-
-  vx = onlineVelocity(player, vx, grounded, moveInput, dt, mods.speedMult);
-  x += vx * dt;
-
-  const netHalf = CONFIG.court.netThickness * 0.5;
-  const minX =
-    player.data.team === 'left'
-      ? CONFIG.court.leftBoundX - 24
-      : CONFIG.court.netX + netHalf + CONFIG.court.playerNetBuffer;
-  const maxX =
-    player.data.team === 'left'
-      ? CONFIG.court.netX - netHalf - CONFIG.court.playerNetBuffer
-      : CONFIG.court.rightBoundX + 24;
-  x = Math.max(minX, Math.min(maxX, x));
-
-  if (wantsJump && grounded) {
-    vy = computeSpikeJumpVelocity(player, allPlayers, ball);
-    grounded = false;
+  if (serveType) {
+    const server = { ...player, ...state };
+    stepServeMovement(server, moveInput, dt, grounded ? 'approach' : 'air_jump');
+    x = server.x;
+    vx = server.vx;
+    if (grounded && wantsJump && ['jump', 'power', 'float'].includes(serveType)) {
+      vy = computeServeJumpVelocity(server, serveType);
+      grounded = false;
+    }
+  } else {
+    const mods = getCharacterGameplayModifiers(player, allPlayers);
+    vx = onlineVelocity(player, vx, grounded, moveInput, dt, mods.speedMult);
+    const court = CONFIG.court;
+    const buffer = court.netThickness * 0.5 + court.playerNetBuffer;
+    // Allow the server to return from behind the baseline without teleporting.
+    const left = player.data.team === 'left';
+    const minX = left ? Math.min(x, court.leftBoundX - 24) : court.netX + buffer;
+    const maxX = left ? court.netX - buffer : Math.max(x, court.rightBoundX + 24);
+    x = Math.max(minX, Math.min(maxX, x + vx * dt));
+    if (wantsJump && grounded) {
+      vy = computeSpikeJumpVelocity(player, allPlayers, ball);
+      grounded = false;
+    }
   }
 
   if (!grounded) {
@@ -125,12 +132,13 @@ export class LocalPlayerPredictor {
     seq: number,
     moveInput: number,
     wantsJump: boolean,
-    dt: number
+    dt: number,
+    serveType?: ServeType
   ): void {
     if (!this.initialized) {
       this.initialized = true;
     }
-    this.pending.push({ seq, moveInput, wantsJump, dt });
+    this.pending.push({ seq, moveInput, wantsJump, dt, serveType });
     if (this.pending.length > MAX_PENDING_INPUTS) {
       this.pending.shift();
     }
@@ -148,7 +156,7 @@ export class LocalPlayerPredictor {
       ball,
       moveInput,
       wantsJump,
-      dt
+      dt, serveType
     );
     entity.x = next.x;
     entity.y = next.y;
@@ -206,6 +214,7 @@ export class LocalPlayerPredictor {
     };
     for (let i = 0; i < this.pending.length; i++) {
       const sample = this.pending[i];
+      if (sample.serveType && rallyPhase !== 'serve_tossed') continue;
       target = stepPredictedKinematics(
         target,
         entity,
@@ -213,7 +222,7 @@ export class LocalPlayerPredictor {
         ball,
         sample.moveInput,
         sample.wantsJump,
-        sample.dt
+        sample.dt, sample.serveType
       );
     }
 

@@ -56,7 +56,7 @@ import {
   computeServeJumpVelocity,
   computeServeTimingProgress,
   computeServeTossParams,
-  getServeTossOrigin,
+  getServeTossOrigin, getServeZoneBounds, stepServeMovement,
 } from '../serveController.ts';
 import {
   awardPoint,
@@ -561,10 +561,7 @@ export class AuthoritativeVolleyballSim {
       restoreBetweenRallyStamina(p);
     }
 
-    server.x =
-      server.data.team === 'left'
-        ? CONFIG.court.leftBoundX + 12
-        : CONFIG.court.rightBoundX - 12;
+    server.x = getServeZoneBounds(server.data.team).readyX;
     server.prevX = server.x;
 
     this.ball = createBallEntity(
@@ -1502,17 +1499,7 @@ export class AuthoritativeVolleyballSim {
         const jumpPressed = Boolean(rt && ((jumpHeld && !rt.prevJump) || rt.pendingJump));
         const actionPressed = Boolean(rt && ((inp.action && !rt.prevAction) || rt.pendingAction));
 
-        // Allow subtle serve approach movement
-        const targetVx = moveInput * CONFIG.physics.playerBaseSpeed * 0.72;
-        const maxDv = CONFIG.physics.playerAccelGround * dt;
-        const dv = targetVx - server.vx;
-        server.vx += Math.abs(dv) <= maxDv ? dv : Math.sign(dv) * maxDv;
-        server.x += server.vx * dt;
-        if (server.data.team === 'left') {
-          server.x = Math.max(CONFIG.court.leftBoundX - 42, Math.min(CONFIG.court.leftBoundX + 48, server.x));
-        } else {
-          server.x = Math.max(CONFIG.court.rightBoundX - 48, Math.min(CONFIG.court.rightBoundX + 42, server.x));
-        }
+        stepServeMovement(server, moveInput, dt, server.grounded ? 'approach' : 'air_jump');
 
         // Jump during toss
         if (
@@ -1891,17 +1878,18 @@ export class AuthoritativeVolleyballSim {
       } else {
         p.vx = onlineVelocity(p, p.vx, p.grounded, moveInput, dt, mods.speedMult);
       }
+      const beforeMoveX = p.x;
       p.x += p.vx * dt;
 
       const netHalf = CONFIG.court.netThickness * 0.5;
       const minX =
         p.data.team === 'left'
-          ? CONFIG.court.leftBoundX - 24
+          ? Math.min(beforeMoveX, CONFIG.court.leftBoundX - 24)
           : CONFIG.court.netX + netHalf + CONFIG.court.playerNetBuffer;
       const maxX =
         p.data.team === 'left'
           ? CONFIG.court.netX - netHalf - CONFIG.court.playerNetBuffer
-          : CONFIG.court.rightBoundX + 24;
+          : Math.max(beforeMoveX, CONFIG.court.rightBoundX + 24);
       p.x = Math.max(minX, Math.min(maxX, p.x));
       p.facing = p.data.team === 'left' ? 1 : -1;
 
